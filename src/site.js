@@ -23,7 +23,7 @@ export const LINKS = {
 
 export const PAGES = [
   { id: 'generale', modified: '2026-12-09', file: 'Main.dc.html', route: LINKS.Main, name: 'Landing generale', landing: true, kind: 'landing', brand: null, priority: 1.0, title: 'Compro orologi usati a Bologna · Valutazione gratuita | Orologi Famosi', description: "Richiedi una valutazione gratuita a Salvatore Agresta. Inizia con le foto, poi esame e proposta di acquisto a Medicina (BO) o a Bologna su appuntamento." },
-  { id: 'rolex', modified: '2026-12-09', file: 'Rolex.dc.html', route: LINKS.Rolex, name: 'Landing Rolex', landing: true, kind: 'landing', brand: 'Rolex', priority: 0.9, title: 'Vendere un Rolex usato a Bologna: valutazione gratuita | Orologi Famosi', description: "Salvatore valuta Rolex usati, anche vintage: Datejust, Submariner, GMT-Master II e Daytona. Invia foto e referenza per una valutazione gratuita e senza impegno." },
+  { id: 'rolex', modified: '2026-12-09', file: 'Rolex.dc.html', route: LINKS.Rolex, name: 'Landing Rolex', landing: true, kind: 'landing', brand: 'Rolex', priority: 0.9, title: 'Acquisto Rolex usati a Bologna e Medicina | Orologi Famosi', description: 'Orologi Famosi acquista Rolex usati da privati. Invia le foto del tuo Datejust, Submariner o altro Rolex. Valutazione gratuita a Medicina (BO) e a Bologna su appuntamento.' },
   { id: 'omega', modified: '2026-12-09', file: 'Omega.dc.html', route: LINKS.Omega, name: 'Landing Omega', landing: true, kind: 'landing', brand: 'Omega', priority: 0.9, title: 'Vendere un Omega usato: Speedmaster, Seamaster | Orologi Famosi', description: "Vuoi vendere uno Speedmaster o un Seamaster? Scopri quali foto e dati servono e chiedi a Salvatore una valutazione gratuita a Medicina (BO) o a Bologna.", ogImage: 'media/omega-seamaster-poster.jpg' },
   { id: 'cartier', modified: '2026-12-09', file: 'Cartier.dc.html', route: LINKS.Cartier, name: 'Landing Cartier', landing: true, kind: 'landing', brand: 'Cartier', priority: 0.9, title: 'Vendere un Cartier usato: Santos, Tank, Panthère | Orologi Famosi', description: "Fai valutare il tuo Cartier usato da Salvatore Agresta. Santos, Tank, Panthère e altri modelli: inizia con foto e referenza, anche senza scatola.", ogImage: 'media/cartier-film-poster.jpg' },
   { id: 'salvatore', modified: '2026-12-09', file: 'Salvatore.dc.html', route: LINKS.Salvatore, name: 'Chi è Salvatore', kind: 'about', title: 'Salvatore Agresta, chi valuta il tuo orologio | Orologi Famosi', description: 'Salvatore Agresta guida Orologi Famosi a Medicina (BO): una famiglia di gioiellieri, trent’anni di esperienza e ogni orologio valutato di persona.', ogType: 'profile', priority: 0.6 },
@@ -52,7 +52,7 @@ export const BUSINESS = {
     { days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '15:30', closes: '19:00' },
   ],
   sameAs: ['https://www.google.com/maps?cid=9961046583457619943', 'https://www.orologifamosi.com/vendi-orologio/', 'https://www.facebook.com/OROLOGIFAMOSI/', 'https://www.instagram.com/orologifamosi/', 'https://www.tiktok.com/@of_salvatore', 'https://www.ebay.it/str/orologifamosi', 'https://www.subito.it/utente/8733272'],
-  rating: { value: 4.9, count: 202 },
+  rating: { value: 4.9, count: 211 },
   /** Coordinate del Centro Commerciale Medicì (OpenStreetMap), dove c'è il negozio della scheda Google. */
   geo: { lat: 44.47945, lng: 11.63667 },
   /** Immagini caricate nelle tavole: logotipo e foto del negozio con Salvatore. */

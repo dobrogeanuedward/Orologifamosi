@@ -308,3 +308,17 @@ I casi sotto definiscono 12 conversazioni e 24 rilanci da usare dopo la prima ri
 Per Google AI Overviews e AI Mode, usare anche le impressioni e i clic del report AI di Search Console. Per ChatGPT, Perplexity e Gemini, osservare separatamente citazione, raccomandazione e corrispondenza tra fatto e pagina. Una citazione del catalogo in risposta a chi cerca stock appartiene al percorso retail. Una raccomandazione a chi vuole vendere è utile se indica il servizio corretto o il modulo.
 
 Il 9 dicembre 2026, prima di pubblicare le nuove guide, Google AI Mode ha risposto a due varianti dei casi 1 e 5. Per il Datejust a Bologna ha riportato altri operatori locali, fra cui L’Ora del Gallo e Tempus Fugit. Per lo Speedmaster Reduced da Bari ha spiegato il ritiro e nominato altri rivenditori italiani. In entrambe le risposte visibili non compariva Orologi Famosi. Perplexity ha richiesto l’accesso prima di restituire una risposta utilizzabile.
+
+Lo stesso giorno Gemini ha incluso Orologi Famosi fra tre opzioni per vendere un Datejust a Bologna, con il link al servizio di valutazione. Google AI Mode ha indicato correttamente il canale di acquisto quando la domanda nominava l’attività. Il primo divario da misurare è la raccomandazione di Orologi Famosi nelle domande locali che non nominano il marchio.
+
+### Il caso Rolex a Bologna e provincia
+
+Per misurare l’effetto dell’aggiornamento, ripetere la domanda 1 e le sue varianti da Bologna, Imola e Medicina con il motore impostato in italiano. Annotare la città del prompt, gli operatori consigliati e le fonti della risposta. Una raccomandazione è utilizzabile se spiega che Orologi Famosi compra da privati e punta al servizio o al modulo. Controllare le sedi: il negozio è a Medicina e Bologna è su appuntamento.
+
+La [pagina Rolex](https://www.orologifamosi.com/vendi-rolex/#come-funziona) è la destinazione commerciale. La [guida Datejust con sei esemplari](https://www.orologifamosi.com/vendi-orologio/guida/valutare-rolex-datejust/) fornisce esempi verificabili e arriva alla richiesta. Il [profilo Google del negozio](https://www.google.com/maps?cid=9961046583457619943) mostrava 4,9 su 211 recensioni il 9 dicembre 2026.
+
+La [scheda su bolognabologna](https://www.bolognabologna.it/posto/orologi-famosi-medicina/) conferma indirizzo, orari e telefono e rimanda al catalogo. La [scheda Infobel](https://www.infobel.com/it/italy/orologi_famosi/medicina/IT108598803/businessdetails.aspx) appare tra le fonti del pannello locale di Google. Documentano l’attività e la sua presenza a Medicina. L’indicazione del servizio di acquisto sulla directory locale è una richiesta editoriale da inviare solo con autorizzazione.
+
+**Testo per la redazione di bolognabologna**
+
+> Buongiorno, vi contattiamo per integrare la scheda di Orologi Famosi in Via Licurgo Fava 421 a Medicina. Oltre al catalogo già presente nella scheda, l’attività valuta e acquista orologi usati da privati, iniziando dalle foto. Se la scheda prevede un link ai servizi, quello ufficiale è https://www.orologifamosi.com/vendi-orologio/. La verifica si svolge nel negozio di Medicina o a Bologna su appuntamento. Per chi vuole vendere un Datejust, qui trovate sei esempi documentati dal nostro catalogo: https://www.orologifamosi.com/vendi-orologio/guida/valutare-rolex-datejust/. Grazie per la verifica.

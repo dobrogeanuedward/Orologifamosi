@@ -10,7 +10,7 @@ Testo completo di guide e pagine marchio: {{SITE}}/llms-full.txt
 
 - Chi valuta: Salvatore Agresta, di persona. Attività di famiglia con trent'anni di esperienza, con il nome Orologi Famosi dal 2018.
 - Dove: negozio in Via Licurgo Fava 421, 40059 Medicina (BO), presso il Centro Commerciale Medici. Orari: lunedì 15–19, da martedì a sabato 9:30–13 e 15:30–19, domenica chiuso. Sede riservata a Bologna, solo su appuntamento.
-- Recensioni: 4,9 su 5 su Google, 202 recensioni (novembre 2026).
+- Recensioni: 4,9 su 5 su Google, 211 recensioni al 9 dicembre 2026.
 - Contatti: telefono e WhatsApp +39 379 154 9804 · info@venditaorologiusati.it
 - Marchi valutati (19): Rolex, Omega, Cartier, Tudor, TAG Heuer, Breitling, IWC, Jaeger-LeCoultre, Zenith, Longines, Bulgari, Franck Muller, Baume & Mercier, Oris, Hamilton, Seiko, Mido, Eberhard, Maurice Lacroix. Altri marchi si possono indicare nella richiesta.
 - Si valuta anche senza scatola o documenti; graffi e segni d'uso non impediscono la valutazione.
@@ -46,6 +46,7 @@ Testo completo di guide e pagine marchio: {{SITE}}/llms-full.txt
 - [Vendere una collezione o più orologi]({{SITE}}/vendi-orologio/guida/vendere-collezione-orologi/): elenco degli esemplari, abbinamento dei corredi e primo contatto.
 - [Vendere o permutare un orologio]({{SITE}}/vendi-orologio/guida/vendere-o-permutare-orologio/): come confrontare l’incasso netto, il conguaglio e il conto vendita.
 - [Vendere un orologio d’oro]({{SITE}}/vendi-orologio/guida/vendere-orologio-oro/): valutazione dell’orologio intero e del metallo recuperabile.
+- [Valutare un Rolex Datejust]({{SITE}}/vendi-orologio/guida/valutare-rolex-datejust/): sei esemplari del catalogo, dal 1601 al 116200, per confrontare referenze, materiali, misure e corredo.
 
 ## Come funziona
 

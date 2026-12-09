@@ -57,12 +57,19 @@ function service(page, description, canonical) {
     name: brand ? `Valutazione e acquisto ${brand} usati da privati` : 'Valutazione e acquisto di orologi usati da privati',
     serviceType: 'Acquisto di orologi usati',
     provider: { '@id': ORG_ID },
-    areaServed: [{ '@type': 'City', name: 'Medicina' }, { '@type': 'City', name: 'Bologna' }, { '@type': 'Country', name: 'Italia' }],
+    areaServed: [
+      { '@type': 'City', name: 'Medicina' },
+      { '@type': 'City', name: 'Bologna' },
+      { '@type': 'City', name: 'Imola' },
+      { '@type': 'AdministrativeArea', name: 'Città metropolitana di Bologna' },
+      { '@type': 'Country', name: 'Italia' },
+    ],
     description,
     ...(brand ? { brand: { '@type': 'Brand', name: brand } } : { brand: B.brands.map((b) => ({ '@type': 'Brand', name: b })) }),
     availableChannel: [
       { '@type': 'ServiceChannel', name: 'Richiesta di valutazione online', serviceUrl: SITE + LINKS.Richiesta, availableLanguage: 'it' },
       { '@type': 'ServiceChannel', name: 'In negozio a Medicina (BO), su appuntamento', serviceLocation: { '@id': ORG_ID }, servicePhone: B.telephone },
+      { '@type': 'ServiceChannel', name: 'Valutazione a Bologna su appuntamento', serviceLocation: { '@type': 'Place', name: 'Sede riservata di Bologna', address: { '@type': 'PostalAddress', addressLocality: 'Bologna', addressCountry: 'IT' } }, servicePhone: B.telephone },
     ],
     potentialAction: { '@type': 'AskAction', name: 'Richiedi una valutazione', target: SITE + LINKS.Richiesta },
   };

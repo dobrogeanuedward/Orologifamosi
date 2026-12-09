@@ -47,6 +47,7 @@ const IMG = {
   movimento: '7d71adb8addc7258c551c15f2c3babe0', // movimento sotto la lente
   mano: '483758e92ebe8713bc8cb3a0c55d0fab',      // orologio tra le mani
   velluto: '1066336dcb7da535a943c4cd3be136d1',   // due GMT sul velluto
+  datejustOro: '602ff814d63c349908b925027be0ca5a',
   libro: '79d6020b97a9514ecb506ef5d618d19a',     // al polso, sul libro
 };
 
@@ -59,6 +60,7 @@ const ALT = {
   [IMG.movimento]: 'Il movimento di un cronografo d’epoca sotto la lente',
   [IMG.mano]: 'Un orologio subacqueo in acciaio tra le mani durante la valutazione',
   [IMG.velluto]: 'Due orologi GMT su un vassoio di velluto da Orologi Famosi',
+  [IMG.datejustOro]: 'Rolex Datejust 1601/8 in oro giallo del 1978 del catalogo Orologi Famosi',
   [IMG.libro]: 'Un cronografo in oro al polso, sopra un libro di orologeria',
 };
 const G = '/vendi-orologio/guida/';
@@ -77,6 +79,7 @@ const R = {
   collezione: `${G}vendere-collezione-orologi/`,
   permuta: `${G}vendere-o-permutare-orologio/`,
   oro: `${G}vendere-orologio-oro/`,
+  datejust: `${G}valutare-rolex-datejust/`,
   regione: '/vendi-orologio/emilia-romagna/',
   marchi: '/vendi-orologio/marchi/',
   rolex: '/vendi-rolex/', omega: '/vendi-omega/', cartier: '/vendi-cartier/',
@@ -97,6 +100,7 @@ const card = {
   collezione: { href: R.collezione, t: 'Vendere più orologi', d: 'Come preparare una collezione o un gruppo di orologi di famiglia.' },
   permuta: { href: R.permuta, t: 'Vendita o permuta?', d: 'Come confrontare l’offerta, il conguaglio e il prezzo del prossimo orologio.' },
   oro: { href: R.oro, t: 'Vendere un orologio d’oro', d: 'Quando contano marca, referenza e condizioni oltre al metallo.' },
+  datejust: { href: R.datejust, t: 'Valutare un Rolex Datejust', d: 'Sei esemplari dal catalogo per capire cosa cambia fra referenza, materiali e corredo.' },
   regione: { href: R.regione, t: 'Da tutta l’Emilia-Romagna', d: 'Da Piacenza a Rimini: come si fa, provincia per provincia.' },
   marchi: { href: R.marchi, t: 'Tutti i marchi', d: 'Da Rolex a Patek Philippe: cosa valutiamo e cosa conta.' },
   salvatore: { href: R.salvatore, t: 'Chi è Salvatore Agresta', d: 'Chi guarda il tuo orologio e come lavora.' },
@@ -622,6 +626,47 @@ const guide = [
       ctaP: 'Manda le foto di quadrante, fondello, chiusura e punzoni visibili. Se conosci il modello, scrivilo nella richiesta.',
     },
   },
+  {
+    slug: 'datejust', route: R.datejust, link: 'GuidaDatejust', hero: IMG.datejustOro, published: '2026-12-09',
+    title: 'Valutazione Rolex Datejust usato: 6 esemplari a confronto | Orologi Famosi',
+    description: 'Dal Datejust 1601 al 116200: sei schede di Orologi Famosi mostrano perché referenza, misure, materiali e corredo cambiano la valutazione prima della vendita.',
+    crumb: 'Valutare un Rolex Datejust', about: ['valutazione Rolex Datejust', 'referenza Rolex Datejust', 'vendere Datejust a Bologna'],
+    data: {
+      kicker: 'Rolex Datejust', kickerSub: 'sei esemplari del nostro catalogo',
+      h1: 'Come si valuta un Rolex Datejust',
+      lead: 'Dal 1601 vintage al 116200: sei esemplari reali mostrano quali dettagli verificare prima di vendere il tuo Datejust.',
+      brief: 'Per valutare un Rolex Datejust usato si parte dalla referenza, poi si confrontano misure, materiali, condizioni e corredo. Nel catalogo di Orologi Famosi ci sono Datejust da 31 e 36 mm, con cassa in acciaio, oro o acciaio e oro. Salvatore Agresta fa un primo esame dalle foto e valuta l’acquisto dopo la verifica dal vivo a Medicina (BO) o a Bologna su appuntamento.',
+      brand: 'Rolex', model: 'Datejust', requestMode: 'foto',
+      sections: [
+        { id: 'confronta', nav: 'Sei esemplari', h: 'Sei Datejust e che cosa guardare per ciascuno',
+          p: ['Abbiamo selezionato sei schede originali del nostro catalogo. I dettagli sotto descrivono quegli orologi, con il corredo e i componenti registrati nella scheda.'],
+          list: [
+            { b: '1601 · 1970 · 36 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-ref.-1601-del-1970-199', t: 'Cassa in acciaio, lunetta in oro bianco e garanzia della gioielleria. Controlla se l’eventuale garanzia è del marchio o del rivenditore.' },
+            { b: '1601/8 · 1978 · 36 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-1601-8-oro-giallo-vintage-full-set-del-1978-227', t: 'Cassa e bracciale in oro giallo, corredo ufficiale completo. Fotografa quadrante, punzoni visibili, chiusura e corredo.' },
+            { b: '16234 · 1997 · 36 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-36-blu-16234-136', t: 'Cassa in acciaio, quadrante blu, bracciale Jubilee e corredo ufficiale. Una foto frontale con luce naturale aiuta a leggere il quadrante.' },
+            { b: '68273 · 1998 · 31 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-31-champagne-68273-125', t: 'Acciaio e oro, quadrante champagne, corredo completo. Verifica la misura prima di confrontarla con le quotazioni dei 36 mm.' },
+            { b: '16200 · 1999 · 36 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-ref.-16200-del-1999-197', t: 'Cassa in acciaio e scatola e garanzia ufficiali abbinate. Mostra anche bracciale, chiusura e maglie extra, se le hai.' },
+            { b: '116200 · 2008 · 36 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-ref.-116200-full-set-del-2008-202', t: 'Cassa in acciaio, vetro zaffiro e corredo ufficiale completo. Confronta la referenza e la configurazione prima di usare un altro Datejust come riferimento.' },
+          ],
+          note: 'Schede consultate il 9 dicembre 2026. Condizioni e corredo si riferiscono agli esemplari documentati. Per stimare il tuo serve controllare il tuo orologio.' },
+        { id: 'corredo', nav: 'Scatola e garanzia', h: 'Come cambia l’esame se manca il corredo',
+          p: ['Una scatola originale, un documento di vendita del marchio e una garanzia rilasciata da un rivenditore sono informazioni diverse. Fotografa ciò che hai e segnala eventuali revisioni o sostituzioni. Nel confronto entrano sia l’orologio sia i documenti effettivamente abbinati.'],
+          list: [{ b: 'Vendere senza scatola o documenti', href: R.corredo, t: 'Quali documenti alternativi aiutano a ricostruire la storia dell’esemplare.' }] },
+        { id: 'vendere', nav: 'Valutazione in provincia', h: 'Dove far vedere il Datejust dal vivo',
+          p: ['Orologi Famosi acquista Rolex usati da privati. Il negozio è a Medicina (BO), in Via Licurgo Fava 421. A Bologna Salvatore riceve su appuntamento. Puoi iniziare dalle foto anche se vieni da Imola o dal resto della provincia. Se accetti l’offerta dopo la verifica, il pagamento avviene con bonifico.'],
+          list: [{ b: 'Come vendere un Rolex a Orologi Famosi', href: R.rolex + '#come-funziona', t: 'Il percorso dalle foto alla proposta, con recapiti e indicazioni per le due sedi.' }] },
+      ],
+      faqs: [
+        { q: 'Quanto può valere un Rolex Datejust usato?', a: 'Il nome Datejust copre molte referenze e misure. Per una valutazione utile confronta esemplari della stessa referenza, poi considera condizioni, originalità, corredo e mercato. Salvatore formula un’offerta dopo aver visto il tuo Datejust.' },
+        { q: 'Si può vendere un Rolex Datejust senza garanzia?', a: 'Sì, puoi proporre il tuo Datejust senza garanzia o scatola. Le foto servono al primo esame. Se hai ricevute di revisione o vecchie foto, mostrale insieme ai dettagli dell’orologio.' },
+        { q: 'Che differenza c’è tra un Datejust 1601 e un 1601/8?', a: 'Gli esemplari mostrati in questa guida differiscono per configurazione e materiali. Il 1601 del 1970 ha cassa in acciaio e lunetta in oro bianco, il 1601/8 del 1978 ha cassa e bracciale in oro giallo. La referenza va sempre confermata sull’esemplare.' },
+        { q: 'Dove posso far valutare un Datejust se sono a Imola o Bologna?', a: 'Orologi Famosi valuta e compra Datejust usati da privati nel negozio di Medicina (BO) e su appuntamento a Bologna. Parti dalle foto per capire quali dettagli servono prima di muoverti.' },
+      ],
+      related: [card.valore, card.corredo, card.oro, card.vintage],
+      ctaH: 'Fai vedere il tuo Datejust a Salvatore',
+      ctaP: 'Mandaci una foto del quadrante e, se li hai, del fondello e dei documenti. Scrivi la referenza solo se la conosci.',
+    },
+  },
 ];
 
 // ------------------------------------------------------------------ marchi
@@ -964,7 +1009,7 @@ const hub = {
     points: [],
     sections: [
       { id: 'elenco', nav: 'Partire dalle foto', h: 'Che orologio ho e quanto può valere?',
-        list: [card.identifica, card.valore, card.foto, card.marchi].map(({ t, href, d }) => ({ b: t, href, t: d })) },
+        list: [card.identifica, card.valore, card.datejust, card.foto, card.marchi].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'situazioni', nav: 'Corredo e condizioni', h: 'Se è ereditato, vintage, fermo o senza documenti',
         list: [card.eredita, card.corredo, card.fermo, card.vintage, card.oro].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'vendita', nav: 'Scegliere come vendere', h: 'Dove vendo, come avviene il ritiro e quando incasso?',
