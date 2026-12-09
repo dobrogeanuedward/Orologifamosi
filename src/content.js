@@ -216,6 +216,13 @@ const guide = [
         { id: 'come', nav: 'Come lo valutiamo', h: 'Come lo valutiamo noi',
           p: ['Si comincia a distanza: ci mandi marca, modello, se la conosci la referenza, qualche foto e quello che hai del corredo. Salvatore fa un primo esame e ti risponde, anche solo per dirti se l’orologio ci interessa.',
             'La proposta arriva dopo la verifica dal vivo, nel negozio di Medicina (BO) o nella sede riservata di Bologna. Guardiamo cassa, quadrante, movimento e documenti davanti a te e ti spieghiamo da cosa dipende la cifra. Puoi accettare, pensarci o rinunciare.'] },
+        { id: 'acquisti', nav: 'Orologi acquistati', h: 'Tre orologi che abbiamo acquistato',
+          p: ['Oro e bracciale d’epoca, revisione senza garanzia originale, maglie e chiusura: tre esemplari del nostro catalogo mostrano che cosa vale la pena documentare prima di proporre il tuo.'],
+          list: [
+            { b: 'Rolex Datejust 1601/8 del 1978', href: R.datejust + '#esame-1601-8', t: 'Oro giallo, bracciale Jubilee coevo e garanzia Rolex d’epoca. Guarda come leggere il corredo di un Datejust vintage.' },
+            { b: 'Omega Speedmaster Reduced 175.0032 del 1998', href: R.omega + '#caso-valutazione', t: 'La scheda riporta scatola Omega e revisione ufficiale documentata. La garanzia originale manca.' },
+            { b: 'Cartier Santos Galbée 2319', href: R.cartier + '#caso-valutazione', t: 'Automatico in acciaio con bracciale integrato. Ecco cosa mostrare se hai fatto accorciare il bracciale.' },
+          ] },
         { id: 'preparare', nav: 'Cosa preparare', h: 'Cosa preparare prima della valutazione',
           list: [
             { b: 'Foto', t: 'Quadrante dritto, cassa di lato, fondello, bracciale e chiusura, corredo. Nella guida sulle foto trovi come farle.' },
@@ -629,17 +636,17 @@ const guide = [
   {
     slug: 'datejust', route: R.datejust, link: 'GuidaDatejust', hero: IMG.datejustOro, published: '2026-12-09',
     title: 'Valutazione Rolex Datejust usato: 6 esemplari a confronto | Orologi Famosi',
-    description: 'Dal Datejust 1601 al 116200: sei schede di Orologi Famosi mostrano perché referenza, misure, materiali e corredo cambiano la valutazione prima della vendita.',
+    description: 'Sei Rolex Datejust acquistati da Orologi Famosi, dal 1601 al 116200. Scopri cosa cambia nella valutazione quando cambiano referenza, materiali e corredo.',
     crumb: 'Valutare un Rolex Datejust', about: ['valutazione Rolex Datejust', 'referenza Rolex Datejust', 'vendere Datejust a Bologna'],
     data: {
       kicker: 'Rolex Datejust', kickerSub: 'sei esemplari del nostro catalogo',
       h1: 'Come si valuta un Rolex Datejust',
-      lead: 'Dal 1601 vintage al 116200: sei esemplari reali mostrano quali dettagli verificare prima di vendere il tuo Datejust.',
+      lead: 'Dal 1601 vintage al 116200: sei Datejust che abbiamo acquistato mostrano quali dettagli verificare prima di vendere il tuo.',
       brief: 'Per valutare un Rolex Datejust usato si parte dalla referenza, poi si confrontano misure, materiali, condizioni e corredo. Nel catalogo di Orologi Famosi ci sono Datejust da 31 e 36 mm, con cassa in acciaio, oro o acciaio e oro. Salvatore Agresta fa un primo esame dalle foto e valuta l’acquisto dopo la verifica dal vivo a Medicina (BO) o a Bologna su appuntamento.',
       brand: 'Rolex', model: 'Datejust', requestMode: 'foto',
       sections: [
-        { id: 'confronta', nav: 'Sei esemplari', h: 'Sei Datejust e che cosa guardare per ciascuno',
-          p: ['Abbiamo selezionato sei schede originali del nostro catalogo. I dettagli sotto descrivono quegli orologi, con il corredo e i componenti registrati nella scheda.'],
+        { id: 'confronta', nav: 'Sei Datejust acquistati', h: 'Sei Datejust che abbiamo acquistato e che cosa guardare per ciascuno',
+          p: ['Per ogni esemplare puoi aprire la scheda originale del nostro catalogo e vedere le foto, le caratteristiche e il corredo documentato.'],
           list: [
             { b: '1601 · 1970 · 36 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-ref.-1601-del-1970-199', t: 'Cassa in acciaio, lunetta in oro bianco e garanzia della gioielleria. Controlla se l’eventuale garanzia è del marchio o del rivenditore.' },
             { b: '1601/8 · 1978 · 36 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-1601-8-oro-giallo-vintage-full-set-del-1978-227', t: 'Cassa e bracciale in oro giallo, corredo ufficiale completo. Fotografa quadrante, punzoni visibili, chiusura e corredo.' },
@@ -649,14 +656,14 @@ const guide = [
             { b: '116200 · 2008 · 36 mm', href: 'https://www.venditaorologiusati.it/scheda/rolex-datejust-ref.-116200-full-set-del-2008-202', t: 'Cassa in acciaio, vetro zaffiro e corredo ufficiale completo. Confronta la referenza e la configurazione prima di usare un altro Datejust come riferimento.' },
           ],
           note: 'Schede consultate il 9 dicembre 2026. Condizioni e corredo si riferiscono agli esemplari documentati. Per stimare il tuo serve controllare il tuo orologio.' },
-        { id: 'esame-1601-8', nav: 'Esame del 1601/8', h: 'Datejust 1601/8 del 1978: cosa controllare oltre alla cassa in oro',
-          p: ['L’esemplare del nostro catalogo ha cassa e lunetta in oro giallo, bracciale Jubilee in oro con chiusura punzonata e garanzia Rolex del 1978. Sono tre elementi distinti da documentare quando confronti il tuo Datejust con un altro della stessa referenza.'],
+        { id: 'esame-1601-8', nav: 'Esame del 1601/8', h: 'Il Datejust 1601/8 del 1978 che abbiamo acquistato',
+          p: ['Questo Datejust 1601/8 ha cassa da 36 mm e lunetta zigrinata in oro giallo, quadrante champagne e vetro in plexiglass. La scheda documenta il bracciale Jubilee coevo in oro con chiusura punzonata, la scatola e la garanzia Rolex del 1978. Per confrontarlo con un altro 1601/8, guarda anche il bracciale e i documenti: la stessa referenza può presentarsi con un corredo diverso.'],
           list: [
             { b: 'Bracciale e chiusura', t: 'Fotografa la chiusura aperta e il bracciale dall’interno. Se oggi l’orologio è su un cinturino, mostra a parte anche il bracciale che hai conservato e indica se sai quando è stato sostituito.' },
             { b: 'Garanzia e interventi', t: 'Se hai la garanzia Rolex o una ricevuta di revisione, puoi allegarne una foto alla richiesta. Una revisione documenta un intervento. La garanzia d’epoca aiuta a ricostruire la prima vendita.' },
             { b: 'Controlli dal vivo', t: 'Verifichiamo la coerenza di cassa, quadrante e bracciale, l’usura della chiusura e l’abbinamento dei documenti. Se ti manca qualcosa, manda quello che hai: basta iniziare dalla foto del quadrante.' },
           ],
-          note: 'Il prezzo di catalogo è il prezzo richiesto al pubblico per quell’esemplare. L’offerta per il tuo Datejust arriva dopo la verifica.' },
+          note: 'La scheda di catalogo documenta questo esemplare. Per il tuo Datejust, la proposta arriva dopo la verifica.' },
         { id: 'corredo', nav: 'Scatola e garanzia', h: 'Come cambia l’esame se manca il corredo',
           p: ['Una scatola originale, un documento di vendita del marchio e una garanzia rilasciata da un rivenditore sono informazioni diverse. Fotografa ciò che hai e segnala eventuali revisioni o sostituzioni. Nel confronto entrano sia l’orologio sia i documenti effettivamente abbinati.'],
           list: [{ b: 'Vendere senza scatola o documenti', href: R.corredo, t: 'Quali documenti alternativi aiutano a ricostruire la storia dell’esemplare.' }] },
