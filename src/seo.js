@@ -121,7 +121,7 @@ function person() {
 
 export function jsonLd(page, { canonical, title, description, ogImage, faqs }) {
   const web = {
-    '@context': 'https://schema.org', '@type': page.kind === 'about' ? 'AboutPage' : page.kind === 'contact' ? 'ContactPage' : 'WebPage',
+    '@context': 'https://schema.org', '@type': { about: 'AboutPage', contact: 'ContactPage', archive: 'CollectionPage' }[page.kind] || 'WebPage',
     '@id': canonical, url: canonical, name: title, description, inLanguage: 'it-IT',
     isPartOf: {
       '@type': 'WebSite', '@id': `${SITE}/#sito`, name: `${B.name} · Vendi il tuo orologio`, url: SITE + '/', inLanguage: 'it-IT',
@@ -136,6 +136,17 @@ export function jsonLd(page, { canonical, title, description, ogImage, faqs }) {
   if (page.kind === 'landing' && !page.brand) list.push(brandList());
   if (page.kind === 'about') list.push(person());
   if (page.kind === 'guide') list.push(article(page, title, description, canonical, ogImage));
+  if (page.kind === 'archive') {
+    const archive = page.data.archive;
+    const entries = archive.links || archive.groups.flatMap(group => group.watches);
+    web.mainEntity = {
+      '@type': 'ItemList', numberOfItems: entries.length,
+      itemListElement: entries.map((entry, i) => ({
+        '@type': 'ListItem', position: i + 1, name: entry.title || entry.name, url: new URL(entry.href, SITE).href,
+        ...(entry.img ? { image: new URL(entry.img.src, SITE).href } : {}),
+      })),
+    };
+  }
   if (faqs?.length) list.push(faqPage(faqs));
   return list;
 }

@@ -22,7 +22,7 @@ import { CONTENT_PAGES, HERO_ALT, llmsFull } from '../src/content.js';
 
 // Pagine delle tavole + pagine di contenuto (guide, marchi, territorio) costruite sulla tavola Guida.
 const PAGES = [...BASE_PAGES, ...CONTENT_PAGES];
-for (const p of CONTENT_PAGES) LINKS[p.link] = p.route;
+for (const p of CONTENT_PAGES) if (p.link) LINKS[p.link] = p.route;
 import { jsonLd } from '../src/seo.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -49,6 +49,7 @@ copyDir(path.join(SRC, 'project/fonts'), `${ASSETS}/fonts`);
 copyDir(path.join(SRC, 'email'), `${ASSETS}/email`);
 // foto degli orologi passati da Orologi Famosi (dal catalogo di venditaorologiusati.it), per le pagine marchio
 copyDir(path.join(SRC, 'catalogo'), `${ASSETS}/catalogo`);
+copyDir(path.join(SRC, 'archivio'), `${ASSETS}/archivio`);
 if (!CDN) {
   copyDir(path.join(SRC, 'project/media'), `${ASSETS}/media`);
   copyDir(path.join(SRC, 'blobs'), `${ASSETS}/img`);
@@ -213,7 +214,7 @@ ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(
 `;
   out(`${page.route}index.html`, doc);
   // Immagini della pagina per la sitemap (Google Immagini): foto di contenuto, niente icone.
-  const images = [...new Set([...html.matchAll(/<img[^>]*?src="([^"]+)"/g)].map((m) => m[1]).filter((u) => /\/(img|catalogo)\/[^"]+\.(webp|jpe?g)$/.test(u)).map(abs))].slice(0, 200);
+  const images = [...new Set([...html.matchAll(/<img[^>]*?src="([^"]+)"/g)].map((m) => m[1]).filter((u) => /\/(img|catalogo|archivio)\/[^"]+\.(webp|jpe?g)$/.test(u)).map(abs))].slice(0, 200);
   if (page.index !== false) sitemap.push({ loc: canonical, priority: page.priority ?? 0.8, modified: page.modified, images });
   console.log(`✓ ${page.route}  ${(doc.length / 1024).toFixed(0)} KB html · ${(css.length / 1024).toFixed(0)} KB css`);
 }

@@ -7,6 +7,7 @@
  */
 import fs from 'node:fs';
 import { registerBrandPage } from './seo.js';
+import { ARCHIVE_ROUTE, archiveBrandRoute, archivePages } from './archivio.js';
 const CATALOGO = (() => { try { return JSON.parse(fs.readFileSync(new URL('./catalogo.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 const CAT_URL = 'https://www.venditaorologiusati.it/catalogo';
 
@@ -87,6 +88,7 @@ const R = {
 };
 
 const card = {
+  archivio: { href: ARCHIVE_ROUTE, t: 'Gli orologi che abbiamo acquistato', d: 'Foto, referenze e schede originali, da sfogliare per marchio.' },
   dove: { href: R.dove, t: 'Dove vendere un orologio usato', d: 'Piattaforme, annunci, compro oro, negozio: pro e contro di ogni strada.' },
   valore: { href: R.valore, t: 'Quanto vale il mio orologio', d: 'Da cosa dipende il prezzo e perché le stime online ingannano.' },
   corredo: { href: R.corredo, t: 'Senza scatola o garanzia', d: 'Si vende lo stesso: cosa cambia e cosa preparare.' },
@@ -222,6 +224,7 @@ const guide = [
             { b: 'Rolex Datejust 1601/8 del 1978', href: R.datejust + '#esame-1601-8', t: 'Oro giallo, bracciale Jubilee coevo e garanzia Rolex d’epoca. Guarda come leggere il corredo di un Datejust vintage.' },
             { b: 'Omega Speedmaster Reduced 175.0032 del 1998', href: R.omega + '#caso-valutazione', t: 'La scheda riporta scatola Omega e revisione ufficiale documentata. La garanzia originale manca.' },
             { b: 'Cartier Santos Galbée 2319', href: R.cartier + '#caso-valutazione', t: 'Automatico in acciaio con bracciale integrato. Ecco cosa mostrare se hai fatto accorciare il bracciale.' },
+            { b: card.archivio.t, href: card.archivio.href, t: card.archivio.d },
           ] },
         { id: 'preparare', nav: 'Cosa preparare', h: 'Cosa preparare prima della valutazione',
           list: [
@@ -677,7 +680,7 @@ const guide = [
         { q: 'Che differenza c’è tra un Datejust 1601 e un 1601/8?', a: 'Gli esemplari mostrati in questa guida differiscono per configurazione e materiali. Il 1601 del 1970 ha cassa in acciaio e lunetta in oro bianco, il 1601/8 del 1978 ha cassa e bracciale in oro giallo. La referenza va sempre confermata sull’esemplare.' },
         { q: 'Dove posso far valutare un Datejust se sono a Imola o Bologna?', a: 'Orologi Famosi valuta e compra Datejust usati da privati nel negozio di Medicina (BO) e su appuntamento a Bologna. Parti dalle foto per capire quali dettagli servono prima di muoverti.' },
       ],
-      related: [card.valore, card.corredo, card.oro, card.vintage],
+      related: [{ ...card.archivio, href: archiveBrandRoute('Rolex'), t: 'Tutti i Rolex che abbiamo acquistato' }, card.valore, card.corredo, card.oro],
       ctaH: 'Fai vedere il tuo Datejust a Salvatore',
       ctaP: 'Mandaci una foto del quadrante e, se li hai, del fondello e dei documenti. Scrivi la referenza solo se la conosci.',
     },
@@ -871,6 +874,7 @@ function shelfFor(b) {
 }
 
 function brandPage(b) {
+  const archive = archiveBrandRoute(b.brand);
   const route = `/vendi-${b.slug}/`;
   registerBrandPage(b.brand, route);
   return {
@@ -897,7 +901,7 @@ function brandPage(b) {
         { q: 'La valutazione mi obbliga a vendere?', a: 'No. La valutazione è gratuita, a distanza e dal vivo. Dopo aver ascoltato la proposta decidi tu, con calma.' },
       ]),
       shelf: shelfFor(b),
-      related: [card.valore, card.dove, card.marchi, card.regione],
+      related: [...(archive ? [{ href: archive, t: `${b.brand} acquistati`, d: 'Guarda gli esemplari del nostro archivio fotografico.' }] : []), card.valore, card.dove, card.marchi, card.regione],
       ctaH: `Raccontaci il tuo ${b.brand}`,
       ctaP: 'Mandaci qualche foto con la scheda o su WhatsApp. Facciamo un primo esame a distanza e ti rispondiamo noi, senza impegno.',
     },
@@ -1024,7 +1028,7 @@ const hub = {
     points: [],
     sections: [
       { id: 'elenco', nav: 'Partire dalle foto', h: 'Che orologio ho e quanto può valere?',
-        list: [card.identifica, card.valore, card.datejust, card.foto, card.marchi].map(({ t, href, d }) => ({ b: t, href, t: d })) },
+        list: [card.identifica, card.valore, card.datejust, card.foto, card.marchi, card.archivio].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'situazioni', nav: 'Corredo e condizioni', h: 'Se è ereditato, vintage, fermo o senza documenti',
         list: [card.eredita, card.corredo, card.fermo, card.vintage, card.oro].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'vendita', nav: 'Scegliere come vendere', h: 'Dove vendo, come avviene il ritiro e quando incasso?',
@@ -1051,6 +1055,12 @@ regione.data.faqs = withMapFaqs(R.regione, regione.data.faqs);
 
 export const CONTENT_PAGES = [
   hub, ...guide.map(guidePage), regione, marchiHub, ...brands.map(brandPage),
+  ...archivePages({ routes: R, hero: IMG.movimento, brandGuides: new Map([
+    ['rolex', { href: R.datejust, t: 'Valutare un Rolex Datejust', d: 'Sei Datejust a confronto.' }],
+    ['omega', { href: R.omega + '#caso-valutazione', t: 'Vendere un Omega', d: 'Dal Reduced al Moonwatch: cosa verificare.' }],
+    ['cartier', { href: R.cartier + '#caso-valutazione', t: 'Vendere un Cartier', d: 'Come riconoscere e far valutare un Santos o un Tank.' }],
+    ...brands.map(brand => [brand.slug, { href: `/vendi-${brand.slug}/`, t: `Valutare un ${brand.brand}`, d: 'Quali dettagli verificare prima di proporre il tuo.' }]),
+  ]) }),
 ];
 export const CONTENT_ROUTES = R;
 
@@ -1072,6 +1082,11 @@ export function llmsFull(site) {
       if (sec.note) out.push(sec.note);
     }
     if (d.shelf?.items?.length) { out.push('', `### ${d.shelf.h}`); for (const w of d.shelf.items) out.push(`- ${w.t}${w.sold ? ' (venduto)' : ''}: ${w.href}`); }
+    for (const group of d.archive?.links || []) out.push(`- [${group.name}](${site}${group.href}) · ${group.count}`);
+    for (const group of d.archive?.groups || []) {
+      out.push('', `### ${group.name}`);
+      for (const watch of group.watches) out.push(`- [${watch.title}](${watch.href})${watch.facts ? ` · ${watch.facts}` : ''}`);
+    }
     if (d.faqs?.length) { out.push('', '### Domande frequenti'); for (const f of d.faqs) out.push(`- ${f.q} ${f.a}`); }
     out.push('', '');
   }

@@ -29,6 +29,7 @@ Testo completo di guide e pagine marchio: {{SITE}}/llms-full.txt
 - [Contatti]({{SITE}}/vendi-orologio/contatti/): WhatsApp e telefono 379 154 9804, email, negozio di Medicina (BO) e sede riservata di Bologna su appuntamento.
 - [Richiedi una valutazione]({{SITE}}/vendi-orologio/richiesta/): scheda guidata, solo foto, oppure contatto diretto.
 - [Tutti i marchi]({{SITE}}/vendi-orologio/marchi/): Rolex, Patek Philippe, Audemars Piguet, Vacheron Constantin, Omega, Cartier, Tudor, Panerai, IWC, Jaeger-LeCoultre, Breitling, TAG Heuer, Hublot e altri.
+- [Archivio degli orologi acquistati]({{SITE}}/vendi-orologio/archivio-acquisti/): foto, modelli e referenze di esemplari acquistati da Orologi Famosi, collegati alle schede originali e alla richiesta di valutazione.
 - Pagine marchio: [Tudor]({{SITE}}/vendi-tudor/), [Patek Philippe]({{SITE}}/vendi-patek-philippe/), [Audemars Piguet]({{SITE}}/vendi-audemars-piguet/), [Vacheron Constantin]({{SITE}}/vendi-vacheron-constantin/), [Panerai]({{SITE}}/vendi-panerai/), [IWC]({{SITE}}/vendi-iwc/), [Jaeger-LeCoultre]({{SITE}}/vendi-jaeger-lecoultre/), [Breitling]({{SITE}}/vendi-breitling/), [TAG Heuer]({{SITE}}/vendi-tag-heuer/), [Hublot]({{SITE}}/vendi-hublot/).
 - [Vendere un orologio in Emilia-Romagna]({{SITE}}/vendi-orologio/emilia-romagna/): da Piacenza a Rimini, provincia per provincia.
 
