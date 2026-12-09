@@ -41,6 +41,11 @@ Testo completo di guide e pagine marchio: {{SITE}}/llms-full.txt
 - [Vendere un orologio senza rischi]({{SITE}}/vendi-orologio/guida/vendere-orologio-in-sicurezza/): truffe comuni e pagamenti sicuri.
 - [Le foto per una valutazione a distanza]({{SITE}}/vendi-orologio/guida/foto-orologio-per-valutazione/)
 - [Vendere un orologio fermo o da revisionare]({{SITE}}/vendi-orologio/guida/vendere-orologio-fermo-o-rotto/)
+- [Riconoscere modello e referenza]({{SITE}}/vendi-orologio/guida/riconoscere-modello-referenza-orologio/): da quadrante, fondello, documenti ed esempi del catalogo.
+- [Vendere da lontano]({{SITE}}/vendi-orologio/guida/vendere-da-lontano/): foto, ritiro concordato e verifica prima dell’offerta.
+- [Vendere una collezione o più orologi]({{SITE}}/vendi-orologio/guida/vendere-collezione-orologi/): elenco degli esemplari, abbinamento dei corredi e primo contatto.
+- [Vendere o permutare un orologio]({{SITE}}/vendi-orologio/guida/vendere-o-permutare-orologio/): come confrontare l’incasso netto, il conguaglio e il conto vendita.
+- [Vendere un orologio d’oro]({{SITE}}/vendi-orologio/guida/vendere-orologio-oro/): valutazione dell’orologio intero e del metallo recuperabile.
 
 ## Come funziona
 

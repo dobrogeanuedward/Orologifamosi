@@ -1452,7 +1452,7 @@ video[data-scrubbg]{display:none !important}
 <section class="swap-in" aria-labelledby="t2" style="display: flex; flex-direction: column; gap: 22px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px;">
 <h1 id="t2" class="serif h-sec">Le foto del tuo orologio</h1>
-<p style="margin: 0; font-size: 15px; color: #4a4c48; max-width: 38ch;">Quattro scatti bastano per un primo esame. Le foto restano private: le vediamo solo noi.</p>
+<p style="margin: 0; font-size: 15px; color: #4a4c48; max-width: 38ch;">Puoi iniziare con la foto che hai. Le foto restano private: le vediamo solo noi.</p>
 </div>
 
 <sc-if value="{{showArrive}}" hint-placeholder-val="{{false}}">
@@ -1463,7 +1463,7 @@ video[data-scrubbg]{display:none !important}
 <div class="up">
 <div class="up-txt">
 <h2 class="serif up-h">Aggiungi le foto</h2>
-<p class="up-p">Quattro scatti con luce naturale bastano per un primo esame. Puoi aggiungerne quante vuoi.</p>
+<p class="up-p">Una foto nitida basta per iniziare. Se puoi, aggiungi quadrante, profilo, fondello e chiusura.</p>
 <div class="up-btns">
 <label class="btn"><input type="file" accept="image/*" capture="environment" onChange="{{addCam}}" class="sr-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Scatta ora</label>
 <label class="btn btn-ghost"><input type="file" accept="image/*,.heic,.heif" multiple="{{yes}}" onChange="{{addPick}}" class="sr-file">Scegli dalla galleria</label>
@@ -1795,7 +1795,7 @@ class Component extends DCLogic {
         style: '--r: ' + r.toFixed(1) + 'deg;', aria: 'Apri la foto ' + pn, open: function () { self.setState({ view: p.id }); } };
     });
     var ringDeg = Math.round(essDone / 4 * 360);
-    var benchLine = !s.photos.length ? 'Nessuna foto ancora. Ne bastano quattro, guarda gli esempi qui sotto.' : (s.photos.length < 4 ? s.photos.length + (s.photos.length === 1 ? ' foto pronta' : ' foto pronte') + '. Ne bastano quattro, ma puoi inviare anche così.' : s.photos.length + ' foto pronte. Bastano così, puoi aggiungerne altre se vuoi.');
+    var benchLine = !s.photos.length ? 'Aggiungi almeno una foto per iniziare, oppure guarda gli esempi.' : (s.photos.length < 4 ? s.photos.length + (s.photos.length === 1 ? ' foto pronta' : ' foto pronte') + '. Puoi già continuare.' : s.photos.length + ' foto pronte. Puoi continuare o aggiungerne altre.');
 
     var vp = s.photos.filter(function (p) { return p.id === s.view; })[0];
     var tile = null;
