@@ -10,7 +10,7 @@ const PERSON_ID = `${SITE}${LINKS.Salvatore}#salvatore-agresta`;
 export function business() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Store', 'LocalBusiness'],
+    '@type': 'JewelryStore',
     '@id': ORG_ID,
     name: B.name,
     legalName: B.legalName,
