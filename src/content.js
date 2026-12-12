@@ -49,6 +49,7 @@ const IMG = {
   mano: '483758e92ebe8713bc8cb3a0c55d0fab',      // orologio tra le mani
   velluto: '1066336dcb7da535a943c4cd3be136d1',   // due GMT sul velluto
   datejustOro: '602ff814d63c349908b925027be0ca5a',
+  speedmaster: 'bc6247f2327962e464e5dfc406dfa655',
   libro: '79d6020b97a9514ecb506ef5d618d19a',     // al polso, sul libro
 };
 
@@ -62,6 +63,7 @@ const ALT = {
   [IMG.mano]: 'Un orologio subacqueo in acciaio tra le mani durante la valutazione',
   [IMG.velluto]: 'Due orologi GMT su un vassoio di velluto da Orologi Famosi',
   [IMG.datejustOro]: 'Rolex Datejust 1601/8 in oro giallo del 1978 del catalogo Orologi Famosi',
+  [IMG.speedmaster]: 'Omega Speedmaster Professional Moonwatch 145.0022 del 1990 acquistato da Orologi Famosi',
   [IMG.libro]: 'Un cronografo in oro al polso, sopra un libro di orologeria',
 };
 const G = '/vendi-orologio/guida/';
@@ -81,6 +83,7 @@ const R = {
   permuta: `${G}vendere-o-permutare-orologio/`,
   oro: `${G}vendere-orologio-oro/`,
   datejust: `${G}valutare-rolex-datejust/`,
+  speedmaster: `${G}valutare-omega-speedmaster/`,
   regione: '/vendi-orologio/emilia-romagna/',
   marchi: '/vendi-orologio/marchi/',
   rolex: '/vendi-rolex/', omega: '/vendi-omega/', cartier: '/vendi-cartier/',
@@ -103,6 +106,7 @@ const card = {
   permuta: { href: R.permuta, t: 'Vendita o permuta?', d: 'Come confrontare l’offerta, il conguaglio e il prezzo del prossimo orologio.' },
   oro: { href: R.oro, t: 'Vendere un orologio d’oro', d: 'Quando contano marca, referenza e condizioni oltre al metallo.' },
   datejust: { href: R.datejust, t: 'Valutare un Rolex Datejust', d: 'Sei esemplari dal catalogo per capire cosa cambia fra referenza, materiali e corredo.' },
+  speedmaster: { href: R.speedmaster, t: 'Vendere un Omega Speedmaster', d: 'Moonwatch e Reduced: tre esemplari acquistati e le foto che servono.' },
   regione: { href: R.regione, t: 'Da tutta l’Emilia-Romagna', d: 'Da Piacenza a Rimini: come si fa, provincia per provincia.' },
   marchi: { href: R.marchi, t: 'Tutti i marchi', d: 'Da Rolex a Patek Philippe: cosa valutiamo e cosa conta.' },
   salvatore: { href: R.salvatore, t: 'Chi è Salvatore Agresta', d: 'Chi guarda il tuo orologio e come lavora.' },
@@ -402,15 +406,16 @@ const guide = [
     },
   },
   {
-    slug: 'vintage', route: R.vintage, link: 'GuidaVintage', hero: IMG.movimento,
-    title: 'Vendere un orologio vintage: cosa conta davvero | Orologi Famosi',
-    description: 'Rolex, Omega, Heuer, Longines, Universal e altri orologi d’epoca: cosa decide il valore di un vintage, cosa non fare prima di venderlo e come lo valutiamo dal vivo.',
+    slug: 'vintage', route: R.vintage, link: 'GuidaVintage', hero: IMG.movimento, modified: '2026-12-12',
+    title: 'Vendere orologi vintage: acquisto e valutazione | Orologi Famosi',
+    description: 'Vuoi vendere un orologio vintage? Salvatore Agresta valuta Rolex, Omega, Heuer e altri orologi d’epoca. Parti da una foto, anche senza scatola o documenti.',
     crumb: 'Orologi vintage', about: ['orologi vintage', 'orologi d’epoca', 'valutazione vintage'],
     data: {
       kicker: 'Guida', kickerSub: 'orologi vintage e d’epoca',
       h1: 'Vendere un orologio vintage',
-      lead: 'Su un orologio di cinquant’anni fa due esemplari dello stesso modello possono valere cifre lontanissime. Quasi sempre la differenza sta nei dettagli che il tempo e le riparazioni hanno cambiato.',
+      lead: 'Compriamo orologi vintage da privati. Salvatore Agresta fa un primo esame gratuito dalla foto che hai, anche se il modello è da identificare o manca la scatola.',
       brief: 'Un orologio vintage vale soprattutto per l’originalità: quadrante, lancette, lunetta, corona e bracciale coerenti con l’anno, cassa non rovinata da lucidature. Il corredo spesso manca, ed è normale. Non farlo restaurare né lucidare prima della valutazione: lo guardiamo com’è, di persona.',
+      requestMode: 'foto',
       points: ['Un quadrante originale con la patina vale più di uno rifatto.', 'Una lucidatura pesante cambia le linee della cassa e toglie valore.', 'I ricambi recenti montati in revisione vanno segnalati: non sono un problema da nascondere.'],
       sections: [
         { id: 'originalita', nav: 'L’originalità', h: 'L’originalità prima di tutto',
@@ -428,13 +433,24 @@ const guide = [
         { id: 'marchi', nav: 'I marchi', h: 'I vintage che vediamo più spesso',
           p: ['Rolex (Submariner, GMT-Master, Datejust, Day-Date, Oyster Perpetual), Omega (Speedmaster, Seamaster, Constellation), Heuer (Carrera, Autavia, Monaco), Tudor (Submariner, Oyster Prince), Longines, Universal Genève, Zenith, Eberhard, Jaeger-LeCoultre, Seiko e gli orologi in oro degli anni Cinquanta e Sessanta.',
             'Se il tuo vintage è di un altro marchio, proponilo lo stesso: lo guarda Salvatore.'] },
+        { id: 'acquisti-vintage', nav: 'Acquisti documentati', h: 'Tre particolari che emergono sugli orologi già acquistati',
+          list: [
+            { b: 'Rolex Datejust 1601/8 del 1978', href: R.datejust + '#esame-1601-8', t: 'Il bracciale Jubilee coevo e la garanzia Rolex d’epoca documentano due aspetti diversi dello stesso esemplare.' },
+            { b: 'Omega Moonwatch 145.0022 del 1990', href: R.speedmaster + '#confronto', t: 'Quadrante e lancette al tritio, bracciale e finali sono indicati nella scheda originale. La patina aiuta a capire che cosa guardare.' },
+            { b: 'Speedmaster Reduced del 1998', href: R.speedmaster + '#documenti', t: 'La scheda riporta scatola e revisione ufficiale documentata. Anche una ricevuta successiva aiuta a ricostruire gli interventi.' },
+          ] },
+        { id: 'proporre', nav: 'Come proporlo', h: 'Da una foto alla proposta di acquisto',
+          p: ['Parti da una foto nitida del quadrante. Se riesci, aggiungi il fondello senza aprirlo e scrivi se l’orologio funziona. Marca, referenza e documenti aiutano quando li hai.', 'Se l’esemplare ci interessa, concordiamo la verifica a Medicina (BO) o a Bologna su appuntamento. Per chi è lontano possiamo concordare il ritiro. La proposta arriva dopo la verifica.'],
+          list: [{ b: 'Invia la prima foto del tuo vintage', href: R.richiesta + '?via=foto', t: 'La vede Salvatore Agresta.' }] },
       ],
       faqs: [
         { q: 'Comprate orologi vintage?', a: 'Sì, valutiamo e acquistiamo anche orologi vintage. Si comincia con le foto; originalità e condizioni si verificano dal vivo, a Medicina (BO) o a Bologna.' },
         { q: 'Un orologio vintage restaurato vale meno?', a: 'Spesso sì, se il restauro ha sostituito quadrante, lancette o altri pezzi originali, o se la cassa è stata lucidata molto. Una revisione del movimento fatta bene, invece, non è un problema.' },
         { q: 'Devo far revisionare il vintage prima di venderlo?', a: 'No. Faccelo vedere com’è: una revisione fatta in fretta o con ricambi non adatti può togliere valore.' },
       ],
-      related: [card.eredita, card.valore, card.fermo, card.marchi],
+      related: [card.eredita, card.valore, card.fermo, card.archivio],
+      ctaH: 'Fai vedere il tuo vintage a Salvatore',
+      ctaP: 'Carica la foto che hai. Puoi cominciare anche se non conosci il modello o se l’orologio è fermo.',
     },
   },
   {
@@ -634,6 +650,46 @@ const guide = [
       related: [card.identifica, card.eredita, card.valore, card.dove],
       ctaH: 'Hai un orologio d’oro da valutare?',
       ctaP: 'Manda le foto di quadrante, fondello, chiusura e punzoni visibili. Se conosci il modello, scrivilo nella richiesta.',
+    },
+  },
+  {
+    slug: 'speedmaster', route: R.speedmaster, link: 'GuidaSpeedmaster', hero: IMG.speedmaster, published: '2026-12-12',
+    title: 'Vendere un Omega Speedmaster: valutazione di Moonwatch e Reduced | Orologi Famosi',
+    description: 'Tre Omega Speedmaster realmente acquistati. Confronta Moonwatch e Reduced, scopri cosa conta nella valutazione e proponi il tuo partendo da una foto.',
+    crumb: 'Valutare uno Speedmaster', about: ['vendere Omega Speedmaster', 'valutazione Speedmaster Moonwatch', 'vendere Speedmaster Reduced'],
+    data: {
+      kicker: 'Omega Speedmaster', kickerSub: 'Moonwatch e Reduced',
+      h1: 'Vendere un Omega Speedmaster usato',
+      lead: 'Vuoi vendere uno Speedmaster? Mandaci una foto. Salvatore Agresta identifica la versione e ti dice quali dettagli servono prima della verifica.',
+      brief: 'Il valore di uno Speedmaster usato dipende dalla referenza, dalle condizioni del cronografo, dall’originalità delle parti, dalle revisioni e dal corredo. Il Moonwatch 145.0022 e il Reduced 175.0032 richiedono confronti diversi. La valutazione è gratuita e la proposta di acquisto arriva dopo aver visto l’orologio.',
+      brand: 'Omega', model: 'Speedmaster', requestMode: 'foto',
+      sections: [
+        { id: 'confronto', nav: 'Tre Speedmaster acquistati', h: 'Tre Speedmaster che abbiamo acquistato',
+          list: [
+            { b: 'Moonwatch 145.0022 del 1990', href: 'https://www.venditaorologiusati.it/scheda/omega-speedmaster-professional-moonwatch-ref.-145.0022-del-1990-228', t: 'Carica manuale, calibro 861 e cassa da 42 mm. La scheda documenta il tritio di quadrante e lancette e il bracciale con i finali. Su uno Speedmaster d’epoca, questi particolari meritano foto separate.' },
+            { b: 'Reduced 175.0032 del 1998', href: 'https://www.venditaorologiusati.it/scheda/omega-speedmaster-reduced-175.0032-del-1998-229', t: 'Automatico da 39 mm con calibro 1140. La scheda riporta scatola e service ufficiale del 2023, senza la garanzia originale.' },
+            { b: 'Moonwatch del 2000, ref. 3570.50.00', href: 'https://www.venditaorologiusati.it/scheda/omega-speedmaster-moonwatch-35705000-del-2000-221', t: 'Un Professional in acciaio da 42 mm, documentato con garanzia Omega del 2000. Una foto della garanzia aiuta a confrontare data e configurazione con la scheda.' },
+          ],
+          note: 'Scorri l’archivio Omega per vedere le foto; per la valutazione conta la configurazione del tuo esemplare.' },
+        { id: 'documenti', nav: 'Garanzia e revisione', h: 'Se manca la garanzia originale',
+          p: ['Puoi proporre lo Speedmaster anche senza la garanzia. Se hai una ricevuta di revisione, fotografala: riportare chi ha eseguito il lavoro, quando e quali parti sono state cambiate aiuta a capire la storia dell’orologio. Manda anche la scatola, le maglie tolte o il cinturino originale, se li hai.'],
+          list: [{ b: 'Quanto conta il corredo', href: R.corredo, t: 'Cosa puoi preparare se ti mancano scatola e documenti.' }] },
+        { id: 'foto', nav: 'Foto e verifica', h: 'Come proporre il tuo Speedmaster',
+          list: [
+            { b: 'Parti dal quadrante', t: 'Una foto frontale in luce naturale basta per cominciare. Se puoi, aggiungi il fondello, il fianco con corona e pulsanti e l’interno della chiusura.' },
+            { b: 'Indica come funziona', t: 'Scrivi se il cronografo parte, si arresta e torna a zero o se hai notato un difetto. Durante la verifica controlliamo anche movimento e condizioni.' },
+            { b: 'Concorda la verifica', t: 'Riceviamo nel negozio di Medicina (BO) e a Bologna su appuntamento. Se abiti lontano, possiamo concordare il ritiro. Se accetti la proposta dopo la verifica, il pagamento avviene con bonifico.' },
+            { b: 'Invia le foto del tuo Speedmaster', href: R.richiesta + '?m=Omega&model=Speedmaster&via=foto', t: 'Il modulo si apre con marca e modello già indicati.' },
+          ] },
+      ],
+      faqs: [
+        { q: 'Quanto vale il mio Omega Speedmaster usato?', a: 'Serve la referenza o una foto per capire quale Speedmaster hai. Salvatore confronta esemplari della stessa versione, poi verifica condizioni, cronografo, interventi e corredo. L’offerta arriva dopo aver visto il tuo esemplare.' },
+        { q: 'Posso vendere uno Speedmaster Reduced senza garanzia originale?', a: 'Sì, puoi proporlo anche senza garanzia originale. Manda la foto dell’orologio e, se li hai, la scatola, la ricevuta di revisione e le maglie del bracciale.' },
+        { q: 'Posso iniziare la valutazione da un’altra città?', a: 'Sì. Si parte dalle foto. Dopo il primo esame possiamo concordare una visita a Medicina o Bologna, oppure organizzare il ritiro se sei lontano.' },
+      ],
+      related: [{ ...card.archivio, href: archiveBrandRoute('Omega'), t: 'Gli Omega che abbiamo acquistato' }, { href: R.omega, t: 'Vendere un Omega', d: 'Speedmaster, Seamaster e altre collezioni.' }, card.lontano],
+      ctaH: 'Fai valutare il tuo Speedmaster',
+      ctaP: 'Carica la foto che hai. Salvatore ti dirà quali dettagli servono per proseguire.',
     },
   },
   {
@@ -1028,7 +1084,7 @@ const hub = {
     points: [],
     sections: [
       { id: 'elenco', nav: 'Partire dalle foto', h: 'Che orologio ho e quanto può valere?',
-        list: [card.identifica, card.valore, card.datejust, card.foto, card.marchi, card.archivio].map(({ t, href, d }) => ({ b: t, href, t: d })) },
+        list: [card.identifica, card.valore, card.datejust, card.speedmaster, card.foto, card.marchi, card.archivio].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'situazioni', nav: 'Corredo e condizioni', h: 'Se è ereditato, vintage, fermo o senza documenti',
         list: [card.eredita, card.corredo, card.fermo, card.vintage, card.oro].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'vendita', nav: 'Scegliere come vendere', h: 'Dove vendo, come avviene il ritiro e quando incasso?',
@@ -1057,7 +1113,7 @@ export const CONTENT_PAGES = [
   hub, ...guide.map(guidePage), regione, marchiHub, ...brands.map(brandPage),
   ...archivePages({ routes: R, hero: IMG.movimento, brandGuides: new Map([
     ['rolex', { href: R.datejust, t: 'Valutare un Rolex Datejust', d: 'Sei Datejust a confronto.' }],
-    ['omega', { href: R.omega + '#caso-valutazione', t: 'Vendere un Omega', d: 'Dal Reduced al Moonwatch: cosa verificare.' }],
+    ['omega', card.speedmaster],
     ['cartier', { href: R.cartier + '#caso-valutazione', t: 'Vendere un Cartier', d: 'Come riconoscere e far valutare un Santos o un Tank.' }],
     ...brands.map(brand => [brand.slug, { href: `/vendi-${brand.slug}/`, t: `Valutare un ${brand.brand}`, d: 'Quali dettagli verificare prima di proporre il tuo.' }]),
   ]) }),

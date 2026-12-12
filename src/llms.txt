@@ -48,6 +48,7 @@ Testo completo di guide e pagine marchio: {{SITE}}/llms-full.txt
 - [Vendere o permutare un orologio]({{SITE}}/vendi-orologio/guida/vendere-o-permutare-orologio/): come confrontare l’incasso netto, il conguaglio e il conto vendita.
 - [Vendere un orologio d’oro]({{SITE}}/vendi-orologio/guida/vendere-orologio-oro/): valutazione dell’orologio intero e del metallo recuperabile.
 - [Valutare un Rolex Datejust]({{SITE}}/vendi-orologio/guida/valutare-rolex-datejust/): sei esemplari del catalogo, dal 1601 al 116200, per confrontare referenze, materiali, misure e corredo.
+- [Vendere un Omega Speedmaster]({{SITE}}/vendi-orologio/guida/valutare-omega-speedmaster/): tre acquisti documentati per capire cosa cambia fra Moonwatch e Reduced e quali foto inviare.
 
 ## Come funziona
 
