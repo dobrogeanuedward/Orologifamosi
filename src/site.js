@@ -52,7 +52,7 @@ export const BUSINESS = {
     { days: ['Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '15:30', closes: '19:00' },
   ],
   sameAs: ['https://www.google.com/maps?cid=9961046583457619943', 'https://www.orologifamosi.com/vendi-orologio/', 'https://www.facebook.com/OROLOGIFAMOSI/', 'https://www.instagram.com/orologifamosi/', 'https://www.tiktok.com/@of_salvatore', 'https://www.ebay.it/str/orologifamosi', 'https://www.subito.it/utente/8733272'],
-  rating: { value: 4.9, count: 211 },
+  rating: { value: 4.9, count: 217, checked: '28/12/2026' },
   /** Coordinate del Centro Commerciale Medicì (OpenStreetMap), dove c'è il negozio della scheda Google. */
   geo: { lat: 44.47945, lng: 11.63667 },
   /** Immagini caricate nelle tavole: logotipo e foto del negozio con Salvatore. */
