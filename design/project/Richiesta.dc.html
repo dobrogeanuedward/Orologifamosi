@@ -1492,7 +1492,8 @@ video[data-scrubbg]{display:none !important}
 <div class="bench-foot">
 <div class="ring" style="{{ringStyle}}" aria-hidden="true"><span>{{uploadCount}}</span></div>
 <p role="status" style="margin: 0; flex: 1 1 260px; font-size: 15px; color: #e6dccb;">{{benchLine}}</p>
-<a class="tlink" href="{{waHref}}">Preferisci il telefono? Mandale su WhatsApp</a>
+<a class="tlink" href="{{waHref}}">Invia le foto su WhatsApp</a>
+<sc-if value="{{offerCall}}"><button type="button" class="tlink" onClick="{{askCall}}" style="background:transparent;font-size:inherit;">Senza foto? Chiedi di essere richiamato</button></sc-if>
 </div>
 
 <div class="veil" aria-hidden="true"><span class="serif">Lascia qui le foto</span><span class="it">le mettiamo in ordine noi</span></div>
@@ -1939,6 +1940,8 @@ class Component extends DCLogic {
       mobileStep: (quickStep ? (s.sec - 1) + ' di 2' : (s.sec + 1) + ' di 4') + ' · ' + SEC[s.sec], mobileSummary: mobileSummary,
       mobileFillStyle: 'width: ' + (quickStep ? (s.sec === 2 ? (n ? 50 : 0) : (sendOk ? 100 : 50)) : pct) + '%;',
       nextShort: photoAction ? 'Carica foto' : (s.sec < 3 ? 'Avanti' : 'Invia'),
+      offerCall: !n && !talk,
+      askCall: function () { self.setState({ entry: 'Preferisco parlarne', sec: 3, ch: { Telefonata: true }, tried: false }); },
       waHref: 'https://wa.me/393791549804?text=' + encodeURIComponent(msg),
       contactText: chosen.length ? chLabel[chosen[0]] : 'appena possibile',
       sentPrints: sentSrc.map(function (u, i) { var p = sentPos[i]; return { url: u, style: 'left: ' + p[0] + '; top: ' + p[1] + '; transform: rotate(' + p[2] + 'deg); animation-delay: ' + (300 + i * 160) + 'ms;' }; }),

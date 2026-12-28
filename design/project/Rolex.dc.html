@@ -1223,7 +1223,7 @@ video[data-scrubbg]{display:none !important}
 <div class="g-col" style="grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 22px;">
 <p class="eyebrow in"><span>Compriamo Rolex usati da privati</span></p>
 <h1 id="hero-title" class="serif" style="margin: 0; font-size: clamp(56px, 6.4vw, 104px); line-height: .94; letter-spacing: -.02em; color: #ffffff;"><span class="line"><span>Vendi il tuo Rolex</span></span> <span class="line"><span>a Salvatore</span></span></h1>
-<p class="in" style="--d: 380ms; margin: 0; max-width: 42ch; font-size: clamp(18px, 1.5vw, 21px); color: #efe7d8;">In un Rolex conta la referenza prima del nome. Comincia da qui con qualche foto: poi lo vediamo dal vivo, a Medicina (BO) o a Bologna. Valutazione gratuita, pagamento immediato se vendi.</p>
+<p class="in" style="--d: 380ms; margin: 0; max-width: 42ch; font-size: clamp(18px, 1.5vw, 21px); color: #efe7d8;">Vuoi vendere il tuo Rolex a Bologna? Per una prima valutazione gratuita basta una foto, anche se non conosci la referenza. Salvatore lo verifica a Medicina (BO) o a Bologna su appuntamento.</p>
 <div class="in card" id="valutazione" style="--d: 520ms; width: min(100%, 540px); margin-top: 6px;">
 <p class="serif" style="margin: 0; font-size: 28px; line-height: 1; font-weight: 600;">Quale Rolex hai?</p>
 <div role="radiogroup" aria-label="{{pickAria}}" style="display: flex; flex-wrap: wrap; gap: 8px;">
@@ -1239,8 +1239,8 @@ video[data-scrubbg]{display:none !important}
 <sc-if value="{{freeOpen}}" hint-placeholder-val="{{false}}"><label class="more-field swap-in"><span>{{freeLabel}}</span><input type="text" value="{{free}}" onChange="{{setFree}}" placeholder="{{freePh}}"></label></sc-if>
 </div>
 </sc-if>
-<a class="btn" href="{{reqHref}}" onClick="{{saveSel}}" style="width: 100%;">Inizia la valutazione<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<p style="margin: 0; font-size: 14px; color: #4a4c48; text-align: center;">Nessun obbligo · anche senza scatola · oppure <a class="ulink" href="{{waHref}}" style="font-weight: 600; color: #171918;">scrivi su WhatsApp</a></p>
+<a class="btn" href="{{photoHref}}" onClick="{{saveSel}}" style="width: 100%;">Valuta il Rolex con una foto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<p style="margin: 0; font-size: 14px; color: #4a4c48; text-align: center;"><a class="ulink" href="{{reqHref}}" onClick="{{saveSel}}" style="display:inline-flex;align-items:center;min-height:44px;">Scheda guidata</a> · <a class="ulink" href="{{waHref}}" style="display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:#171918;">Scrivi su WhatsApp</a><br>Nessun obbligo · Bonifico immediato se vendi</p>
 </div>
 </div>
 </div>
@@ -1490,11 +1490,11 @@ class Component extends DCLogic {
     var inMore = !free && M.some(function (m) { return m[0] === s.model; });
     var moreList = M.map(function (m) { var on = !free && s.model === m[0]; return { label: m[0], img: m[1] ? '/_blob/' + m[1] : '', hasImg: !!m[1], pressed: on ? 'true' : 'false', pick: function () { self.setState({ model: m[0], freeOpen: false }); } }; });
     var name = sel ? "Rolex " + sel : "Rolex";
-    var msg = 'Buongiorno Salvatore, vorrei una valutazione del mio ' + name + '. Vi scrivo modello, condizioni e corredo e allego le foto.';
+    var msg = 'Buongiorno Salvatore, vorrei una valutazione del mio ' + name + '. Posso mandarti una foto per iniziare?';
     var lines = ["Due minuti, nessun obbligo", "Basta la referenza o una foto", "Anche con i segni del tempo", "Anche vintage", "Anche senza scatola", "Risponde Salvatore", "Risponde Salvatore"];
     var rq = !sel ? 'Richiesta.dc.html?m=' + encodeURIComponent("Rolex") : false ? 'Richiesta.dc.html?m=' + encodeURIComponent(sel) : 'Richiesta.dc.html?m=' + encodeURIComponent("Rolex") + (free ? '&mo=' : '&model=') + encodeURIComponent(sel);
     var saveSel = function () { if (rq.indexOf('?') < 0) { try { sessionStorage.removeItem('of-sel'); } catch (e) {} try { localStorage.removeItem('of-sel'); } catch (e) {} return; } var d = JSON.stringify({ q: rq.split('?')[1], t: Date.now() }); try { sessionStorage.setItem('of-sel', d); } catch (e) {} try { localStorage.setItem('of-sel', d); } catch (e) {} };
-    return { yes: true, reqHref: rq, saveSel: saveSel, models: models, moreList: moreList, more: s.more, moreAttr: s.more ? 'true' : 'false',
+    return { yes: true, reqHref: rq, photoHref: rq + '&via=foto', saveSel: saveSel, models: models, moreList: moreList, more: s.more, moreAttr: s.more ? 'true' : 'false',
       toggleMore: function () { self.setState({ more: !self.state.more }); },
       moreLabel: free ? free : (inMore ? s.model : "Altri modelli"), moreStyle: chipSt(inMore || !!free, false) + ' padding-right: 14px;',
       pickAria: "Modello", moreAria: "Altri modelli Rolex", freeOpen: s.freeOpen, freeAttr: s.freeOpen ? 'true' : 'false', openFree: function () { self.setState({ freeOpen: true }); },
