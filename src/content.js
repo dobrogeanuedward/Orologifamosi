@@ -69,6 +69,8 @@ const ALT = {
 const G = '/vendi-orologio/guida/';
 const R = {
   guide: G,
+  blackBay: G + 'valutare-tudor-black-bay/',
+  santos: G + 'valutare-cartier-santos/',
   submariner: G + 'valutare-rolex-submariner/',
   gmt: G + 'valutare-rolex-gmt-master-ii/',
   dove: `${G}dove-vendere-orologio-usato/`,
@@ -93,6 +95,8 @@ const R = {
 };
 
 const card = {
+  blackBay: { href: R.blackBay, t: 'Valutare un Tudor Black Bay', d: 'Confronta 54, 58, Heritage, GMT e Chrono con le foto di sei esemplari.' },
+  santos: { href: R.santos, t: 'Valutare un Cartier Santos', d: 'Galbée e Santos 100 a confronto per misura, materiale e movimento.' },
   submariner: { href: R.submariner, t: 'Valutare un Rolex Submariner', d: 'Sei referenze a confronto, dal 16800 al 126610LN.' },
   gmt: { href: R.gmt, t: 'Valutare un GMT-Master II', d: 'Dal 16710 al 126720VTNR, con le foto dei nostri acquisti.' },
   archivio: { href: ARCHIVE_ROUTE, t: 'Gli orologi che abbiamo acquistato', d: 'Foto, referenze e schede originali, da sfogliare per marchio.' },
@@ -121,6 +125,77 @@ const FATTI = 'Orologi Famosi di Salvatore Agresta, negozio a Medicina (BO) e se
 // ------------------------------------------------------------------ guide
 
 const guide = [
+  {
+    slug: 'black-bay', route: R.blackBay, link: 'GuidaBlackBay', hero: IMG.tudor, published: '2026-12-28',
+    title: 'Valutazione Tudor Black Bay usato | 54, 58, GMT e Chrono',
+    description: 'Vuoi vendere un Tudor Black Bay? Confronta sei esemplari acquistati, dal 54 al 58 GMT. Invia una foto per una prima valutazione gratuita con Salvatore.',
+    crumb: 'Tudor Black Bay', about: ['Tudor Black Bay 58', 'Tudor Black Bay 54', 'Valutazione Tudor usato'],
+    data: {
+      kicker: 'Tudor Black Bay', kickerSub: 'Sei orologi acquistati',
+      h1: 'Come valutare il tuo Tudor Black Bay',
+      lead: 'Sulla garanzia leggi 79030N oppure 79000N? Cambia una sola cifra. Nel nostro archivio il primo è un Black Bay 58 da 39 mm, il secondo un 54 da 37 mm.',
+      brief: 'Parti dal codice sulla garanzia e confronta le foto qui sotto. Per una prima valutazione gratuita manda a Salvatore il quadrante e la chiusura del bracciale. Se hai un secondo cinturino o le maglie tolte per adattarlo al polso, includili nella foto.',
+      brand: 'Tudor', model: 'Black Bay', requestMode: 'foto', requestLabel: 'Valuta il tuo Black Bay',
+      chatPrompt: 'Buongiorno Salvatore, vorrei vendere il mio Tudor Black Bay. Posso mandarti una foto per capire quale versione ho?',
+      examples: [
+        ...referenceExamples('Tudor', 'Black Bay', [109]),
+        ...referenceExamples('Tudor', 'Black Bay 58', [108]),
+        ...referenceExamples('Tudor', 'Black Bay', [120]),
+        ...referenceExamples('Tudor', 'Black Bay GMT', [196,224]),
+        ...referenceExamples('Tudor', 'Black Bay', [150]),
+      ],
+      sections: [
+        { id: 'misure', nav: '54, 58 e Heritage', h: 'Dal Black Bay 54 all’Heritage da 41 mm',
+          p: ['Se confronti fotografie scattate a distanze diverse, il 54 e il 58 possono sembrare grandi uguali. Usa come riferimento la misura della cassa riportata sulla scheda e controlla il codice completo sui tuoi documenti.'],
+          list: [
+            { b: '79000N · Black Bay 54', t: 'Il nostro esemplare del 2024 misura 37 mm. Per documentare eventuali segni sul bordo della cassa, fotografalo anche di profilo.' },
+            { b: '79030N · Black Bay 58', t: 'Il 58 nero del 2025 misura 39 mm. Se lo indossi su un cinturino diverso, fai vedere anche il bracciale che hai conservato.' },
+            { b: '79220R · Heritage', t: 'L’esemplare del 2014 misura 41 mm e ha la lunetta rossa. Una foto frontale a fuoco permette di leggere le scritte nella parte bassa del quadrante.' },
+          ] },
+        { id: 'funzioni', nav: 'GMT e Chrono', h: 'Due GMT di taglia diversa e un cronografo',
+          p: ['Il Black Bay GMT 79830RB del 2024 misura 41 mm. Il 58 GMT 7939G1A0NRU del 2025 ne misura 39. Inquadra tutta la scala delle 24 ore e la lancetta aggiuntiva. Se il codice sulla garanzia ha un suffisso, riportalo per intero nel campo Referenza.',
+              'Il Chrono 79350 del 2019 ha due pulsanti accanto alla corona. Se il cronografo si ferma o non torna a zero, descrivi quello che hai osservato. Puoi chiedere una valutazione anche prima di decidere se farlo revisionare.'] },
+        { id: 'vendita', nav: 'La proposta', h: 'Quanto può valere il tuo esemplare?',
+          p: ['Per confrontare due offerte verifica che si riferiscano alla stessa versione, con gli stessi accessori. Salvatore controlla di persona cassa, bracciale, movimento e corredo prima di formulare la proposta. Puoi incontrarlo a Medicina o a Bologna su appuntamento.'],
+          list: [{ b: 'Guarda gli altri Tudor acquistati', href: archiveBrandRoute('Tudor'), t: 'Cerca per modello o referenza anche tra Royal, Pelagos e altri Black Bay.' }] },
+      ],
+      related: [card.corredo, card.valore, card.lontano], ctaH: 'Hai un Black Bay senza garanzia?',
+      ctaP: 'Mandaci una foto frontale e una della chiusura. Se hai dubbi sul modello lascia vuota la referenza.',
+    },
+  },
+  {
+    slug: 'santos', route: R.santos, link: 'GuidaSantos', hero: IMG.banco, published: '2026-12-28',
+    title: 'Valutazione Cartier Santos usato | Galbée e Santos 100',
+    description: 'Sei Cartier Santos acquistati da Orologi Famosi. Confronta misure, referenze e movimento del tuo Galbée o Santos 100 e richiedi una valutazione gratuita.',
+    crumb: 'Cartier Santos', about: ['Cartier Santos Galbée', 'Cartier Santos 100', 'Vendere Cartier usato'],
+    data: {
+      kicker: 'Cartier Santos', kickerSub: 'Galbée e Santos 100',
+      h1: 'Quanto vale il tuo Cartier Santos?',
+      lead: 'Due Santos Galbée possono avere le stesse dimensioni e movimenti diversi. Se vuoi vendere il tuo, una foto del quadrante e una del fondello aiutano Salvatore a riconoscere la versione.',
+      brief: 'Cerca la referenza sui documenti e fotografa le incisioni visibili sul retro senza aprire la cassa. Per la valutazione sono utili anche la misura del bracciale, le maglie in più e le ricevute degli interventi.',
+      brand: 'Cartier', model: 'Santos', requestMode: 'foto', requestLabel: 'Valuta il tuo Santos',
+      chatPrompt: 'Buongiorno Salvatore, vorrei una valutazione del mio Cartier Santos. Posso mandarti le foto del quadrante e del fondello?',
+      examples: [
+        ...referenceExamples('Cartier','Santos',[158,141,62,168]),
+        ...referenceExamples('Cartier','Santos 100',[81,52]),
+      ],
+      sections: [
+        { id: 'galbee', nav: 'Galbée', h: 'Galbée al quarzo o automatico?',
+          p: ['Nel nostro archivio ci sono due coppie di Galbée con misure uguali. Il confronto aiuta a capire perché una fotografia al polso, da sola, può lasciare dubbi.'],
+          list: [
+            { b: '24 × 35 mm · 1565 e 2423', t: 'Il 1565 del 2005 è al quarzo. Il 2423 del 2015 è automatico. Entrambi sono in acciaio. Se l’orologio è fermo, indica da quanto tempo e allega una foto dell’ultima ricevuta di assistenza, se disponibile.' },
+            { b: '29 × 41 mm · 1566 e 2319', t: 'Il 1566 del 2001 è in acciaio e oro con movimento al quarzo. Il 2319 del 2005 è in acciaio e automatico. Fotografa lunetta e bracciale alla luce naturale per distinguere bene i materiali.' },
+          ] },
+        { id: 'cento', nav: 'Santos 100', h: 'Santos 100 medio o XL?',
+          p: ['Le schede riportano 36 × 44 mm per il 2878 del 2012 e 38 × 50 mm per il 2656 del 2005. Se la tua garanzia riporta solo il nome della collezione, manda una foto del retro e della chiusura. Specifica se hai cambiato cinturino e se conservi la fibbia Cartier.'] },
+        { id: 'bracciale', nav: 'Bracciale e corredo', h: 'Che cosa portare alla valutazione',
+          p: ['Disponi su un piano l’orologio, le maglie sciolte e gli eventuali ricambi. Una foto d’insieme mostra cosa accompagna il Santos. Salvatore verifica poi dal vivo il gioco del bracciale, la chiusura e le condizioni delle superfici prima di proporti l’acquisto.'],
+          list: [{ b: 'Altre versioni Cartier', href: archiveBrandRoute('Cartier'), t: 'Sfoglia il catalogo storico e confronta le fotografie anche se hai un Tank o un altro modello.' }] },
+      ],
+      related: [card.foto, card.eredita, card.corredo, card.lontano],
+      ctaH: 'Non sai quale Santos hai?', ctaP: 'Invia le fotografie per un primo esame gratuito. Puoi farlo anche se non hai più la scatola o la garanzia.',
+    },
+  },
   {
     slug: 'submariner', route: R.submariner, link: 'GuidaSubmariner', hero: IMG.mano, published: '2026-12-28',
     title: 'Valutazione Rolex Submariner usato | Date e No Date',
@@ -735,7 +810,7 @@ const guide = [
     },
   },
   {
-    slug: 'speedmaster', route: R.speedmaster, link: 'GuidaSpeedmaster', hero: IMG.speedmaster, published: '2026-12-12',
+    slug: 'speedmaster', route: R.speedmaster, link: 'GuidaSpeedmaster', hero: IMG.speedmaster, published: '2026-12-12', modified: '2026-12-28',
     title: 'Vendere un Omega Speedmaster: valutazione di Moonwatch e Reduced | Orologi Famosi',
     description: 'Tre Omega Speedmaster realmente acquistati. Confronta Moonwatch e Reduced, scopri cosa conta nella valutazione e proponi il tuo partendo da una foto.',
     crumb: 'Valutare uno Speedmaster', about: ['vendere Omega Speedmaster', 'valutazione Speedmaster Moonwatch', 'vendere Speedmaster Reduced'],
@@ -744,7 +819,12 @@ const guide = [
       h1: 'Vendere un Omega Speedmaster usato',
       lead: 'Vuoi vendere uno Speedmaster? Mandaci una foto. Salvatore Agresta identifica la versione e ti dice quali dettagli servono prima della verifica.',
       brief: 'Il valore di uno Speedmaster usato dipende dalla referenza, dalle condizioni del cronografo, dall’originalità delle parti, dalle revisioni e dal corredo. Il Moonwatch 145.0022 e il Reduced 175.0032 richiedono confronti diversi. La valutazione è gratuita e la proposta di acquisto arriva dopo aver visto l’orologio.',
-      brand: 'Omega', model: 'Speedmaster', requestMode: 'foto',
+      brand: 'Omega', model: 'Speedmaster', requestMode: 'foto', requestLabel: 'Valuta il tuo Speedmaster',
+      chatPrompt: 'Buongiorno Salvatore, vorrei vendere il mio Omega Speedmaster. Posso inviarti una foto per una prima valutazione?',
+      examples: [
+        ...referenceExamples('Omega','Speedmaster Moonwatch',[228,221]),
+        ...referenceExamples('Omega','Speedmaster Reduced',[229]),
+      ],
       sections: [
         { id: 'confronto', nav: 'Tre Speedmaster acquistati', h: 'Tre Speedmaster che abbiamo acquistato',
           list: [
@@ -836,9 +916,10 @@ const brands = [
     lead: 'Da quando Tudor ha ritrovato la sua strada con il Black Bay, è uno dei marchi che ci propongono più spesso. E i Tudor vintage, figli diretti di Rolex, sono un capitolo a parte.',
     brief: 'Valutiamo e acquistiamo Tudor usati da privati: Black Bay in tutte le versioni, Pelagos, Royal, Ranger e i Tudor Submariner e Oyster Prince vintage. Contano referenza, condizioni di cassa e bracciale, corredo con la garanzia e, sui vintage, l’originalità dei pezzi.',
     collections: [
-      { b: 'Black Bay', t: '58, 54, 41, GMT, Chrono, Pro, Fifty-Eight 925 e Bronze. È la famiglia più richiesta.' },
+      { b: 'Black Bay', href: R.blackBay, t: 'Confronta sei Black Bay acquistati da Salvatore, dal 54 al 58 GMT e al Chrono.' },
       { b: 'Pelagos', t: 'Pelagos 42, 39 e FXD, in titanio: contano bracciale e cinturini originali.' },
-      { b: 'Royal e 1926', t: 'Gli orologi più classici della casa, anche con quadranti gioiello.' },
+      { b: 'Royal', href: archiveBrandRoute('Tudor') + '#orologio-155', t: 'Il Royal 28500 con quadrante salmone del 2025 misura 38 mm. Il 28600 blu del 2023 misura 41 mm e indica anche il giorno della settimana. Per valutare il tuo, fotografa quadrante e bracciale integrato.' },
+      { b: '1926', t: 'Indica la misura della cassa e allega una foto del quadrante.' },
       { b: 'Ranger e Heritage', t: 'Orologi da campo e riedizioni di modelli storici.' },
       { b: 'Vintage', t: 'Tudor Submariner (7922, 7928, 79090 e altri), Oyster Prince, Monte Carlo, Prince Date: spesso con cassa e corona Rolex.' },
     ],
@@ -1168,7 +1249,7 @@ const hub = {
     points: [],
     sections: [
       { id: 'elenco', nav: 'Partire dalle foto', h: 'Che orologio ho e quanto può valere?',
-        list: [card.identifica, card.valore, card.datejust, card.submariner, card.gmt, card.speedmaster, card.foto, card.marchi, card.archivio].map(({ t, href, d }) => ({ b: t, href, t: d })) },
+        list: [card.identifica, card.valore, card.datejust, card.submariner, card.gmt, card.speedmaster, card.blackBay, card.santos, card.foto, card.marchi, card.archivio].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'situazioni', nav: 'Corredo e condizioni', h: 'Se è ereditato, vintage, fermo o senza documenti',
         list: [card.eredita, card.corredo, card.fermo, card.vintage, card.oro].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'vendita', nav: 'Scegliere come vendere', h: 'Dove vendo, come avviene il ritiro e quando incasso?',
@@ -1198,8 +1279,8 @@ export const CONTENT_PAGES = [
   ...archivePages({ routes: R, hero: IMG.movimento, brandGuides: new Map([
     ['rolex', { href: R.datejust, t: 'Valutare un Rolex Datejust', d: 'Sei Datejust a confronto.' }],
     ['omega', card.speedmaster],
-    ['cartier', { href: R.cartier + '#caso-valutazione', t: 'Vendere un Cartier', d: 'Come riconoscere e far valutare un Santos o un Tank.' }],
-    ...brands.map(brand => [brand.slug, { href: `/vendi-${brand.slug}/`, t: `Valutare un ${brand.brand}`, d: 'Quali dettagli verificare prima di proporre il tuo.' }]),
+    ['cartier', card.santos],
+    ...brands.map(brand => [brand.slug, brand.slug === 'tudor' ? card.blackBay : { href: `/vendi-${brand.slug}/`, t: `Valutare un ${brand.brand}`, d: 'Quali dettagli verificare prima di proporre il tuo.' }]),
   ]) }),
 ];
 export const CONTENT_ROUTES = R;
