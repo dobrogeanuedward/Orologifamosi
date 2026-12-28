@@ -1503,7 +1503,7 @@ video[data-scrubbg]{display:none !important}
 
 <sc-if value="{{is3}}" hint-placeholder-val="{{false}}">
 <section class="swap-in" aria-labelledby="t3" style="display: flex; flex-direction: column; gap: 30px;">
-<h1 id="t3" class="serif h-sec">Come vuoi essere ricontattato?</h1>
+<h1 id="t3" class="serif h-sec">{{contactTitle}}</h1>
 <div style="display: flex; flex-direction: column; gap: 12px;">
 <p class="lab">Canale <span>· scegline uno, potrai sempre cambiarlo con noi</span></p>
 <div role="radiogroup" aria-label="Canale" class="ch-grid">
@@ -1517,6 +1517,8 @@ video[data-scrubbg]{display:none !important}
 </div>
 </div>
 
+<sc-if value="{{booking}}"><label class="field"><span>Giorno e orario preferiti <em>facoltativo</em></span><textarea rows="2" maxlength="1800" value="{{notes}}" onChange="{{setNotes}}" placeholder="Es. venerdì alle 16, per valutare un Rolex Datejust"></textarea></label>
+<p style="margin:0;font-size:15px;">Salvatore ti ricontatta per confermare giorno e ora. La valutazione è gratuita e senza obbligo di vendita.</p></sc-if>
 <sc-if value="{{wantsVisit}}" hint-placeholder-val="{{false}}"><p class="swap-in" style="margin: 0; font-size: 15px; color: #4a4c48;">Il negozio è in Via Licurgo Fava 421 a Medicina (BO), presso il Centro Commerciale Medici, lunedì 15–19, da martedì a sabato 9:30–13 e 15:30–19. Per una valutazione con calma, scrivi prima.</p></sc-if>
 <sc-if value="{{wantsBologna}}" hint-placeholder-val="{{false}}"><p class="swap-in" style="margin: 0; font-size: 15px; color: #4a4c48;">A Bologna riceviamo in una sede riservata, su appuntamento: l’indirizzo te lo diamo noi, insieme a giorno e ora.</p></sc-if>
 
@@ -1561,7 +1563,7 @@ video[data-scrubbg]{display:none !important}
 <div><dt>Ti ricontatta</dt><dd>{{cardContact}}</dd></div>
 </dl>
 <div class="dos-meter"><div aria-hidden="true"><i style="{{fillStyle}}"></i></div><span>{{pct}}%</span></div>
-<button type="button" class="btn" onClick="{{send}}" disabled="{{sendDisabled}}" data-ready="{{sendReady}}" data-busy="{{busyAttr}}" style="{{sendStyle}}">Inviaci la scheda</button>
+<button type="button" class="btn" onClick="{{send}}" disabled="{{sendDisabled}}" data-ready="{{sendReady}}" data-busy="{{busyAttr}}" style="{{sendStyle}}">{{sendLabel}}</button>
 <p class="dos-why">{{sendWhy}}</p>
 <div style="display: flex; align-items: center; gap: 12px; border-top: 1px solid #efe6d2; padding-top: 14px;"><img src="/_blob/3a227ace35d1239485fa3444a4874fca" alt="" style="width: 44px; height: 44px; border-radius: 999px; object-fit: cover; object-position: 50% 18%;"><p style="margin: 0; font-size: 14px; color: #4a4c48;">La legge Salvatore Agresta, di persona. Nessuna stima automatica, nessun obbligo.</p></div>
 </div>
@@ -1685,6 +1687,7 @@ class Component extends DCLogic {
       if (q.get('mo')) patch.modelOther = q.get('mo');
       if (b && (mo || q.get('mo'))) patch.sec = 1;
       if (go === 'foto') { patch.mode = 'form'; patch.sec = 2; if (b) patch.arrived = true; }
+      if (go === 'visita') { patch.mode = 'form'; patch.sec = 3; patch.entry = 'Preferisco parlarne'; patch.ch = { 'Visita a Medicina (BO)': true }; }
       if (go === 'parla') { patch.mode = 'form'; patch.sec = 3; patch.ch = { Telefonata: true }; }
       if (Object.keys(patch).length) this.setState(patch);
       else { var dr = null; try { dr = JSON.parse(localStorage.getItem('of-draft') || 'null'); } catch (e) {}
@@ -1817,6 +1820,7 @@ class Component extends DCLogic {
     var digits = s.phone.replace(/\D/g, '').length;
     var phoneOk = digits >= 8, emailOk = /\S+@\S+\.\S+/.test(s.email);
     var phoneBad = (!!s.phone && !phoneOk) || (!!s.tried && !s.phone), emailBad = (!!s.email && !emailOk) || (!!s.tried && !s.email);
+    var booking = !!(s.ch['Visita a Medicina (BO)'] || s.ch['Visita a Bologna']);
     var wantsTime = !!(s.ch.Telefonata || s.ch['Visita a Medicina (BO)']);
     var dayDefs = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'], timeDefs = [['Mattina', '9–12'], ['Pomeriggio', '14–18'], ['Sera', 'dopo le 18']];
     var whenTxt = (dayDefs.filter(function (d) { return s.days[d]; }).join(', ') + ' ' + timeDefs.filter(function (t) { return s.times[t[0]]; }).map(function (t) { return t[0].toLowerCase(); }).join(', ')).trim();
@@ -1853,7 +1857,7 @@ class Component extends DCLogic {
     var sums = [watchName || 'marchio e modello', s.cond || (kitNames.length ? kitNames.join(', ') : 'stato e accessori'), n ? n + ' foto' : 'le foto', chosen.length ? chosen.join(', ') : 'come ricontattarti'];
     var done = [hasBrand, !!(s.cond || kitNames.length), n > 0, sendOk];
     var send = function () { if (sendOk) { try { localStorage.removeItem('of-draft'); } catch (e) {} self.setState({ sent: true, view: 0, restored: false }); window.scrollTo({ top: 0, behavior: 'smooth' }); } };
-    var nextLabels = ['Continua: condizioni', 'Continua: le foto', 'Continua: il contatto', 'Inviaci la scheda'];
+    var nextLabels = ['Continua: condizioni', 'Continua: le foto', 'Continua: il contatto', booking ? 'Richiedi appuntamento' : 'Inviaci la scheda'];
     var photoAction = s.sec === 2 && needsPhoto;
     var hints = [hasBrand ? 'Il resto è facoltativo, anche il modello.' : 'Scegli o scrivi il marchio.', 'Tutto facoltativo: salta pure.', n ? 'Puoi già continuare.' : (needsPhoto ? 'Basta una foto per passare ai contatti.' : 'Puoi continuare anche senza foto e mandarle dopo.'), sendOk ? '' : why];
     var quickStep = photoFirst && s.sec >= 2;
@@ -1921,6 +1925,8 @@ class Component extends DCLogic {
       removeView: function () { var p = vp; if (p) { try { URL.revokeObjectURL(p.url); } catch (e) {} } self.setState({ photos: self.state.photos.filter(function (x) { return x.id !== s.view; }), view: 0 }); },
       replaceView: function (e) { var f = e.target.files && e.target.files[0]; if (!f || !vp) return; var kind = vp.kind; try { URL.revokeObjectURL(vp.url); } catch (er) {} var rest = self.state.photos.filter(function (x) { return x.id !== vp.id; }); self.setState({ photos: rest, view: 0 }); setTimeout(function () { addFiles([f], kind); }, 0); e.target.value = ''; },
       channels: CH.map(function (c) { var on = !!s.ch[c[0]]; return { label: c[0], hint: c[1], ic: { WhatsApp: 'chat', Telefonata: 'phone', Email: 'mail', 'Visita a Medicina (BO)': 'visit', 'Visita a Bologna': 'visit' }[c[0]], pressed: on ? 'true' : 'false', pick: function () { var o = {}; o[c[0]] = true; self.setState({ ch: o }); } }; }),
+      booking: booking, contactTitle: booking ? 'Richiedi una visita per la valutazione' : 'Come vuoi essere ricontattato?',
+      sendLabel: booking ? 'Richiedi appuntamento' : 'Inviaci la scheda',
       wantsTime: wantsTime, wantsVisit: !!s.ch['Visita a Medicina (BO)'], wantsBologna: !!s.ch['Visita a Bologna'],
       days: dayDefs.map(function (d) { var on = !!s.days[d]; return { label: d, pressed: on ? 'true' : 'false', pick: function () { var o = Object.assign({}, s.days); if (on) delete o[d]; else o[d] = true; self.setState({ days: o }); } }; }),
       times: timeDefs.map(function (t) { var on = !!s.times[t[0]]; return { label: t[0], hint: t[1], pressed: on ? 'true' : 'false', pick: function () { var o = Object.assign({}, s.times); if (on) delete o[t[0]]; else o[t[0]] = true; self.setState({ times: o }); } }; }),
