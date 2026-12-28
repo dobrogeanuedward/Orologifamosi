@@ -65,6 +65,13 @@ function setupTracking(cfg) {
   if (cfg.page === 'richiesta') {
     let started = false;
     const start = () => { if (!started) { started = true; track('modulo_inizio'); } };
+    // Le scelte a pulsante e il trascinamento non generano input.
+    document.addEventListener('click', (e) => {
+      if (e.target?.closest?.('.brand-grid button, .model-grid button, button.ch.pick, [data-request-call]')) start();
+    }, { capture: true, passive: true });
+    document.addEventListener('drop', (e) => {
+      if (e.dataTransfer?.files?.length && e.target?.closest?.('.bench')) start();
+    }, { capture: true, passive: true });
     document.addEventListener('input', start, { capture: true, passive: true });
     document.addEventListener('change', start, { capture: true, passive: true });
   }

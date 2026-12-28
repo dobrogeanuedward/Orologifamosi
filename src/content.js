@@ -7,7 +7,7 @@
  */
 import fs from 'node:fs';
 import { registerBrandPage } from './seo.js';
-import { ARCHIVE_ROUTE, archiveBrandRoute, archivePages } from './archivio.js';
+import { ARCHIVE_ROUTE, archiveBrandRoute, archivePages, referenceExamples } from './archivio.js';
 const CATALOGO = (() => { try { return JSON.parse(fs.readFileSync(new URL('./catalogo.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 const CAT_URL = 'https://www.venditaorologiusati.it/catalogo';
 
@@ -69,6 +69,8 @@ const ALT = {
 const G = '/vendi-orologio/guida/';
 const R = {
   guide: G,
+  submariner: G + 'valutare-rolex-submariner/',
+  gmt: G + 'valutare-rolex-gmt-master-ii/',
   dove: `${G}dove-vendere-orologio-usato/`,
   valore: `${G}quanto-vale-orologio-usato/`,
   corredo: `${G}vendere-orologio-senza-scatola-garanzia/`,
@@ -91,6 +93,8 @@ const R = {
 };
 
 const card = {
+  submariner: { href: R.submariner, t: 'Valutare un Rolex Submariner', d: 'Sei referenze a confronto, dal 16800 al 126610LN.' },
+  gmt: { href: R.gmt, t: 'Valutare un GMT-Master II', d: 'Dal 16710 al 126720VTNR, con le foto dei nostri acquisti.' },
   archivio: { href: ARCHIVE_ROUTE, t: 'Gli orologi che abbiamo acquistato', d: 'Foto, referenze e schede originali, da sfogliare per marchio.' },
   dove: { href: R.dove, t: 'Dove vendere un orologio usato', d: 'Piattaforme, annunci, compro oro, negozio: pro e contro di ogni strada.' },
   valore: { href: R.valore, t: 'Quanto vale il mio orologio', d: 'Da cosa dipende il prezzo e perché le stime online ingannano.' },
@@ -100,7 +104,7 @@ const card = {
   foto: { href: R.foto, t: 'Le foto per la valutazione', d: 'Quali scatti servono e come farli con il telefono.' },
   vintage: { href: R.vintage, t: 'Orologi vintage', d: 'Cosa conta in un orologio d’epoca e cosa non toccare.' },
   fermo: { href: R.fermo, t: 'Orologio fermo o da revisionare', d: 'Si può proporre anche se non funziona.' },
-  lontano: { href: R.lontano, t: 'Vendere da lontano', d: 'Primo esame da tutta Italia e ritiro concordato con corriere specializzato.' },
+  lontano: { href: R.lontano, t: 'Valutazione gratuita online', d: 'Primo esame da tutta Italia e ritiro concordato con corriere specializzato.' },
   identifica: { href: R.identifica, t: 'Che orologio ho?', d: 'Come riconoscere modello e referenza dalle foto e dai documenti.' },
   collezione: { href: R.collezione, t: 'Vendere più orologi', d: 'Come preparare una collezione o un gruppo di orologi di famiglia.' },
   permuta: { href: R.permuta, t: 'Vendita o permuta?', d: 'Come confrontare l’offerta, il conguaglio e il prezzo del prossimo orologio.' },
@@ -117,6 +121,65 @@ const FATTI = 'Orologi Famosi di Salvatore Agresta, negozio a Medicina (BO) e se
 // ------------------------------------------------------------------ guide
 
 const guide = [
+  {
+    slug: 'submariner', route: R.submariner, link: 'GuidaSubmariner', hero: IMG.mano, published: '2026-12-28',
+    title: 'Valutazione Rolex Submariner usato | Date e No Date',
+    description: 'Confronta sei Rolex Submariner acquistati da Salvatore. Dal 16800 al 124060, scegli la tua referenza o invia una foto per una prima valutazione gratuita.',
+    crumb: 'Rolex Submariner', about: ['Valutazione Rolex Submariner', 'Submariner Date', 'Submariner No Date'],
+    data: {
+      kicker: 'Rolex Submariner', kickerSub: 'Date e No Date',
+      h1: 'Quanto vale il tuo Rolex Submariner?',
+      lead: 'Guarda a ore tre. Se c’è la finestrella della data, parti dai modelli Date. Se vedi un indice, confronta i No Date. Una foto del quadrante basta per iniziare.',
+      brief: 'Per valutare il tuo Submariner, Salvatore verifica la referenza, lo stato della cassa e del bracciale e quali parti sono state sostituite. Se hai le ricevute delle revisioni, fotografale insieme alla garanzia.',
+      brand: 'Rolex', model: 'Submariner', requestMode: 'foto', requestLabel: 'Valuta il tuo Submariner',
+      chatPrompt: 'Buongiorno Salvatore, vorrei vendere il mio Rolex Submariner. Posso mandarti una foto per una prima valutazione?',
+      examples: referenceExamples('Rolex','Submariner',[46,113,201,50,76,237]),
+      sections: [
+        { id: 'data', nav: 'Date o No Date', h: 'Due Submariner senza data, due misure diverse',
+          p: ['Il 114060 del 2017 e il 124060 del 2025 in archivio hanno entrambi il quadrante senza data. Le schede riportano rispettivamente 40 e 41 mm. In una foto al polso quel millimetro è difficile da distinguere. Se hai la garanzia, cerca il codice del modello e confrontalo con le due schede.'] },
+        { id: 'date', nav: 'Le varianti Date', h: 'Dal 16800 alle versioni con lunetta verde',
+          list: [
+            { b: '16800 del 1983', t: 'Per un esemplare di questa età sono utili una foto ravvicinata degli indici e le ricevute di assistenza. Se hai conservato i componenti sostituiti, segnalalo.' },
+            { b: '16610LV e 116610LV', t: 'Guarda insieme lunetta e quadrante. Nel primo esempio la lunetta verde incornicia un quadrante nero. Nel secondo, detto Hulk, anche il quadrante è verde. Scatta la foto in luce diffusa per evitare che i riflessi nascondano il colore.' },
+            { b: '126610LN', t: 'Il nostro esemplare del 2026 ha cassa da 41 mm. Aggiungi una foto della chiusura aperta e delle eventuali maglie rimosse.' },
+          ] },
+        { id: 'proposta', nav: 'La proposta', h: 'Come arriviamo alla proposta di acquisto',
+          p: ['Due orologi con la stessa referenza possono presentare usura e corredi diversi. Dopo il primo esame gratuito dalle foto, Salvatore controlla l’orologio dal vivo a Medicina o a Bologna su appuntamento. Se accetti la proposta, il pagamento avviene con bonifico immediato.'],
+          list: [{ b: 'Tutti i Rolex acquistati', href: archiveBrandRoute('Rolex'), t: 'Cerca anche le varianti non presenti nella selezione.' }] },
+      ],
+      related: [card.gmt, card.datejust, card.vintage, card.lontano],
+      ctaH: 'Non trovi il tuo Submariner?', ctaP: 'Mandaci il quadrante e la chiusura. Puoi cominciare anche senza la referenza o la scatola.',
+    },
+  },
+  {
+    slug: 'gmt', route: R.gmt, link: 'GuidaGmt', hero: IMG.velluto, published: '2026-12-28',
+    title: 'Valutazione Rolex GMT-Master II usato | Pepsi e Batman',
+    description: 'Quale GMT-Master II hai? Confronta foto e referenze di sei Rolex acquistati, dal 16710 al 126720VTNR. Chiedi una valutazione gratuita a Salvatore.',
+    crumb: 'Rolex GMT-Master II', about: ['Rolex GMT-Master II', 'GMT Pepsi', 'GMT Batman'],
+    data: {
+      kicker: 'Rolex GMT-Master II', kickerSub: 'Referenze e lunette',
+      h1: 'Vendere un Rolex GMT-Master II',
+      lead: 'Hai un Pepsi o un Batman? Lo stesso soprannome può indicare più referenze. Confronta il tuo GMT con quelli acquistati da Salvatore o mandagli una foto per una prima valutazione gratuita.',
+      brief: 'Fotografa la lunetta intera, la corona e il bracciale. Se hai la garanzia, cerca la referenza completa di lettere. Per esempio, 116710BLNR e 126710BLNR si distinguono già nella seconda cifra.',
+      brand: 'Rolex', model: 'GMT-Master II', requestMode: 'foto', requestLabel: 'Valuta il tuo GMT',
+      chatPrompt: 'Buongiorno Salvatore, vorrei una valutazione del mio Rolex GMT-Master II. Posso inviarti le foto?',
+      examples: referenceExamples('Rolex','GMT-Master II',[68,27,239,69,174,45]),
+      sections: [
+        { id: 'lunetta', nav: 'Colore e codice', h: 'Quale GMT hai al polso?',
+          list: [
+            { b: 'Rosso e blu · Pepsi', t: 'Confronta il 16710 del 2006 con il 126710BLRO del 2023. Il colore da solo lascia aperte entrambe le possibilità. Se la lunetta è stata cambiata, indica quando e se hai ancora la precedente.' },
+            { b: 'Blu e nero · BLNR', t: 'Nel nostro archivio trovi un 116710BLNR del 2013 e un 126710BLNR del 2024. Oltre alla garanzia, fotografa le maglie e la chiusura. Il bracciale può essere cambiato nel tempo.' },
+            { b: 'Nero · 116710LN', t: 'Nella scheda del 2009 trovi un esempio con corredo. Anche se hai solo l’orologio, puoi iniziare dalla foto del quadrante.' },
+            { b: 'Verde e nero · 126720VTNR', t: 'La corona è a sinistra. Per mostrare correttamente il lato della cassa, usa la fotocamera posteriore e tieni il dodici in alto.' },
+          ] },
+        { id: 'controllo', nav: 'Controllo dal vivo', h: 'Cosa resta da verificare dopo le foto?',
+          p: ['Salvatore esamina il movimento, la regolazione delle lancette e le condizioni del bracciale. Porta anche le maglie sciolte e i documenti delle revisioni. La proposta di acquisto arriva dopo la verifica di persona.'],
+          list: [{ b: 'Valutazione a Bologna o a Medicina', href: R.rolex, t: 'Scegli come contattare Salvatore e concorda la visita.' }] },
+      ],
+      related: [card.submariner, card.datejust, card.corredo, card.lontano],
+      ctaH: 'Vuoi proporre il tuo GMT?', ctaP: 'Invia una foto del quadrante. Se non conosci la referenza, lascia il campo vuoto.',
+    },
+  },
   {
     slug: 'dove', route: R.dove, link: 'GuidaDove', hero: IMG.tavolo,
     title: 'Dove vendere un orologio di lusso usato: le strade a confronto | Orologi Famosi',
@@ -188,16 +251,16 @@ const guide = [
     },
   },
   {
-    slug: 'valore', route: R.valore, link: 'GuidaValore', hero: IMG.banco, modified: '2026-12-09',
+    slug: 'valore', route: R.valore, link: 'GuidaValore', hero: IMG.banco, modified: '2026-12-28',
     title: 'Quanto vale il mio orologio usato? Da cosa dipende il prezzo | Orologi Famosi',
     description: 'Referenza, condizioni, corredo, revisioni, mercato: cosa decide il valore di un orologio usato e perché le quotazioni online non bastano. Valutazione gratuita a Medicina (BO) e Bologna.',
     crumb: 'Quanto vale il mio orologio', about: ['valutazione orologi usati', 'quotazioni orologi', 'prezzo orologio usato'],
     data: {
       kicker: 'Guida', kickerSub: 'quanto vale un orologio usato',
       h1: 'Quanto vale il mio orologio usato?',
-      lead: 'È la prima domanda che ci fanno tutti. La risposta onesta è: dipende da cose che si vedono solo guardandolo. Ecco quali, così sai cosa aspettarti.',
+      lead: 'Parti dalla referenza e confronta esemplari con lo stesso quadrante, bracciale e corredo. Qui trovi tre casi reali. Se vuoi vendere il tuo, Salvatore può fare un primo esame gratuito dalle foto.',
       brief: 'Il valore di un orologio usato dipende soprattutto da referenza e anno, condizioni di cassa, quadrante e movimento, originalità dei pezzi, corredo e richiesta del mercato per quel modello. Due orologi con lo stesso nome possono valere in modo molto diverso: per questo la cifra seria arriva solo dopo averlo visto dal vivo.',
-      requestMode: 'foto',
+      requestMode: 'foto', requestLabel: 'Chiedi la valutazione gratuita',
       points: ['Le quotazioni online sono prezzi richiesti, non prezzi incassati.', 'Scatola e garanzia aiutano, ma non sono indispensabili.', 'Non far lucidare né revisionare l’orologio prima della valutazione.'],
       sections: [
         { id: 'fattori', nav: 'Cosa decide il valore', h: 'Cosa decide il valore',
@@ -292,14 +355,16 @@ const guide = [
     },
   },
   {
-    slug: 'eredita', route: R.eredita, link: 'GuidaEredita', hero: IMG.libro,
-    title: 'Vendere un orologio ereditato: cosa sapere prima di decidere | Orologi Famosi',
+    slug: 'eredita', route: R.eredita, link: 'GuidaEredita', hero: IMG.libro, modified: '2026-12-28',
+    title: 'Orologio ereditato | Come riconoscerlo e farlo valutare',
     description: 'Hai ereditato un orologio e non sai cosa valga? Come capirlo, cosa fare tra più eredi, come venderlo senza svenderlo. Valutazione gratuita di persona a Medicina (BO) e Bologna.',
     crumb: 'Un orologio ereditato', about: ['orologio ereditato', 'eredità', 'valutazione orologio'],
     data: {
       kicker: 'Guida', kickerSub: 'orologi ereditati e di famiglia',
-      h1: 'Vendere un orologio ereditato',
-      lead: 'Spesso arriva in una scatola insieme ad altri ricordi, e nessuno in famiglia sa bene cosa sia. Prima di decidere qualsiasi cosa, vale la pena capirlo.',
+      h1: 'Come valutare un orologio ereditato',
+      requestMode: 'foto', requestLabel: 'Invia una foto a Salvatore',
+      chatPrompt: 'Buongiorno Salvatore, ho ereditato un orologio e sto valutando se venderlo. Posso inviarti una foto?',
+      lead: 'Se hai trovato un orologio di famiglia, fotografalo così com’è. Per un primo esame gratuito basta il quadrante. Puoi decidere con calma se venderlo.',
       brief: 'Se hai ereditato un orologio, il primo passo è farlo vedere a un esperto: un orologio di famiglia può valere molto più o molto meno di quanto si pensa. La valutazione da noi è gratuita e non ti obbliga a vendere, quindi può servire anche solo per dividere l’eredità o decidere se tenerlo.',
       points: ['Non farlo lucidare né riparare prima di farlo vedere.', 'Porta tutto quello che c’era con l’orologio: scatole, carte, ricevute.', 'Se gli eredi sono più di uno, una cifra sentita da un esperto aiuta a mettersi d’accordo.'],
       sections: [
@@ -485,20 +550,29 @@ const guide = [
     },
   },
   {
-    slug: 'lontano', route: R.lontano, link: 'GuidaLontano', hero: IMG.scrivania, published: '2026-12-09',
-    title: 'Vendere un orologio da lontano: foto e ritiro | Orologi Famosi',
-    description: 'Puoi iniziare la valutazione da tutta Italia. Ecco cosa mandare, quando concordare il ritiro e quando arriva la proposta di acquisto.',
+    slug: 'lontano', route: R.lontano, link: 'GuidaLontano', hero: IMG.scrivania, published: '2026-12-09', modified: '2026-12-28',
+    title: 'Valutazione orologi online gratuita da foto | Orologi Famosi',
+    description: 'Vuoi vendere un orologio usato? Invia una foto da tutta Italia. Salvatore esamina il modello e ti spiega quali dettagli servono prima della proposta di acquisto.',
     crumb: 'Vendere da lontano', about: ['vendita orologi a distanza', 'ritiro con corriere valori', 'valutazione da foto'],
     data: {
       kicker: 'Vendere da lontano', kickerSub: 'da tutta Italia',
-      h1: 'Vendere un orologio da lontano',
-      lead: 'Puoi parlarci del tuo orologio e mandare le foto da casa. Se serve farlo arrivare a Salvatore, concordiamo il ritiro con te.',
+      h1: 'Valutazione gratuita del tuo orologio online',
+      requestLabel: 'Invia la foto del quadrante',
+      chatPrompt: 'Buongiorno Salvatore, vorrei vendere il mio orologio a distanza. Posso mandarti una foto del quadrante?',
+      lead: 'Scatta una foto del quadrante e inviala con la scheda o su WhatsApp. Salvatore ti risponde di persona. Puoi iniziare anche senza scatola, garanzia o referenza.',
       brief: 'Orologi Famosi valuta e acquista orologi usati da privati in tutta Italia. Si comincia online con le foto. Se l’orologio interessa e non puoi venire a Medicina o a Bologna, concordiamo un ritiro gratuito con un corriere specializzato nel trasporto di valori. La proposta di acquisto arriva dopo la verifica dal vivo. Se accetti, il pagamento avviene con bonifico.',
       requestMode: 'foto',
       sections: [
         { id: 'inizio', nav: 'Cosa inviare', h: 'Cosa serve al primo contatto',
           p: ['Manda foto del quadrante, del fondello e del profilo della cassa. Aggiungi marca e modello, se li conosci, ed eventuali immagini di scatola, garanzia o maglie. Indica se l’orologio funziona e da quale comune ci scrivi.'],
           list: [{ b: 'Checklist fotografica', href: R.foto, t: 'Gli scatti utili per un primo esame.' }, { b: 'Se non conosci il modello', href: R.identifica, t: 'Ti bastano le iscrizioni visibili e qualche foto per iniziare.' }] },
+        { id: 'risposta', nav: 'Cosa ricevi', h: 'Che cosa puoi sapere da una foto?',
+          p: ['Dalle scritte e dalla disposizione degli indici possiamo spesso riconoscere la famiglia del modello. Se mancano elementi per capire la versione, ti indichiamo il dettaglio da fotografare. Per verificare il movimento e formulare una proposta serve esaminare l’orologio di persona.'],
+          list: [
+            { b: 'Hai un Rolex?', href: R.rolex, t: 'Seleziona il modello per iniziare la scheda con il nome già inserito.' },
+            { b: 'Hai ereditato un orologio?', href: R.eredita, t: 'Come raccogliere le informazioni che aiutano a ricostruirne la storia.' },
+            { b: 'Non hai il telefono a portata di mano?', href: R.richiesta + '?via=parla', t: 'Lascia un recapito per parlarne con Salvatore e inviare le foto in seguito.' },
+          ] },
         { id: 'ritiro', nav: 'Ritiro e condizioni', h: 'Che cosa concordare prima del ritiro',
           p: ['Aspetta le indicazioni di Orologi Famosi prima di spedire. Quando concordate il ritiro, chiedi come preparare il pacco, quali accessori includere, quale copertura si applica al trasporto e come avviene l’eventuale restituzione se la proposta non viene accettata.'],
           note: 'Se preferisci consegnarlo di persona, il negozio è a Medicina (BO). A Bologna riceviamo su appuntamento.' },
@@ -710,6 +784,7 @@ const guide = [
       h1: 'Come si valuta un Rolex Datejust',
       lead: 'Dal 1601 vintage al 116200: sei Datejust che abbiamo acquistato mostrano quali dettagli verificare prima di vendere il tuo.',
       brief: 'Per valutare un Rolex Datejust usato si parte dalla referenza, poi si confrontano misure, materiali, condizioni e corredo. Nel catalogo di Orologi Famosi ci sono Datejust da 31 e 36 mm, con cassa in acciaio, oro o acciaio e oro. Salvatore Agresta fa un primo esame dalle foto e valuta l’acquisto dopo la verifica dal vivo a Medicina (BO) o a Bologna su appuntamento.',
+      examples: referenceExamples('Rolex','Datejust',[199,227,136,125,197,202]),
       brand: 'Rolex', model: 'Datejust', requestMode: 'foto', requestLabel: 'Valuta il tuo Datejust',
       chatPrompt: 'Buongiorno Salvatore, vorrei una valutazione del mio Rolex Datejust per venderlo. Quali foto ti servono?',
       sections: [
@@ -1081,7 +1156,7 @@ const regione = {
 // ------------------------------------------------------------------ indice delle guide
 
 const hub = {
-  id: 'guide', file: 'Guida.dc.html', route: R.guide, link: 'Guide', name: 'Guide', kind: 'hub', priority: 0.8, modified: '2026-12-09',
+  id: 'guide', file: 'Guida.dc.html', route: R.guide, link: 'Guide', name: 'Guide', kind: 'hub', priority: 0.8, modified: '2026-12-28',
   title: 'Guide per vendere un orologio usato | Orologi Famosi',
   description: 'Le guide di Orologi Famosi per vendere un orologio usato: valutazione, referenza, documenti, ritiro da tutta Italia, collezioni, permuta e pagamento.',
   crumb: 'Guide',
@@ -1093,7 +1168,7 @@ const hub = {
     points: [],
     sections: [
       { id: 'elenco', nav: 'Partire dalle foto', h: 'Che orologio ho e quanto può valere?',
-        list: [card.identifica, card.valore, card.datejust, card.speedmaster, card.foto, card.marchi, card.archivio].map(({ t, href, d }) => ({ b: t, href, t: d })) },
+        list: [card.identifica, card.valore, card.datejust, card.submariner, card.gmt, card.speedmaster, card.foto, card.marchi, card.archivio].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'situazioni', nav: 'Corredo e condizioni', h: 'Se è ereditato, vintage, fermo o senza documenti',
         list: [card.eredita, card.corredo, card.fermo, card.vintage, card.oro].map(({ t, href, d }) => ({ b: t, href, t: d })) },
       { id: 'vendita', nav: 'Scegliere come vendere', h: 'Dove vendo, come avviene il ritiro e quando incasso?',
@@ -1137,6 +1212,7 @@ export function llmsFull(site) {
   for (const p of CONTENT_PAGES) {
     const d = p.data;
     out.push(`## ${d.h1}`, `${site}${p.route}`, '', d.lead, '', d.brief, '');
+    for (const ex of d.examples || []) out.push(`- [${ex.alt}](${ex.href})`);
     for (const pt of d.points || []) out.push(`- ${pt}`);
     for (const sec of d.sections || []) {
       out.push('', `### ${sec.h}`);

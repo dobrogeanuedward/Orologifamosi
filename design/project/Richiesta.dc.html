@@ -1459,7 +1459,7 @@ video[data-scrubbg]{display:none !important}
 </div>
 
 <sc-if value="{{showArrive}}" hint-placeholder-val="{{false}}">
-<div class="arrive swap-in"><img src="{{pickedImg}}" alt=""><p style="margin: 0; flex: 1 1 260px;"><strong>{{watchFull}}</strong> è già nella tua scheda. Ora bastano le foto: condizioni e contatto li aggiungi dopo.</p><button type="button" class="back" onClick="{{goWatch}}" style="padding: 8px 4px;">Modifica</button></div>
+<div class="arrive swap-in"><img src="{{pickedImg}}" alt=""><p style="margin: 0; flex: 1 1 260px;"><strong>{{watchFull}}</strong> è già nella tua scheda. Controlla i dati e aggiungi una foto. Puoi indicare il recapito nel passaggio successivo.</p><button type="button" class="back" onClick="{{goWatch}}" style="padding: 8px 4px;">Modifica</button></div>
 </sc-if>
 <div class="bench" data-drag="{{dragAttr}}" onDragOver="{{allowDrop}}" onDragEnter="{{dragOn}}" onDragLeave="{{dragOff}}" onDrop="{{dropFiles}}">
 
@@ -1493,7 +1493,7 @@ video[data-scrubbg]{display:none !important}
 <div class="ring" style="{{ringStyle}}" aria-hidden="true"><span>{{uploadCount}}</span></div>
 <p role="status" style="margin: 0; flex: 1 1 260px; font-size: 15px; color: #e6dccb;">{{benchLine}}</p>
 <a class="tlink" href="{{waHref}}">Invia le foto su WhatsApp</a>
-<sc-if value="{{offerCall}}"><button type="button" class="tlink" onClick="{{askCall}}" style="background:transparent;font-size:inherit;">Senza foto? Chiedi di essere richiamato</button></sc-if>
+<sc-if value="{{offerCall}}"><button type="button" class="tlink" data-request-call="1" onClick="{{askCall}}" style="background:transparent;font-size:inherit;">Senza foto? Chiedi di essere richiamato</button></sc-if>
 </div>
 
 <div class="veil" aria-hidden="true"><span class="serif">Lascia qui le foto</span><span class="it">le mettiamo in ordine noi</span></div>
@@ -1680,6 +1680,8 @@ class Component extends DCLogic {
       var known = ['Rolex', 'Omega', 'Cartier', 'Tudor', 'TAG Heuer', 'Breitling', 'IWC', 'Jaeger-LeCoultre', 'Zenith', 'Longines', 'Bulgari', 'Franck Muller', 'Baume & Mercier', 'Oris', 'Hamilton', 'Seiko', 'Mido', 'Eberhard', 'Maurice Lacroix'];
       if (b) { patch.mode = 'form'; patch.sec = 0; if (known.indexOf(b) > -1) patch.brand = b; else { patch.brand = '__other'; patch.other = b; patch.freeBrand = true; } }
       if (mo) patch.model = mo;
+      var codeRef = q.get('ref') || '';
+      if (b && mo && /^[A-Za-z0-9][A-Za-z0-9./-]{0,39}$/.test(codeRef)) patch.refNo = codeRef;
       if (q.get('mo')) patch.modelOther = q.get('mo');
       if (b && (mo || q.get('mo'))) patch.sec = 1;
       if (go === 'foto') { patch.mode = 'form'; patch.sec = 2; if (b) patch.arrived = true; }
@@ -1880,19 +1882,19 @@ class Component extends DCLogic {
       secs: SEC.map(function (l, i) { return { label: l, sum: sums[i], cur: s.sec === i ? 'step' : 'false', done: done[i] ? '1' : '0', go: go(i) }; }),
       is0: s.sec === 0, is1: s.sec === 1, is2: s.sec === 2, is3: s.sec === 3,
       q: s.q, setQ: function (e) { self.setState({ q: e.target.value }); }, qTrim: qT,
-      brandTiles: shownBrands.map(function (b) { return { name: b[0], img: I(b[1]), checked: s.brand === b[0] ? 'true' : 'false', pick: function () { self.setState({ brand: b[0], model: '', modelOther: '', freeBrand: false, brandEdit: false, q: '' }); } }; }),
+      brandTiles: shownBrands.map(function (b) { return { name: b[0], img: I(b[1]), checked: s.brand === b[0] ? 'true' : 'false', pick: function () { self.setState({ brand: b[0], model: '', modelOther: '', refNo: '', freeBrand: false, brandEdit: false, q: '' }); } }; }),
       brandCompact: hasBrand && !s.brandEdit && !s.freeBrand, brandOpen: !(hasBrand && !s.brandEdit && !s.freeBrand),
       editBrand: function () { self.setState({ brandEdit: true }); },
       pickedImg: (mInfo ? I(mInfo[1]) : '') || (bInfo ? I(bInfo[1]) : '') || I('1066336dcb7da535a943c4cd3be136d1'),
-      showArrive: s.arrived && hasBrand, watchFull: watchName, goWatch: go(0),
+      showArrive: s.arrived && hasBrand, watchFull: watchName + (s.refNo ? " ref. " + s.refNo : ""), goWatch: go(0),
       guideSub: { dial: 'serve', side: 'serve', back: 'serve', clasp: 'serve', kit: 'se ce l’hai', defect: 'se ci sono', other: 'quello che vuoi' }[target],
       showFreeTile: !qT, freeTileAttr: s.freeBrand ? 'true' : 'false', freeBrandOpen: s.freeBrand && !qT,
-      openFreeBrand: function () { self.setState({ freeBrand: true, brand: s.other.trim() ? '__other' : '', model: '', modelOther: '' }); },
+      openFreeBrand: function () { self.setState({ freeBrand: true, brand: s.other.trim() ? '__other' : '', model: '', modelOther: '', refNo: '' }); },
       other: s.other, setOther: function (e) { var v = e.target.value; self.setState({ other: v, brand: v.trim() ? '__other' : '' }); },
-      showUseQ: !!qT && !exact, useQChecked: s.brand === '__other' && s.other === qT ? 'true' : 'false', useQ: function () { self.setState({ brand: '__other', other: qT, model: '', modelOther: '' }); },
+      showUseQ: !!qT && !exact, useQChecked: s.brand === '__other' && s.other === qT ? 'true' : 'false', useQ: function () { self.setState({ brand: '__other', other: qT, model: '', modelOther: '', refNo: '' }); },
       noMatch: !!qT && !shownBrands.length,
       hasBrand: hasBrand, brandLabel: brandName, hasModels: models.length > 0, showModelOther: !models.length || !s.model || s.model === 'Non lo so' || !!s.modelOther, modelOtherLabel: models.length ? 'Il tuo modello non è tra questi? Scrivilo' : 'Modello, se lo sai',
-      modelTiles: models.concat([['Non lo so', '', 'lo riconosciamo noi']]).map(function (m) { return { name: m[0], hint: m[2], img: I(m[1]), hasImg: !!m[1], noImg: !m[1], initial: m[0] === 'Non lo so' ? '?' : m[0].charAt(0), checked: s.model === m[0] ? 'true' : 'false', pick: function () { self._toDetails = true; self.setState({ model: m[0], modelOther: '' }); } }; }),
+      modelTiles: models.concat([['Non lo so', '', 'lo riconosciamo noi']]).map(function (m) { return { name: m[0], hint: m[2], img: I(m[1]), hasImg: !!m[1], noImg: !m[1], initial: m[0] === 'Non lo so' ? '?' : m[0].charAt(0), checked: s.model === m[0] ? 'true' : 'false', pick: function () { self._toDetails = true; self.setState({ model: m[0], modelOther: '', refNo: s.model === m[0] ? s.refNo : '' }); } }; }),
       modelOther: s.modelOther, setModelOther: function (e) { self.setState({ modelOther: e.target.value }); },
       refNo: s.refNo, setRef: function (e) { self.setState({ refNo: e.target.value }); },
       refPlaceholder: s.brand === 'Rolex' ? 'Es. 126610LN' : (s.brand === 'Omega' ? 'Es. 310.30.42.50.01.001' : 'Es. dalla garanzia'),
