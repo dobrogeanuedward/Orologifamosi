@@ -131,7 +131,11 @@ function find(node, pred) {
 const textOf = (n) => (n.childNodes || []).map((c) => c.value ?? textOf(c)).join('');
 
 function readBoard(file) {
-  const raw = fs.readFileSync(path.join(SRC, 'project', file), 'utf8');
+  // Le tavole esportate riportano il dato storico. Mostra la rilevazione verificata su Maps.
+  const rating = BUSINESS.rating;
+  const raw = fs.readFileSync(path.join(SRC, 'project', file), 'utf8')
+    .replace(/(<span class="rev-big serif">)\d[,.]\d(<\/span><span class="rev-meta"><b>su 5 su Google<\/b><small>)\d+ recensioni/g,
+      (_, open, middle) => open + rating.value.toFixed(1).replace('.', ',') + middle + rating.count + ' recensioni al ' + rating.checked);
   const doc = parse(raw);
   const head = find(doc, (n) => n.tagName === 'head');
   const title = textOf(find(head, (n) => n.tagName === 'title'));
