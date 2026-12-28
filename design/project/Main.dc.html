@@ -88,6 +88,16 @@ input::placeholder{color:#7a7c77}
 @media (max-width:560px){.hero-swap .card>[role="radiogroup"]{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-swap .card>[role="radiogroup"]>.chip{min-height:104px !important}.hero-swap .card>[role="radiogroup"]>.chip img{width:50px !important;height:50px !important}}
 @media (max-width:900px){.hero-swap .hero-copy{display:contents !important}.hero-swap .hero-copy>.eyebrow{order:1 !important;font-size:12px}.hero-swap #hero-title{order:2;margin-top:-22px !important}.hero-swap .card{order:3}.hero-swap .hero-copy>p.in:not(.eyebrow){order:4;font-size:16px !important}}
 @media (max-width:560px){.hero-swap .card>[role="radiogroup"]>.chip[aria-expanded]{grid-column:span 2;flex-direction:row !important;min-height:0 !important}.hero-swap .card>[role="radiogroup"]>.chip{min-height:96px !important}}
+@media (max-width:560px){
+  .hero-swap .card{padding:18px 14px;gap:14px}
+  .hero-swap .card>p.serif{font-size:clamp(23px,6.2vw,29px) !important}
+  .hero-swap .card>[role="radiogroup"]{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px !important}
+  .hero-swap .card>[role="radiogroup"]>.chip{flex-direction:row !important;min-height:54px !important;gap:7px !important;padding:6px !important;font-size:14px !important}
+  .hero-swap .card>[role="radiogroup"]>.chip img{width:36px !important;height:36px !important}
+  .hero-swap .card>[role="radiogroup"]>.chip[aria-expanded]{min-height:44px !important}
+  .hero-swap .card-wa{gap:4px 12px;font-size:13px}
+  .hero-swap .card-wa a:last-child{padding:0 8px}
+}
 /* hero: «Salvatore» inciso col bulino e incastonato in ossidiana (vedi setupObsidian in client.js) */
 .sv{position:relative;display:inline-block;transition:color .5s ease}
 .sv.sv-on{color:rgba(255,255,255,.2)}
@@ -1240,8 +1250,8 @@ video[data-scrubbg]{display:none !important}
 </div>
 </sc-if>
 <a class="btn" href="{{photoHref}}" style="width: 100%;">Inizia con una foto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-<ul class="card-trust"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Nessun obbligo</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Anche senza scatola</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Pagamento immediato se vendi</li></ul>
 <p class="card-wa"><a class="card-wa-a" href="{{reqHref}}" onClick="{{saveSel}}">Scheda guidata</a> <a class="card-wa-a" href="{{waHref}}">Scrivi su WhatsApp</a></p>
+<ul class="card-trust"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Nessun obbligo</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Anche senza scatola</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Pagamento immediato se vendi</li></ul>
 </div>
 </div>
 <div class="cue hide-s" aria-hidden="true"><span class="credit" style="font-size: 18px;">scorri</span><i></i></div>
