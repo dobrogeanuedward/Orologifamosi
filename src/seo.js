@@ -136,6 +136,16 @@ export function jsonLd(page, { canonical, title, description, ogImage, faqs }) {
   if (page.kind === 'landing' && !page.brand) list.push(brandList());
   if (page.kind === 'about') list.push(person());
   if (page.kind === 'guide') list.push(article(page, title, description, canonical, ogImage));
+  if (page.data?.examples?.length) {
+    list.push({
+      '@context': 'https://schema.org', '@type': 'ItemList', '@id': canonical + '#referenze',
+      name: 'Esemplari acquistati · ' + page.data.model,
+      numberOfItems: page.data.examples.length,
+      itemListElement: page.data.examples.map((ex, index) => ({
+        '@type': 'ListItem', position: index + 1, name: ex.alt, url: ex.href, image: abs(ex.img.src),
+      })),
+    });
+  }
   if (page.kind === 'archive') {
     const archive = page.data.archive;
     const entries = archive.links || archive.groups.flatMap(group => group.watches);

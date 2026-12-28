@@ -1103,6 +1103,19 @@ video[data-scrubbg]{display:none !important}
 .g-toc a{display:block;padding:2px 0 2px 16px;margin-left:-1px;border-left:1px solid transparent;color:#4a4c48;text-decoration:none;line-height:1.4}
 .g-toc a:hover{color:#141310;border-left-color:#9a7221}
 .g-art{min-width:0}
+.of-examples{margin:0 0 clamp(42px,5vw,72px);scroll-margin-top:96px}
+.of-examples h2{margin:0;font-size:clamp(30px,3vw,44px);line-height:1.08}
+.of-examples p{max-width:60ch;margin:14px 0 24px;color:#514c42}
+.of-examples ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 16px;list-style:none;padding:0;margin:0}
+.of-examples li{min-width:0;display:grid;gap:8px;align-content:start}
+.of-examples a{color:inherit;text-decoration:none}
+.of-examples img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#f3efe8;border-radius:6px}
+.of-examples strong{display:block;font:500 clamp(20px,2vw,28px)/1.2 Georgia,serif;letter-spacing:-.02em;margin-top:12px}
+.of-examples small{font-size:13px;color:#645a49;text-decoration:underline;text-underline-offset:3px}
+.of-examples a.of-match{display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 6px;min-height:44px;font-size:14px;font-weight:600;line-height:1.25;color:#f8f3e8;background:#211e19;border-radius:5px}
+.of-examples a.of-match:hover{background:#55412b}
+.of-examples a:focus-visible{outline:2px solid #846024;outline-offset:3px}
+@media(max-width:680px){.of-examples ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.of-examples a.of-match{font-size:13px}}
 .g-brief{background:#f4eee2;border-radius:22px;padding:clamp(24px,3.4vw,40px);margin:0 0 clamp(48px,6vw,80px);box-shadow:inset 0 0 0 1px #e8ddc6}
 .g-brief .eyebrow{margin-bottom:16px;text-shadow:none}
 .g-brief-t{margin:0;font-family:'Gambarino',Georgia,serif;font-size:clamp(23px,2.3vw,30px);line-height:1.32;letter-spacing:-.015em;color:#141310;text-wrap:pretty}
@@ -1260,9 +1273,19 @@ video[data-scrubbg]{display:none !important}
 
 <section class="sp-paper g-body" data-tone="light">
 <div class="wrap g-grid {{archiveClass}}">
-<sc-if value="{{showToc}}"><nav class="g-toc" aria-label="In questa pagina"><p>In questa pagina</p><ol><sc-for list="{{sections}}" as="s"><li><a href="#{{s.id}}">{{s.nav}}</a></li></sc-for><sc-if value="{{hasShelf}}"><li><a href="#passati">{{shelfNav}}</a></li></sc-if><sc-if value="{{hasFaq}}"><li><a href="#domande">Domande frequenti</a></li></sc-if></ol></nav></sc-if>
+<sc-if value="{{showToc}}"><nav class="g-toc" aria-label="In questa pagina"><p>In questa pagina</p><ol><sc-if value="{{examples}}"><li><a href="#referenze">Confronta le foto</a></li></sc-if><sc-for list="{{sections}}" as="s"><li><a href="#{{s.id}}">{{s.nav}}</a></li></sc-for><sc-if value="{{hasShelf}}"><li><a href="#passati">{{shelfNav}}</a></li></sc-if><sc-if value="{{hasFaq}}"><li><a href="#domande">Domande frequenti</a></li></sc-if></ol></nav></sc-if>
 <article class="g-art">
 <div class="g-brief"><p class="eyebrow on-light"><span>In breve</span></p><p class="g-brief-t">{{brief}}</p><sc-if value="{{hasPoints}}"><ul><sc-for list="{{points}}" as="pt"><li>{{pt}}</li></sc-for></ul></sc-if></div>
+<sc-if value="{{examples}}">
+<section class="of-examples" id="referenze" aria-labelledby="ref-title">
+<h2 class="serif" id="ref-title">Riconosci la tua referenza?</h2>
+<p>Questi orologi sono già stati acquistati da Salvatore. Se il codice sulla tua garanzia coincide, scegli «È la mia referenza» per trovarlo nella scheda. Se hai dubbi, <a class="ulink" style="text-decoration:underline" href="{{rq}}">invia solo una foto</a>.</p>
+<ul><sc-for list="{{examples}}" as="ex"><li>
+<a href="{{ex.href}}" target="_blank" rel="noopener"><img src="{{ex.img.src}}" alt="{{ex.alt}}" decoding="async" loading="lazy" width="{{ex.img.width}}" height="{{ex.img.height}}"><strong>{{ex.ref}}</strong><small>Scheda del {{ex.year}} ↗</small></a>
+<a class="of-match" href="{{ex.request}}" aria-label="{{ex.label}}">È la mia referenza</a>
+</li></sc-for></ul>
+</section>
+</sc-if>
 <sc-for list="{{sections}}" as="s"><section class="g-sec" id="{{s.id}}">
 <h2 class="serif">{{s.h}}</h2>
 <sc-for list="{{s.p}}" as="para"><p>{{para}}</p></sc-for>
@@ -1402,7 +1425,7 @@ class Component extends DCLogic {
       heroSecondaryHref: archive ? '#esemplari' : 'https://wa.me/393791549804?text=' + encodeURIComponent(msg),
       heroSecondaryLabel: archive ? 'Sfoglia l’archivio' : 'Scrivici su WhatsApp',
       kicker: d.kicker, kickerSub: d.kickerSub, crumb: d.crumb, parentName: d.parentName || '', parentHref: d.parentHref || '',
-      h1: d.h1, lead: d.lead, brief: d.brief, points: points, hasPoints: points.length > 0, sections: (d.sections || []).map(function (x) { return x.list ? Object.assign({}, x, { list: x.list.map(function (li) { return Object.assign({ plain: !li.href }, li); }) }) : x; }),
+      examples: d.examples || null, h1: d.h1, lead: d.lead, brief: d.brief, points: points, hasPoints: points.length > 0, sections: (d.sections || []).map(function (x) { return x.list ? Object.assign({}, x, { list: x.list.map(function (li) { return Object.assign({ plain: !li.href }, li); }) }) : x; }),
       showToc: !archive, archiveClass: archive ? 'g-archive-page' : '', archive: archive,
       archiveGroups: archiveGroups, archiveNav: groups.length > 1 && archiveGroups.length > 1,
       archiveQuery: s.archiveQuery, filterArchive: function (event) { self.setState({ archiveQuery: event.target.value }); },

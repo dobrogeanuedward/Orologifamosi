@@ -44,6 +44,21 @@ function image(watch) {
   };
 }
 
+// Solo esempi scelti dalla redazione. Il codice passa al modulo su conferma esplicita.
+export function referenceExamples(brand, model, ids) {
+  return ids.map(id => {
+    const watch = byBrand.get(slug(brand))?.find(w => String(w.id) === String(id));
+    if (!watch?.ref || !watch.photo) throw new Error('Esempio archivio mancante: ' + id);
+    const query = new URLSearchParams({ m: brand, model, ref: watch.ref, via: 'foto' });
+    return {
+      ref: watch.ref, year: watch.year, img: image(watch), href: watch.href,
+      alt: brand + ' ' + model + ' ref. ' + watch.ref + ' del ' + watch.year,
+      request: '/vendi-orologio/richiesta/?' + query,
+      label: 'È la mia referenza · Valuta il mio ' + model + ' ref. ' + watch.ref,
+    };
+  });
+}
+
 function watchCard(watch, form) {
   const query = new URLSearchParams({ m: watch.brand, via: 'foto' });
   if (watch.model) query.set('model', watch.model);
@@ -101,7 +116,10 @@ export function archivePages({ routes, hero, brandGuides }) {
       id: `archivio-${group.key}`, route: archiveBrandRoute(group.name), name: `${group.name} acquistati da Orologi Famosi`,
       lead: `${group.watches.length} esemplari ${group.name} acquistati da Orologi Famosi. Confronta le foto, cerca la referenza e apri le schede del catalogo storico.`,
       brief: 'Per ogni esemplare puoi aprire la scheda originale o iniziare una valutazione con marca e modello già compilati.',
-      brand: group.name, parent, related: guide ? [guide, estimate, index] : [estimate, references, index],
+      brand: group.name, parent, related: group.key === 'rolex' ? [guide,
+        { href: routes.submariner, t: 'Rolex Submariner', d: 'Confronta Date e No Date.' },
+        { href: routes.gmt, t: 'Rolex GMT-Master II', d: 'Riconosci le diverse referenze GMT.' }, index
+      ] : guide ? [guide, estimate, index] : [estimate, references, index],
       archive: { groups: [section(group, routes.richiesta)], catalogue, filter: group.watches.length >= 8 },
     });
   });
