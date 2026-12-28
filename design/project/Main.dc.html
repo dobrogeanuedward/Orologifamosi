@@ -81,7 +81,9 @@ input::placeholder{color:#7a7c77}
 .hero-swap .card-trust li{display:inline-flex;align-items:center;gap:7px}
 .hero-swap .card-trust svg{color:#e2c68f;flex:none}
 .hero-swap .card-wa a{color:#f3ecdf;font-weight:600;text-decoration:underline;text-decoration-color:rgba(226,198,143,.6);text-underline-offset:4px}
-.hero-swap .card-wa{margin:-6px 0 0;text-align:center;font-size:14px;color:#cfc5b2}
+.hero-swap .card-wa{margin:0;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:#cfc5b2}
+.hero-swap .card-wa a{display:inline-flex;align-items:center;min-height:44px}
+.hero-swap .card-wa a:last-child{border:1px solid #e2c68f88;border-radius:6px;padding:0 12px;text-decoration:none}
 @media (max-width:900px){.hero-swap{flex-direction:column !important;align-items:stretch !important}.hero-swap .hero-copy,.hero-swap .card{flex:none !important;max-width:none !important}.hero-swap #hero-title{font-size:clamp(40px,10.5vw,52px) !important}}
 @media (max-width:560px){.hero-swap .card>[role="radiogroup"]{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-swap .card>[role="radiogroup"]>.chip{min-height:104px !important}.hero-swap .card>[role="radiogroup"]>.chip img{width:50px !important;height:50px !important}}
 @media (max-width:900px){.hero-swap .hero-copy{display:contents !important}.hero-swap .hero-copy>.eyebrow{order:1 !important;font-size:12px}.hero-swap #hero-title{order:2;margin-top:-22px !important}.hero-swap .card{order:3}.hero-swap .hero-copy>p.in:not(.eyebrow){order:4;font-size:16px !important}}
@@ -1239,7 +1241,7 @@ video[data-scrubbg]{display:none !important}
 </sc-if>
 <a class="btn" href="{{photoHref}}" style="width: 100%;">Inizia con una foto<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
 <ul class="card-trust"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Nessun obbligo</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Anche senza scatola</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Pagamento immediato se vendi</li></ul>
-<p class="card-wa"><a class="card-wa-a" href="{{reqHref}}" onClick="{{saveSel}}">Scheda guidata</a> <span aria-hidden="true">·</span> <a class="card-wa-a" href="{{waHref}}">WhatsApp</a></p>
+<p class="card-wa"><a class="card-wa-a" href="{{reqHref}}" onClick="{{saveSel}}">Scheda guidata</a> <a class="card-wa-a" href="{{waHref}}">Scrivi su WhatsApp</a></p>
 </div>
 </div>
 <div class="cue hide-s" aria-hidden="true"><span class="credit" style="font-size: 18px;">scorri</span><i></i></div>
@@ -1478,7 +1480,7 @@ class Component extends DCLogic {
     var inMore = !free && M.some(function (m) { return m[0] === s.model; });
     var moreList = M.map(function (m) { var on = !free && s.model === m[0]; return { label: m[0], img: m[1] ? '/_blob/' + m[1] : '', hasImg: !!m[1], pressed: on ? 'true' : 'false', pick: function () { self.setState({ model: m[0], freeOpen: false }); } }; });
     var name = sel || "orologio";
-    var msg = 'Buongiorno Salvatore, vorrei una valutazione del mio ' + name + '. Vi scrivo modello, condizioni e corredo e allego le foto.';
+    var msg = 'Buongiorno Salvatore, vorrei una valutazione del mio ' + name + '. Posso mandarti una foto per iniziare?';
     var lines = ["Due minuti, nessun obbligo", "Il primo passo è una foto", "Anche con i segni del tempo", "Risponde Salvatore", "Risponde Salvatore"];
     var rq = !sel ? 'Richiesta.dc.html' : true ? 'Richiesta.dc.html?m=' + encodeURIComponent(sel) : 'Richiesta.dc.html?m=' + encodeURIComponent("orologio") + (free ? '&mo=' : '&model=') + encodeURIComponent(sel);
     var saveSel = function () { if (rq.indexOf('?') < 0) { try { sessionStorage.removeItem('of-sel'); } catch (e) {} try { localStorage.removeItem('of-sel'); } catch (e) {} return; } var d = JSON.stringify({ q: rq.split('?')[1], t: Date.now() }); try { sessionStorage.setItem('of-sel', d); } catch (e) {} try { localStorage.setItem('of-sel', d); } catch (e) {} };

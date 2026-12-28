@@ -518,14 +518,16 @@ const guide = [
     },
   },
   {
-    slug: 'identifica', route: R.identifica, link: 'GuidaIdentifica', hero: IMG.mano, published: '2026-12-09',
-    title: 'Che orologio ho? Riconoscere modello e referenza | Orologi Famosi',
-    description: 'Hai trovato o ereditato un orologio? Scopri cosa leggere su quadrante, fondello e garanzia e quali foto mandare per identificarlo.',
+    slug: 'identifica', route: R.identifica, link: 'GuidaIdentifica', hero: IMG.mano, published: '2026-12-09', modified: '2026-12-28',
+    title: 'Che orologio è? Come riconoscere modello e referenza da una foto',
+    description: 'Leggi le scritte sul quadrante e confronta i codici sul retro con la garanzia. Se vuoi venderlo, invia una foto per una prima valutazione gratuita.',
     crumb: 'Riconoscere modello e referenza', about: ['riconoscere un orologio', 'referenza orologio', 'identificazione da foto'],
     data: {
       kicker: 'Identificare l’orologio', kickerSub: 'quadrante, fondello e documenti',
-      h1: 'Che orologio ho?',
-      lead: 'Scopri dove cercare modello e referenza. Puoi mandarci una foto anche se conosci solo le scritte sul quadrante.',
+      h1: 'Che orologio è?',
+      chatPrompt: 'Buongiorno Salvatore, vorrei vendere un orologio di cui non conosco il modello. Posso mandarti una foto del quadrante?',
+      requestLabel: 'Invia una foto per la valutazione',
+      lead: 'Cerca il nome sul quadrante e la referenza sulla garanzia o sul retro della cassa. Vuoi venderlo? Salvatore può fare un primo esame gratuito da una foto, anche senza documenti.',
       brief: 'Guarda il quadrante per il marchio e le scritte, il fondello per eventuali codici, e la garanzia o la fattura per la referenza. La referenza identifica la versione del modello, il numero di serie identifica il singolo esemplare. Se vuoi vendere e leggi pochi dettagli, manda foto di quadrante, fondello e cassa a Orologi Famosi per un primo esame.',
       requestMode: 'foto',
       sections: [
@@ -534,6 +536,12 @@ const guide = [
             { b: 'Quadrante', t: 'Trascrivi marca, nome della collezione e sigle così come le leggi. Una foto dritta e a fuoco permette di confrontare scritte e disposizione degli elementi.' },
             { b: 'Fondello e profilo', t: 'Fotografa incisioni visibili, corona e pulsanti. Lascia montati cassa e bracciale se per trovare il codice servirebbe smontarli.' },
             { b: 'Documenti', t: 'Controlla garanzia e fattura. Se sulla scatola e sui documenti leggi codici diversi, manda foto separate così possiamo verificare a cosa appartengono.' },
+          ] },
+        { id: 'ref', nav: 'Quale codice usare', h: 'Quale numero cercare sulla garanzia?',
+          p: ['Se trovi sia “Ref.” sia “Serial”, cerca la sigla accanto a “Ref.” insieme alla marca. Conserva lettere, barre e zeri. Il seriale distingue il tuo esemplare e puoi coprirlo nelle foto che pubblichi.'],
+          list: [
+            { b: 'Hai letto Datejust?', href: R.datejust, t: 'Confronta sei Rolex Datejust acquistati da Salvatore. Cerca prima la tua referenza, poi confronta lunetta, bracciale e quadrante.' },
+            { b: 'Hai solo una foto?', href: R.foto, t: 'Inquadra tutto il quadrante di fronte, senza flash. Per una seconda foto gira l’orologio e metti a fuoco le incisioni sul retro.' },
           ] },
         { id: 'esempi', nav: 'Esempi dal catalogo', h: 'Tre esempi di orologi che il nome da solo non identifica',
           list: [
@@ -694,7 +702,7 @@ const guide = [
   },
   {
     slug: 'datejust', route: R.datejust, link: 'GuidaDatejust', hero: IMG.datejustOro, published: '2026-12-09',
-    title: 'Valutazione Rolex Datejust usato: 6 esemplari a confronto | Orologi Famosi',
+    modified: '2026-12-28', title: 'Valutazione Rolex Datejust usato | 6 referenze a confronto',
     description: 'Sei Rolex Datejust acquistati da Orologi Famosi, dal 1601 al 116200. Scopri cosa cambia nella valutazione quando cambiano referenza, materiali e corredo.',
     crumb: 'Valutare un Rolex Datejust', about: ['valutazione Rolex Datejust', 'referenza Rolex Datejust', 'vendere Datejust a Bologna'],
     data: {
@@ -702,7 +710,8 @@ const guide = [
       h1: 'Come si valuta un Rolex Datejust',
       lead: 'Dal 1601 vintage al 116200: sei Datejust che abbiamo acquistato mostrano quali dettagli verificare prima di vendere il tuo.',
       brief: 'Per valutare un Rolex Datejust usato si parte dalla referenza, poi si confrontano misure, materiali, condizioni e corredo. Nel catalogo di Orologi Famosi ci sono Datejust da 31 e 36 mm, con cassa in acciaio, oro o acciaio e oro. Salvatore Agresta fa un primo esame dalle foto e valuta l’acquisto dopo la verifica dal vivo a Medicina (BO) o a Bologna su appuntamento.',
-      brand: 'Rolex', model: 'Datejust', requestMode: 'foto',
+      brand: 'Rolex', model: 'Datejust', requestMode: 'foto', requestLabel: 'Valuta il tuo Datejust',
+      chatPrompt: 'Buongiorno Salvatore, vorrei una valutazione del mio Rolex Datejust per venderlo. Quali foto ti servono?',
       sections: [
         { id: 'confronta', nav: 'Sei Datejust acquistati', h: 'Sei Datejust che abbiamo acquistato e che cosa guardare per ciascuno',
           p: ['Per ogni esemplare puoi aprire la scheda originale del nostro catalogo e vedere le foto, le caratteristiche e il corredo documentato.'],

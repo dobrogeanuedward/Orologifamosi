@@ -1273,7 +1273,7 @@ video[data-scrubbg]{display:none !important}
 </section></sc-for>
 <sc-if value="{{archive}}"><section id="esemplari" class="g-archive" aria-label="Orologi acquistati">
 <sc-if value="{{archive.links}}"><ul class="g-archive-links" aria-label="Sfoglia per marchio"><sc-for list="{{archive.links}}" as="group"><li class="{{group.className}}"><a href="{{group.href}}"><sc-if value="{{group.img}}"><picture class="g-archive-photo"><sc-if value="{{group.img.avif}}"><source srcset="{{group.img.avif}}" type="image/avif"></sc-if><img src="{{group.img.src}}" width="{{group.img.width}}" height="{{group.img.height}}" alt="" decoding="async" loading="lazy"></picture></sc-if><span class="g-archive-link-label"><strong>{{group.name}}</strong><small>{{group.count}}</small></span></a></li></sc-for></ul></sc-if>
-<sc-if value="{{archive.filter}}"><div class="g-archive-filter"><label for="archive-search">Cerca nell’archivio</label><input id="archive-search" type="search" value="{{archiveQuery}}" onChange="{{filterArchive}}" placeholder="Marca, modello o referenza" autocomplete="off"><p class="g-archive-result" role="status">{{archiveStatus}}</p></div></sc-if>
+<sc-if value="{{archive.filter}}"><div class="g-archive-filter"><label for="archive-search">Cerca nell’archivio</label><input id="archive-search" type="search" value="{{archiveQuery}}" onChange="{{filterArchive}}" placeholder="Marca, modello o referenza" autocomplete="off"><p class="g-archive-result" role="status">{{archiveStatus}}</p><sc-if value="{{emptySearch}}"><p style="margin:0">Anche se il tuo orologio non compare nell’archivio, puoi proporlo a Salvatore.</p><a class="g-archive-cta" href="{{wa}}">Invia una foto su WhatsApp</a></sc-if></div></sc-if>
 <sc-if value="{{archiveNav}}"><nav class="g-archive-nav" aria-label="Marchi in questa pagina"><sc-for list="{{archiveGroups}}" as="brand"><a href="#{{brand.id}}">{{brand.name}}</a></sc-for></nav></sc-if>
 <sc-for list="{{archiveGroups}}" as="brand"><section class="g-archive-group" id="{{brand.id}}"><h2 class="serif">{{brand.name}}</h2><ul class="g-archive-items"><sc-for list="{{brand.watches}}" as="watch"><li class="g-archive-watch" id="{{watch.id}}">
 <a class="g-archive-detail" href="{{watch.href}}" aria-labelledby="titolo-{{watch.id}} fonte-{{watch.id}}"><picture class="g-archive-photo"><sc-if value="{{watch.img.avif}}"><source srcset="{{watch.img.avif}}" type="image/avif"></sc-if><img src="{{watch.img.src}}" width="{{watch.img.width}}" height="{{watch.img.height}}" alt="{{watch.title}}" decoding="async" loading="lazy"></picture><h3 id="titolo-{{watch.id}}">{{watch.title}}</h3><span class="g-archive-original" id="fonte-{{watch.id}}">Scheda originale</span></a>
@@ -1397,7 +1397,7 @@ class Component extends DCLogic {
       toggleMenu: function () { var o = !self.state.menu; document.documentElement.style.overflow = o ? 'hidden' : ''; self.setState({ menu: o }); },
       closeMenu: function () { document.documentElement.style.overflow = ''; self.setState({ menu: false }); },
       heroImg: '/_blob/' + heroId, heroAlt: d.heroAlt || '', signImg: '/_blob/' + signId,
-      rq: 'Richiesta.dc.html' + (requestQuery ? '?' + requestQuery : ''), rqLabel: rqLabel,
+      rq: 'Richiesta.dc.html' + (requestQuery ? '?' + requestQuery : ''), rqLabel: d.requestLabel || rqLabel,
       wa: 'https://wa.me/393791549804?text=' + encodeURIComponent(msg),
       heroSecondaryHref: archive ? '#esemplari' : 'https://wa.me/393791549804?text=' + encodeURIComponent(msg),
       heroSecondaryLabel: archive ? 'Sfoglia l’archivio' : 'Scrivici su WhatsApp',
@@ -1406,6 +1406,7 @@ class Component extends DCLogic {
       showToc: !archive, archiveClass: archive ? 'g-archive-page' : '', archive: archive,
       archiveGroups: archiveGroups, archiveNav: groups.length > 1 && archiveGroups.length > 1,
       archiveQuery: s.archiveQuery, filterArchive: function (event) { self.setState({ archiveQuery: event.target.value }); },
+      emptySearch: query.length > 0 && !count,
       archiveStatus: count === 0 ? 'Nessun esemplare trovato.' : count + (count === 1 ? ' esemplare' : ' esemplari'),
       faqs: faqs, hasFaq: faqs.length > 0, related: related, hasRelated: related.length > 0,
       ctaH: d.ctaH || 'Raccontaci il tuo orologio', ctaP: d.ctaP || 'Mandaci le foto dalla scheda o su WhatsApp: facciamo un primo esame a distanza e ti rispondiamo noi. La valutazione è gratuita e non ti obbliga a vendere.',
