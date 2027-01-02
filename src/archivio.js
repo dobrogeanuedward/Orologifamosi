@@ -48,10 +48,10 @@ function image(watch) {
 export function referenceExamples(brand, model, ids) {
   return ids.map(id => {
     const watch = byBrand.get(slug(brand))?.find(w => String(w.id) === String(id));
-    if (!watch?.ref || !watch.photo) throw new Error('Esempio archivio mancante: ' + id);
+    if (!watch?.ref || !watch.photo || uncertain.has(watch.id)) throw new Error('Esempio archivio mancante: ' + id);
     const query = new URLSearchParams({ m: brand, model, ref: watch.ref, via: 'foto' });
     return {
-      ref: watch.ref, year: watch.year, img: image(watch), href: watch.href,
+      ref: watch.ref, year: watch.year, size: watch.size, img: image(watch), href: watch.href,
       alt: brand + ' ' + model + ' ref. ' + watch.ref + ' del ' + watch.year,
       request: '/vendi-orologio/richiesta/?' + query,
       label: 'È la mia referenza · Valuta il mio ' + model + ' ref. ' + watch.ref,
@@ -59,22 +59,37 @@ export function referenceExamples(brand, model, ids) {
   });
 }
 
-function watchCard(watch, form) {
+// The catalogue contains conflicting reference codes for these watches.
+// Keep them visible without guessing a code or using it to prefill a request.
+const uncertain = new Map([
+  ['205', 'Maurice Lacroix AIKON del 2020'],
+  ['250', 'Tudor Black Bay Monochrome'],
+  ['144', 'Tudor Black Bay Pro GMT'],
+  ['185', 'Breitling Emergency del 2005'],
+]);
+
+function watchCard(watch, form, matches) {
+  const title = uncertain.get(watch.id) || watch.title;
+  const ref = uncertain.has(watch.id) ? '' : watch.ref;
+  const match = ref && matches.get(watch.href);
   const query = new URLSearchParams({ m: watch.brand, via: 'foto' });
   if (watch.model) query.set('model', watch.model);
-  const facts = [watch.ref && `Ref. ${watch.ref}`, watch.year, watch.case, watch.size, watch.movement].filter(Boolean).join(' · ');
+  const facts = [ref && `Ref. ${ref}`, watch.year, watch.case, watch.size, watch.movement].filter(Boolean).join(' · ');
   return {
-    title: watch.title, href: watch.href, img: image(watch), facts,
+    title, href: watch.href, img: image(watch), facts,
     id: `orologio-${watch.id}`, brand: watch.brand, model: watch.model,
-    request: `${form}?${query}`, requestLabel: `Valuta il tuo orologio · ${watch.title}`,
+    request: match?.request || `${form}?${query}`,
+    action: match ? 'È la mia referenza' : 'Valuta il tuo',
+    requestLabel: match?.label || `Valuta il tuo orologio · ${title}`,
+    comparison: match?.route,
   };
 }
 
-function section(group, form) {
-  return { id: group.key, name: group.name, watches: group.watches.map(watch => watchCard(watch, form)) };
+function section(group, form, matches) {
+  return { id: group.key, name: group.name, watches: group.watches.map(watch => watchCard(watch, form, matches)) };
 }
 
-export function archivePages({ routes, hero, brandGuides }) {
+export function archivePages({ routes, hero, brandGuides, matches }) {
   const count = source.length;
   const indexName = 'Archivio degli acquisti';
   const index = { href: ARCHIVE_ROUTE, t: 'Tutti gli orologi acquistati', d: 'Sfoglia l’archivio di Orologi Famosi per marca.' };
@@ -90,7 +105,7 @@ export function archivePages({ routes, hero, brandGuides }) {
 
   function page({ id, route, name, lead, brief, archive, brand, related, parent }) {
     return {
-      id, file: 'Guida.dc.html', route, kind: 'archive', priority: parent ? 0.65 : 0.85,
+      id, file: 'Guida.dc.html', route, kind: 'archive', modified: '2027-01-02', priority: parent ? 0.65 : 0.85,
       title: `${brand ? `${brand} acquistati: foto e referenze` : name} | Orologi Famosi`, name, description: lead, crumb: name, parent,
       data: {
         h1: name, crumb: name, parentName: parent?.name, parentHref: parent?.route, hero,
@@ -98,7 +113,7 @@ export function archivePages({ routes, hero, brandGuides }) {
         requestMode: 'foto', archive, related,
         ctaH: brand ? `Vuoi far valutare il tuo ${brand}?` : 'Fai valutare il tuo orologio',
         ctaP: 'Mandaci una foto. Salvatore Agresta la guarda e ti indica quali dettagli servono per proseguire.',
-        updated: 'dicembre 2026',
+        updated: 'gennaio 2027',
       },
     };
   }
@@ -106,8 +121,16 @@ export function archivePages({ routes, hero, brandGuides }) {
   const root = page({
     id: 'archivio-acquisti', route: ARCHIVE_ROUTE, name: 'Gli orologi che abbiamo acquistato',
     lead: `Da Rolex a Zenith: ${count} orologi acquistati da Orologi Famosi, con foto, referenze e link alle schede originali.`,
-    brief: 'Cerca un esemplare simile al tuo per riconoscere modello e referenza. Se vuoi venderlo, puoi chiedere a Salvatore una valutazione partendo da una foto.',
-    archive: { links: indexLinks, catalogue }, related: [estimate, references],
+    brief: 'Cerca il modello o il codice sulla garanzia e confronta le foto. Scegli «È la mia referenza» solo se il codice coincide. Se hai un dubbio, puoi partire dalla foto del quadrante.',
+    archive: { links: indexLinks, catalogue, filter: true,
+      // The index is searchable on device. No query or serial is sent to an API.
+      search: groups.map(group => {
+        const path = archiveBrandRoute(group.name).split('#')[0];
+        const entry = section(group, routes.richiesta, matches);
+        for (const w of entry.watches) w.href = path + '#' + w.id;
+        return entry;
+      }),
+    }, related: [estimate, references],
   });
   const parent = { name: indexName, route: ARCHIVE_ROUTE };
   const collections = featured.map(group => {
@@ -120,7 +143,7 @@ export function archivePages({ routes, hero, brandGuides }) {
         { href: routes.submariner, t: 'Rolex Submariner', d: 'Confronta Date e No Date.' },
         { href: routes.gmt, t: 'Rolex GMT-Master II', d: 'Riconosci le diverse referenze GMT.' }, index
       ] : guide ? [guide, estimate, index] : [estimate, references, index],
-      archive: { groups: [section(group, routes.richiesta)], catalogue, filter: group.watches.length >= 8 },
+      archive: { groups: [section(group, routes.richiesta, matches)], catalogue, filter: group.watches.length >= 8 },
     });
   });
   const otherPage = page({
@@ -128,7 +151,7 @@ export function archivePages({ routes, hero, brandGuides }) {
     lead: `${otherCount} esemplari di ${others.length} marchi acquistati da Orologi Famosi, dalle referenze classiche ai cronografi.`,
     brief: 'Scegli un marchio e guarda le foto del nostro archivio. Per ogni orologio trovi la scheda originale del catalogo e l’accesso alla valutazione.',
     parent, related: [estimate, references, index],
-    archive: { groups: others.map(group => section(group, routes.richiesta)), catalogue, filter: true },
+    archive: { groups: others.map(group => section(group, routes.richiesta, matches)), catalogue, filter: true },
   });
   return [root, ...collections, otherPage];
 }

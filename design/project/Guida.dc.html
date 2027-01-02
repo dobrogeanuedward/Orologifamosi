@@ -1168,6 +1168,11 @@ video[data-scrubbg]{display:none !important}
 .g-archive-filter{max-width:420px;display:grid;gap:8px;margin:0 0 26px}
 .g-archive-filter label{font-weight:600;color:#141310}
 .g-archive-filter input{width:100%;padding:12px 14px;min-height:48px;font:inherit;color:#141310;background:#fffdf9;border:1px solid #927f61;border-radius:8px}
+.g-archive-filter input:focus-visible{outline:2px solid #715119;outline-offset:3px}
+.g-archive-actions .g-archive-cta{border-radius:5px;padding:8px 14px;background:#211e18;color:#fff9ed;font-weight:600;line-height:1.35;text-decoration:none}
+.g-archive-actions .g-archive-cta:hover{background:#533c18}
+.g-archive-actions .g-compare{color:#594525;text-underline-offset:3px}
+.g-archive-detail h3,.g-archive-meta{overflow-wrap:anywhere}
 .g-archive-result{margin:0;color:#62584a;font-size:14px}
 .g-archive-nav{display:flex;gap:8px 18px;flex-wrap:wrap;margin:0 0 30px}
 .g-archive-nav a,.g-archive-footer a,.g-archive-cta{color:#664a13;text-underline-offset:3px}
@@ -1295,12 +1300,12 @@ video[data-scrubbg]{display:none !important}
 <sc-if value="{{s.note}}"><p class="g-note">{{s.note}}</p></sc-if>
 </section></sc-for>
 <sc-if value="{{archive}}"><section id="esemplari" class="g-archive" aria-label="Orologi acquistati">
-<sc-if value="{{archive.links}}"><ul class="g-archive-links" aria-label="Sfoglia per marchio"><sc-for list="{{archive.links}}" as="group"><li class="{{group.className}}"><a href="{{group.href}}"><sc-if value="{{group.img}}"><picture class="g-archive-photo"><sc-if value="{{group.img.avif}}"><source srcset="{{group.img.avif}}" type="image/avif"></sc-if><img src="{{group.img.src}}" width="{{group.img.width}}" height="{{group.img.height}}" alt="" decoding="async" loading="lazy"></picture></sc-if><span class="g-archive-link-label"><strong>{{group.name}}</strong><small>{{group.count}}</small></span></a></li></sc-for></ul></sc-if>
-<sc-if value="{{archive.filter}}"><div class="g-archive-filter"><label for="archive-search">Cerca nell’archivio</label><input id="archive-search" type="search" value="{{archiveQuery}}" onChange="{{filterArchive}}" placeholder="Marca, modello o referenza" autocomplete="off"><p class="g-archive-result" role="status">{{archiveStatus}}</p><sc-if value="{{emptySearch}}"><p style="margin:0">Anche se il tuo orologio non compare nell’archivio, puoi proporlo a Salvatore.</p><a class="g-archive-cta" href="{{wa}}">Invia una foto su WhatsApp</a></sc-if></div></sc-if>
+<sc-if value="{{archive.filter}}"><div class="g-archive-filter"><label for="archive-search">{{filterLabel}}</label><input id="archive-search" type="search" value="{{archiveQuery}}" onChange="{{filterArchive}}" placeholder="Marca, modello o referenza" autocomplete="off" maxlength="100"><p class="g-archive-result" role="status" aria-live="polite">{{archiveStatus}}</p><sc-if value="{{emptySearch}}"><p style="margin:0">Anche se il tuo orologio non compare nell’archivio, puoi proporlo a Salvatore.</p><div class="g-archive-actions"><a class="g-archive-cta" href="{{rq}}">Invia una foto</a><a href="{{wa}}">WhatsApp</a></div></sc-if></div></sc-if>
+<sc-if value="{{showArchiveLinks}}"><ul class="g-archive-links" aria-label="Sfoglia per marchio"><sc-for list="{{archive.links}}" as="group"><li class="{{group.className}}"><a href="{{group.href}}"><sc-if value="{{group.img}}"><picture class="g-archive-photo"><sc-if value="{{group.img.avif}}"><source srcset="{{group.img.avif}}" type="image/avif"></sc-if><img src="{{group.img.src}}" width="{{group.img.width}}" height="{{group.img.height}}" alt="" decoding="async" loading="lazy"></picture></sc-if><span class="g-archive-link-label"><strong>{{group.name}}</strong><small>{{group.count}}</small></span></a></li></sc-for></ul></sc-if>
 <sc-if value="{{archiveNav}}"><nav class="g-archive-nav" aria-label="Marchi in questa pagina"><sc-for list="{{archiveGroups}}" as="brand"><a href="#{{brand.id}}">{{brand.name}}</a></sc-for></nav></sc-if>
 <sc-for list="{{archiveGroups}}" as="brand"><section class="g-archive-group" id="{{brand.id}}"><h2 class="serif">{{brand.name}}</h2><ul class="g-archive-items"><sc-for list="{{brand.watches}}" as="watch"><li class="g-archive-watch" id="{{watch.id}}">
-<a class="g-archive-detail" href="{{watch.href}}" aria-labelledby="titolo-{{watch.id}} fonte-{{watch.id}}"><picture class="g-archive-photo"><sc-if value="{{watch.img.avif}}"><source srcset="{{watch.img.avif}}" type="image/avif"></sc-if><img src="{{watch.img.src}}" width="{{watch.img.width}}" height="{{watch.img.height}}" alt="{{watch.title}}" decoding="async" loading="lazy"></picture><h3 id="titolo-{{watch.id}}">{{watch.title}}</h3><span class="g-archive-original" id="fonte-{{watch.id}}">Scheda originale</span></a>
-<sc-if value="{{watch.facts}}"><p class="g-archive-meta">{{watch.facts}}</p></sc-if><div class="g-archive-actions"><a class="g-archive-cta" href="{{watch.request}}" aria-label="{{watch.requestLabel}}">Valuta il tuo</a></div>
+<a class="g-archive-detail" href="{{watch.href}}" aria-labelledby="titolo-{{watch.id}} fonte-{{watch.id}}"><picture class="g-archive-photo"><sc-if value="{{watch.img.avif}}"><source srcset="{{watch.img.avif}}" type="image/avif"></sc-if><img src="{{watch.img.src}}" width="{{watch.img.width}}" height="{{watch.img.height}}" alt="{{watch.title}}" decoding="async" loading="lazy"></picture><h3 id="titolo-{{watch.id}}">{{watch.title}}</h3><span class="g-archive-original" id="fonte-{{watch.id}}">{{detailLabel}}</span></a>
+<sc-if value="{{watch.facts}}"><p class="g-archive-meta">{{watch.facts}}</p></sc-if><div class="g-archive-actions"><a class="g-archive-cta" href="{{watch.request}}" aria-label="{{watch.requestLabel}}">{{watch.action}}</a><sc-if value="{{watch.comparison}}"><a class="g-compare" href="{{watch.comparison}}">Guida al modello</a></sc-if></div>
 </li></sc-for></ul></section></sc-for>
 <p class="g-archive-footer"><a href="{{archive.catalogue}}">Apri il catalogo storico</a></p>
 </section></sc-if>
@@ -1404,12 +1409,16 @@ class Component extends DCLogic {
     var requestQuery = request.toString();
     var rqLabel = { foto: 'Inizia dalle foto', parla: 'Parla con Salvatore' }[d.requestMode] || 'Chiedi una valutazione gratuita';
     var faqs = d.faqs || [], related = d.related || [], points = d.points || [];
-    var archive = d.archive || null, groups = archive && archive.groups || [];
+    var archive = d.archive || null, index = archive && archive.search;
+    var groups = index || (archive && archive.groups) || [];
     var normalize = function (text) { return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); };
     var query = s.archiveQuery.trim().split(/\s+/).map(normalize).filter(Boolean);
     var archiveGroups = query.length ? groups.map(function (group) {
       var watches = group.watches.filter(function (w) {
         var fields = normalize([w.brand, w.title, w.model, w.facts].join(' '));
+        if (w.brand === 'Bulgari') fields += 'bvlgari';
+        if (w.brand === 'IWC' && fields.includes('portoghese')) fields += 'portugieser';
+        if (w.brand === 'Tudor' && fields.includes('bb')) fields += 'blackbay';
         return query.every(function (term) { return fields.indexOf(term) !== -1; });
       });
       return Object.assign({}, group, { watches: watches });
@@ -1427,7 +1436,11 @@ class Component extends DCLogic {
       kicker: d.kicker, kickerSub: d.kickerSub, crumb: d.crumb, parentName: d.parentName || '', parentHref: d.parentHref || '',
       examples: d.examples || null, h1: d.h1, lead: d.lead, brief: d.brief, points: points, hasPoints: points.length > 0, sections: (d.sections || []).map(function (x) { return x.list ? Object.assign({}, x, { list: x.list.map(function (li) { return Object.assign({ plain: !li.href }, li); }) }) : x; }),
       showToc: !archive, archiveClass: archive ? 'g-archive-page' : '', archive: archive,
-      archiveGroups: archiveGroups, archiveNav: groups.length > 1 && archiveGroups.length > 1,
+      archiveGroups: index && !query.length ? [] : archiveGroups,
+      showArchiveLinks: !!(archive && archive.links && !query.length),
+      filterLabel: index ? 'Cerca in tutto l’archivio' : 'Cerca in questa pagina',
+      detailLabel: index ? 'Apri nell’archivio' : 'Scheda originale',
+      archiveNav: (!index || query.length > 0) && groups.length > 1 && archiveGroups.length > 1,
       archiveQuery: s.archiveQuery, filterArchive: function (event) { self.setState({ archiveQuery: event.target.value }); },
       emptySearch: query.length > 0 && !count,
       archiveStatus: count === 0 ? 'Nessun esemplare trovato.' : count + (count === 1 ? ' esemplare' : ' esemplari'),
