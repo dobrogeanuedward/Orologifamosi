@@ -5,6 +5,7 @@
  * Regole: solo fatti veri su Orologi Famosi (nessun prezzo, percentuale, tempo o servizio inventato),
  * prima persona plurale, Salvatore come nome e volto.
  */
+import { addComparisons } from './confronti.js';
 import { expand } from './valutazione.js';
 import fs from 'node:fs';
 import { registerBrandPage } from './seo.js';
@@ -109,7 +110,7 @@ const card = {
   foto: { href: R.foto, t: 'Le foto per la valutazione', d: 'Quali scatti servono e come farli con il telefono.' },
   vintage: { href: R.vintage, t: 'Orologi vintage', d: 'Cosa conta in un orologio d’epoca e cosa non toccare.' },
   fermo: { href: R.fermo, t: 'Orologio fermo o da revisionare', d: 'Si può proporre anche se non funziona.' },
-  lontano: { href: R.lontano, t: 'Valutazione gratuita online', d: 'Primo esame da tutta Italia e ritiro concordato con corriere specializzato.' },
+  lontano: { href: R.lontano, t: 'Vendere a distanza con ritiro in Italia', d: 'Primo esame da tutta Italia e ritiro concordato con corriere specializzato.' },
   identifica: { href: R.identifica, t: 'Che orologio ho?', d: 'Come riconoscere modello e referenza dalle foto e dai documenti.' },
   collezione: { href: R.collezione, t: 'Vendere più orologi', d: 'Come preparare una collezione o un gruppo di orologi di famiglia.' },
   permuta: { href: R.permuta, t: 'Vendita o permuta?', d: 'Come confrontare l’offerta, il conguaglio e il prezzo del prossimo orologio.' },
@@ -627,15 +628,15 @@ const guide = [
   },
   {
     slug: 'lontano', route: R.lontano, link: 'GuidaLontano', hero: IMG.scrivania, published: '2026-12-09', modified: '2026-12-28',
-    title: 'Valutazione orologi online gratuita da foto | Orologi Famosi',
-    description: 'Vuoi vendere un orologio usato? Invia una foto da tutta Italia. Salvatore esamina il modello e ti spiega quali dettagli servono prima della proposta di acquisto.',
+    title: 'Vendere un orologio a distanza con ritiro gratuito in Italia',
+    description: 'Vuoi vendere un orologio senza venire a Bologna? Scopri come concordare il ritiro con corriere specializzato, quali accessori includere e quando arriva la proposta.',
     crumb: 'Vendere da lontano', about: ['vendita orologi a distanza', 'ritiro con corriere valori', 'valutazione da foto'],
     data: {
       kicker: 'Vendere da lontano', kickerSub: 'da tutta Italia',
-      h1: 'Valutazione gratuita del tuo orologio online',
+      h1: 'Come vendere un orologio a distanza',
       requestLabel: 'Invia la foto del quadrante',
       chatPrompt: 'Buongiorno Salvatore, vorrei vendere il mio orologio a distanza. Posso mandarti una foto del quadrante?',
-      lead: 'Scatta una foto del quadrante e inviala con la scheda o su WhatsApp. Salvatore ti risponde di persona. Puoi iniziare anche senza scatola, garanzia o referenza.',
+      lead: 'Se abiti lontano da Bologna, inizia dal telefono. Invia le foto a Salvatore e indica il comune in cui ti trovi. Aspetta di aver concordato il ritiro prima di preparare il pacco.',
       brief: 'Orologi Famosi valuta e acquista orologi usati da privati in tutta Italia. Si comincia online con le foto. Se l’orologio interessa e non puoi venire a Medicina o a Bologna, concordiamo un ritiro gratuito con un corriere specializzato nel trasporto di valori. La proposta di acquisto arriva dopo la verifica dal vivo. Se accetti, il pagamento avviene con bonifico.',
       requestMode: 'foto',
       sections: [
@@ -645,7 +646,7 @@ const guide = [
         { id: 'risposta', nav: 'Cosa ricevi', h: 'Che cosa puoi sapere da una foto?',
           p: ['Dalle scritte e dalla disposizione degli indici possiamo spesso riconoscere la famiglia del modello. Se mancano elementi per capire la versione, ti indichiamo il dettaglio da fotografare. Per verificare il movimento e formulare una proposta serve esaminare l’orologio di persona.'],
           list: [
-            { b: 'Hai un Rolex?', href: R.rolex, t: 'Seleziona il modello per iniziare la scheda con il nome già inserito.' },
+            { b: 'Riconosci il tuo orologio?', href: ARCHIVE_ROUTE + '#esemplari', t: 'Cerca il modello o la referenza nell’archivio degli acquisti.' },
             { b: 'Hai ereditato un orologio?', href: R.eredita, t: 'Come raccogliere le informazioni che aiutano a ricostruirne la storia.' },
             { b: 'Non hai il telefono a portata di mano?', href: R.richiesta + '?via=parla', t: 'Lascia un recapito per parlarne con Salvatore e inviare le foto in seguito.' },
           ] },
@@ -683,6 +684,7 @@ const guide = [
       sections: [
         { id: 'codici', nav: 'Cosa leggere', h: 'Dove cercare gli indizi',
           list: [
+            { b: 'Cerca una referenza nelle foto', href: ARCHIVE_ROUTE + '#esemplari', t: 'Prova il codice che hai trovato, anche senza punti e trattini. Confronta il risultato con il quadrante del tuo orologio.' },
             { b: 'Quadrante', t: 'Trascrivi marca, nome della collezione e sigle così come le leggi. Una foto dritta e a fuoco permette di confrontare scritte e disposizione degli elementi.' },
             { b: 'Fondello e profilo', t: 'Fotografa incisioni visibili, corona e pulsanti. Lascia montati cassa e bracciale se per trovare il codice servirebbe smontarli.' },
             { b: 'Documenti', t: 'Controlla garanzia e fattura. Se sulla scatola e sui documenti leggi codici diversi, manda foto separate così possiamo verificare a cosa appartengono.' },
@@ -970,7 +972,7 @@ const brands = [
   { brand: 'Panerai', slug: 'panerai', hero: IMG.banco,
     title: 'Vendere un Panerai usato: Luminor, Radiomir | Orologi Famosi',
     description: 'Compriamo Panerai usati da privati: Luminor, Luminor Marina, Luminor Due, Radiomir, Submersible. Valutazione gratuita a Medicina (BO) e Bologna, pagamento immediato con bonifico.',
-    lead: 'Nati per i sommozzatori della Marina italiana, i Panerai hanno appassionati fedelissimi. Ogni referenza ha il suo numero PAM, e da lì si parte.',
+    lead: 'Per valutare il tuo Panerai, cerca sulla garanzia la sigla PAM seguita dalle cifre. Se non trovi la carta, fotografa quadrante, lato della corona e fondello. Aggiungi una foto delle fibbie e dei cinturini che hai conservato.',
     brief: 'Puoi proporci il tuo Panerai: valutiamo Panerai usati da privati, Luminor, Luminor Marina, Luminor Due, Luminor GMT, Radiomir e Submersible. Contano il numero PAM, la serie, le condizioni della cassa e del ponte proteggi-corona, i cinturini originali e il corredo.',
     collections: [
       { b: 'Luminor e Luminor Marina', t: 'Con il ponte proteggi-corona, la linea più diffusa.' },
@@ -1268,6 +1270,16 @@ function guidePage(g) {
 regione.data.faqs = withMapFaqs(R.regione, regione.data.faqs);
 
 const valuationPage = expand({ brands, IMG, guide, R, hub, card });
+addComparisons({ brands, IMG, guide, R, hub, card });
+const matches = new Map();
+// A reference can be offered from the archive only if it was selected for a page.
+// A model comparison takes precedence over the generic brand page.
+for (const b of brands) {
+  for (const ex of b.examples || []) matches.set(ex.href, { request: ex.request, label: ex.label });
+}
+for (const g of guide) {
+  for (const ex of g.data.examples || []) matches.set(ex.href, { request: ex.request, label: ex.label, route: g.route });
+}
 marchiHub.modified = '2027-01-02';
 marchiHub.data.sections[0].list.push(...brands.map(b => ({
   b: b.brand, href: '/vendi-' + b.slug + '/', t: b.collections.map(c => c.b).join(', ') + '.'
@@ -1275,7 +1287,7 @@ marchiHub.data.sections[0].list.push(...brands.map(b => ({
 export const CONTENT_PAGES = [
   valuationPage,
   hub, ...guide.map(guidePage), regione, marchiHub, ...brands.map(brandPage),
-  ...archivePages({ routes: R, hero: IMG.movimento, brandGuides: new Map([
+  ...archivePages({ routes: R, matches, hero: IMG.movimento, brandGuides: new Map([
     ['rolex', { href: R.datejust, t: 'Valutare un Rolex Datejust', d: 'Sei Datejust a confronto.' }],
     ['omega', card.speedmaster],
     ['cartier', card.santos],
