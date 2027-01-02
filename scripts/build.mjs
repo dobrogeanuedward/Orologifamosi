@@ -140,6 +140,9 @@ function readBoard(file) {
     .replace(/href="Main\.dc\.html#([a-z-]+)"/g, (original, slug) =>
       brandSlugs.has(slug) ? 'href="/vendi-' + slug + '/"' : original)
     .replace(/\b19 marchi/g, 'marchi').replace('di marchi, da Rolex', 'di diversi marchi, da Rolex')
+    // Allinea la sede del modulo con il pulsante della visita in pagina e nel footer.
+    .replace(/href="Richiesta\.dc\.html\?via=parla"(?=>(?:Fissa una visita|<span class="fc-ph">[^\n]*?<b class="serif">Bologna<))/g,
+      'href="Richiesta.dc.html?via=visita&amp;sede=bologna"')
     .replace('<p class="foot-k">Vendi</p><ul>', '<p class="foot-k">Vendi</p><ul><li><a href="/valutazione-orologi/">Valutazione gratuita online</a></li>')
     .replace('href="Main.dc.html#marchi-guida">Tutti gli altri marchi', 'href="/vendi-orologio/marchi/">Tutti gli altri marchi')
     .replace(/(<span class="rev-big serif">)\d[,.]\d(<\/span><span class="rev-meta"><b>su 5 su Google<\/b><small>)\d+ recensioni/g,

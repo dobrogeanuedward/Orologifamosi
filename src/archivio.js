@@ -66,6 +66,7 @@ const uncertain = new Map([
   ['250', 'Tudor Black Bay Monochrome'],
   ['144', 'Tudor Black Bay Pro GMT'],
   ['185', 'Breitling Emergency del 2005'],
+  ['123', 'Cronografo Breitling del 2003'],
 ]);
 
 function watchCard(watch, form, matches) {
@@ -73,16 +74,34 @@ function watchCard(watch, form, matches) {
   const ref = uncertain.has(watch.id) ? '' : watch.ref;
   const match = ref && matches.get(watch.href);
   const query = new URLSearchParams({ m: watch.brand, via: 'foto' });
-  if (watch.model) query.set('model', watch.model);
+  const model = uncertain.has(watch.id) ? '' : watch.model;
+  if (model) query.set('model', model);
   const facts = [ref && `Ref. ${ref}`, watch.year, watch.case, watch.size, watch.movement].filter(Boolean).join(' · ');
   return {
     title, href: watch.href, img: image(watch), facts,
-    id: `orologio-${watch.id}`, brand: watch.brand, model: watch.model,
+    id: `orologio-${watch.id}`, brand: watch.brand, model,
     request: match?.request || `${form}?${query}`,
     action: match ? 'È la mia referenza' : 'Valuta il tuo',
     requestLabel: match?.label || `Valuta il tuo orologio · ${title}`,
     comparison: match?.route,
   };
+}
+
+// Indice per la guida di riconoscimento. Nessun input del visitatore entra negli URL.
+// Il link con referenza rimane disponibile solo per le schede già verificate.
+export function finderIndex(form, matches) {
+  return groups.flatMap(group => {
+    const path = archiveBrandRoute(group.name).split('#')[0];
+    return group.watches.map(watch => {
+      const w = watchCard(watch, form, matches);
+      const ref = uncertain.has(watch.id) ? '' : watch.ref;
+      return {
+        title: w.title, brand: w.brand, model: w.model, ref, year: watch.year,
+        href: path + '#' + w.id, img: w.img.src,
+        request: w.request, action: w.action, comparison: w.comparison,
+      };
+    });
+  });
 }
 
 function section(group, form, matches) {

@@ -3,6 +3,17 @@ import { archiveBrandRoute, referenceExamples } from './archivio.js';
 // Labels and observations refer to specific photographed purchases, not a price list.
 const models = [
   {
+    brand: 'Mido', model: 'Multifort TV Big Date', key: 'mido-multifort-tv-big-date', collection: 'Multifort TV Big Date',
+    heading: 'Mido Multifort TV Big Date blu o verde?',
+    lead: 'A parità di misura, tre cifre della referenza distinguono i due Multifort che abbiamo acquistato. Sulla garanzia, cerca il gruppo che precede gli ultimi due zeri.',
+    rows: [[143, 'Multifort TV Big Date', 'Blu · 041'], [208, 'Multifort TV Big Date', 'Verde · 091']],
+    column: 'Quadrante',
+    focus: 'Dove leggere 041 e 091',
+    detail: 'Nel codice M049.526.11.041.00 il gruppo 041 corrisponde al quadrante blu in foto. Nel secondo esempio, M049.526.11.091.00, il gruppo 091 accompagna il verde. Conserva anche le altre cifre per distinguere la configurazione completa.',
+    ask: 'Come fotografare il quadrante se sembra quasi nero?',
+    answer: 'Tieni il telefono parallelo al vetro vicino a una finestra. Scatta una seconda foto inclinando il polso, così si vede il colore intorno al grande datario. Includi i quattro angoli della cassa e la prima maglia del bracciale.'
+  },
+  {
     brand: 'Tudor', model: 'Ranger', key: 'tudor-ranger', collection: 'Ranger e Heritage',
     heading: 'Tudor Ranger, cosa cambia tra due 79950?',
     lead: 'Abbiamo acquistato due Ranger 79950 in acciaio da 39 mm, uno del 2022 e uno del 2023. Se hai la stessa referenza, per il confronto più utile metti sul tavolo anche ciò che hai tolto dal polso.',

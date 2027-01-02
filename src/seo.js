@@ -61,21 +61,23 @@ function service(page, description, canonical) {
       { '@type': 'City', name: 'Medicina' },
       { '@type': 'City', name: 'Bologna' },
       { '@type': 'City', name: 'Imola' },
+      { '@type': 'City', name: 'Ferrara' },
+      { '@type': 'City', name: 'Modena' },
       { '@type': 'AdministrativeArea', name: 'Città metropolitana di Bologna' },
       { '@type': 'Country', name: 'Italia' },
     ],
     description,
     ...(brand ? { brand: { '@type': 'Brand', name: brand } } : { brand: B.brands.map((b) => ({ '@type': 'Brand', name: b })) }),
     availableChannel: [
-      { '@type': 'ServiceChannel', name: 'Richiesta di valutazione online', serviceUrl: SITE + LINKS.Richiesta, availableLanguage: 'it' },
-      { '@type': 'ServiceChannel', name: 'In negozio a Medicina (BO), su appuntamento', serviceLocation: { '@id': ORG_ID }, servicePhone: B.telephone },
-      { '@type': 'ServiceChannel', name: 'Valutazione a Bologna su appuntamento', serviceLocation: { '@type': 'Place', name: 'Sede riservata di Bologna', address: { '@type': 'PostalAddress', addressLocality: 'Bologna', addressCountry: 'IT' } }, servicePhone: B.telephone },
+      { '@type': 'ServiceChannel', name: 'Richiesta di valutazione online', serviceUrl: SITE + LINKS.Richiesta + '?via=foto' + (brand ? '&m=' + encodeURIComponent(brand) : ''), availableLanguage: 'it' },
+      { '@type': 'ServiceChannel', name: 'In negozio a Medicina (BO), su appuntamento', serviceLocation: { '@id': ORG_ID }, serviceUrl: SITE + LINKS.Richiesta + '?via=visita&sede=medicina', servicePhone: B.telephone },
+      { '@type': 'ServiceChannel', name: 'Valutazione a Bologna su appuntamento', serviceUrl: SITE + LINKS.Richiesta + '?via=visita&sede=bologna', serviceLocation: { '@type': 'Place', name: 'Sede riservata di Bologna', address: { '@type': 'PostalAddress', addressLocality: 'Bologna', addressCountry: 'IT' } }, servicePhone: B.telephone },
     ],
     potentialAction: { '@type': 'AskAction', name: 'Richiedi una valutazione', target: SITE + LINKS.Richiesta },
   };
 }
 
-/** I 19 marchi della pagina generale: pagina dedicata per Rolex, Omega e Cartier, scheda in pagina per gli altri. */
+/** Pagine di valutazione dedicate a ciascun marchio. */
 const slug = (b) => b.toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const OWN = { Rolex: LINKS.Rolex, Omega: LINKS.Omega, Cartier: LINKS.Cartier };
 /** Pagine marchio costruite sulla tavola Guida (src/content.js): si aggiungono qui da sole. */
@@ -125,7 +127,7 @@ export function jsonLd(page, { canonical, title, description, ogImage, faqs }) {
     '@id': canonical, url: canonical, name: title, description, inLanguage: 'it-IT',
     isPartOf: {
       '@type': 'WebSite', '@id': `${SITE}/#sito`, name: `${B.name} · Vendi il tuo orologio`, url: SITE + '/', inLanguage: 'it-IT',
-      description: 'Il canale di Orologi Famosi (venditaorologiusati.it) per chi vuole vendere un orologio usato: richiesta di valutazione online, collegata al gestionale del negozio.',
+      description: 'Orologi Famosi valuta e acquista orologi usati da privati. Primo esame online con foto, verifica a Medicina o a Bologna su appuntamento.',
       publisher: { '@id': ORG_ID }, copyrightHolder: { '@id': ORG_ID },
     },
     about: page.kind === 'about' ? { '@id': PERSON_ID } : { '@id': ORG_ID },

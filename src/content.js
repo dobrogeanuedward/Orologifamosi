@@ -5,11 +5,12 @@
  * Regole: solo fatti veri su Orologi Famosi (nessun prezzo, percentuale, tempo o servizio inventato),
  * prima persona plurale, Salvatore come nome e volto.
  */
+import { addModelGuides } from './modelli.js';
 import { addComparisons } from './confronti.js';
 import { expand } from './valutazione.js';
 import fs from 'node:fs';
 import { registerBrandPage } from './seo.js';
-import { ARCHIVE_ROUTE, archiveBrandRoute, archivePages, referenceExamples } from './archivio.js';
+import { ARCHIVE_ROUTE, archiveBrandRoute, archivePages, finderIndex, referenceExamples } from './archivio.js';
 const CATALOGO = (() => { try { return JSON.parse(fs.readFileSync(new URL('./catalogo.json', import.meta.url), 'utf8')); } catch { return {}; } })();
 const CAT_URL = 'https://www.venditaorologiusati.it/catalogo';
 
@@ -111,7 +112,7 @@ const card = {
   vintage: { href: R.vintage, t: 'Orologi vintage', d: 'Cosa conta in un orologio d’epoca e cosa non toccare.' },
   fermo: { href: R.fermo, t: 'Orologio fermo o da revisionare', d: 'Si può proporre anche se non funziona.' },
   lontano: { href: R.lontano, t: 'Vendere a distanza con ritiro in Italia', d: 'Primo esame da tutta Italia e ritiro concordato con corriere specializzato.' },
-  identifica: { href: R.identifica, t: 'Che orologio ho?', d: 'Come riconoscere modello e referenza dalle foto e dai documenti.' },
+  identifica: { href: R.identifica, t: 'Che orologio ho?', d: 'Cerca una referenza e confronta il tuo quadrante con le foto dei nostri acquisti.' },
   collezione: { href: R.collezione, t: 'Vendere più orologi', d: 'Come preparare una collezione o un gruppo di orologi di famiglia.' },
   permuta: { href: R.permuta, t: 'Vendita o permuta?', d: 'Come confrontare l’offerta, il conguaglio e il prezzo del prossimo orologio.' },
   oro: { href: R.oro, t: 'Vendere un orologio d’oro', d: 'Quando contano marca, referenza e condizioni oltre al metallo.' },
@@ -628,8 +629,8 @@ const guide = [
   },
   {
     slug: 'lontano', route: R.lontano, link: 'GuidaLontano', hero: IMG.scrivania, published: '2026-12-09', modified: '2026-12-28',
-    title: 'Vendere un orologio a distanza con ritiro gratuito in Italia',
-    description: 'Vuoi vendere un orologio senza venire a Bologna? Scopri come concordare il ritiro con corriere specializzato, quali accessori includere e quando arriva la proposta.',
+    title: 'Vendere un orologio a distanza | Ritiro gratuito in Italia',
+    description: 'Invia una foto per la valutazione gratuita. Scopri quando concordare il ritiro, cosa preparare e come ricevere la proposta dopo la verifica dell’orologio.',
     crumb: 'Vendere da lontano', about: ['vendita orologi a distanza', 'ritiro con corriere valori', 'valutazione da foto'],
     data: {
       kicker: 'Vendere da lontano', kickerSub: 'da tutta Italia',
@@ -648,11 +649,11 @@ const guide = [
           list: [
             { b: 'Riconosci il tuo orologio?', href: ARCHIVE_ROUTE + '#esemplari', t: 'Cerca il modello o la referenza nell’archivio degli acquisti.' },
             { b: 'Hai ereditato un orologio?', href: R.eredita, t: 'Come raccogliere le informazioni che aiutano a ricostruirne la storia.' },
-            { b: 'Non hai il telefono a portata di mano?', href: R.richiesta + '?via=parla', t: 'Lascia un recapito per parlarne con Salvatore e inviare le foto in seguito.' },
+            { b: 'Preferisci una telefonata?', href: R.richiesta + '?via=parla', t: 'Lascia un recapito per parlarne con Salvatore e inviare le foto in seguito.' },
           ] },
         { id: 'ritiro', nav: 'Ritiro e condizioni', h: 'Che cosa concordare prima del ritiro',
           p: ['Aspetta le indicazioni di Orologi Famosi prima di spedire. Quando concordate il ritiro, chiedi come preparare il pacco, quali accessori includere, quale copertura si applica al trasporto e come avviene l’eventuale restituzione se la proposta non viene accettata.'],
-          note: 'Se preferisci consegnarlo di persona, il negozio è a Medicina (BO). A Bologna riceviamo su appuntamento.' },
+          list: [{ b: 'Preferisci incontrare Salvatore?', href: R.regione + '#bologna', t: 'Scegli fra la sede di Bologna su appuntamento e il negozio di Medicina.' }] },
         { id: 'offerta', nav: 'Offerta e pagamento', h: 'Quando arriva l’offerta',
           p: ['Il primo esame serve a capire che orologio hai e se possiamo valutarlo. La proposta arriva dopo aver controllato referenza, condizioni e corredo dal vivo. Decidi tu se accettarla. Il pagamento avviene con bonifico al momento della vendita.'] },
       ],
@@ -670,21 +671,21 @@ const guide = [
   },
   {
     slug: 'identifica', route: R.identifica, link: 'GuidaIdentifica', hero: IMG.mano, published: '2026-12-09', modified: '2026-12-28',
-    title: 'Che orologio è? Come riconoscere modello e referenza da una foto',
-    description: 'Leggi le scritte sul quadrante e confronta i codici sul retro con la garanzia. Se vuoi venderlo, invia una foto per una prima valutazione gratuita.',
+    title: 'Che orologio è? Cerca modello e referenza tra le foto',
+    description: 'Inserisci il codice sulla garanzia o il nome sul quadrante. Confronta le foto degli orologi acquistati da Salvatore o inviagli la tua per una valutazione gratuita.',
     crumb: 'Riconoscere modello e referenza', about: ['riconoscere un orologio', 'referenza orologio', 'identificazione da foto'],
     data: {
       kicker: 'Identificare l’orologio', kickerSub: 'quadrante, fondello e documenti',
       h1: 'Che orologio è?',
       chatPrompt: 'Buongiorno Salvatore, vorrei vendere un orologio di cui non conosco il modello. Posso mandarti una foto del quadrante?',
-      requestLabel: 'Invia una foto per la valutazione',
-      lead: 'Cerca il nome sul quadrante e la referenza sulla garanzia o sul retro della cassa. Vuoi venderlo? Salvatore può fare un primo esame gratuito da una foto, anche senza documenti.',
-      brief: 'Guarda il quadrante per il marchio e le scritte, il fondello per eventuali codici, e la garanzia o la fattura per la referenza. La referenza identifica la versione del modello, il numero di serie identifica il singolo esemplare. Se vuoi vendere e leggi pochi dettagli, manda foto di quadrante, fondello e cassa a Orologi Famosi per un primo esame.',
+      requestLabel: 'Invia una foto',
+      lead: 'Cerca il nome sul quadrante o la referenza sulla garanzia e confronta le foto. Se vuoi venderlo e non sai da dove partire, manda una foto a Salvatore per una valutazione gratuita.',
+      brief: 'Il marchio è spesso visibile sul quadrante. La referenza identifica la versione del modello, il numero di serie distingue il singolo esemplare. Per cercare un confronto usa la referenza. Se la sigla è incompleta, fotografa il quadrante e il retro della cassa.',
       requestMode: 'foto',
       sections: [
         { id: 'codici', nav: 'Cosa leggere', h: 'Dove cercare gli indizi',
           list: [
-            { b: 'Cerca una referenza nelle foto', href: ARCHIVE_ROUTE + '#esemplari', t: 'Prova il codice che hai trovato, anche senza punti e trattini. Confronta il risultato con il quadrante del tuo orologio.' },
+            { b: 'Cartellino e garanzia', href: '#cerca', t: 'Trascrivi la sigla accanto a “Ref.” e confronta con le foto la forma della cassa e la posizione dei contatori.' },
             { b: 'Quadrante', t: 'Trascrivi marca, nome della collezione e sigle così come le leggi. Una foto dritta e a fuoco permette di confrontare scritte e disposizione degli elementi.' },
             { b: 'Fondello e profilo', t: 'Fotografa incisioni visibili, corona e pulsanti. Lascia montati cassa e bracciale se per trovare il codice servirebbe smontarli.' },
             { b: 'Documenti', t: 'Controlla garanzia e fattura. Se sulla scatola e sui documenti leggi codici diversi, manda foto separate così possiamo verificare a cosa appartengono.' },
@@ -695,8 +696,14 @@ const guide = [
             { b: 'Hai letto Datejust?', href: R.datejust, t: 'Confronta sei Rolex Datejust acquistati da Salvatore. Cerca prima la tua referenza, poi confronta lunetta, bracciale e quadrante.' },
             { b: 'Hai solo una foto?', href: R.foto, t: 'Inquadra tutto il quadrante di fronte, senza flash. Per una seconda foto gira l’orologio e metti a fuoco le incisioni sul retro.' },
           ] },
-        { id: 'esempi', nav: 'Esempi dal catalogo', h: 'Tre esempi di orologi che il nome da solo non identifica',
+        { id: 'esempi', nav: 'Esempi per marchio', h: 'Come riconoscere la versione del tuo orologio',
           list: [
+            { b: 'Seiko Prospex', href: G + 'valutare-seiko-prospex/', t: 'Leggi 4R36 sul retro e SRPK01K1 sul cartellino? Guarda come distinguere il calibro dalla referenza.' },
+            { b: 'Panerai Luminor e Radiomir', href: G + 'valutare-panerai-luminor-radiomir/', t: 'Confronta la corona e cerca il numero PAM completo, zeri inclusi.' },
+            { b: 'Hamilton Khaki Field e Intra-Matic', href: G + 'valutare-hamilton-cronografi/', t: 'H-21 è un calibro. Per distinguere i due cronografi guarda il codice lungo sulla garanzia.' },
+            { b: 'Zenith Defy Skyline', href: G + 'valutare-zenith-defy-skyline/', t: 'Osserva il piccolo contatore a ore 6 o a ore 9 e il codice che segue la barra.' },
+            { b: 'Breitling Colt', href: G + 'valutare-breitling-colt/', t: 'Confronta il cronografo al quarzo A73380 con la foto del tuo Breitling.' },
+            { b: 'Mido Multifort TV Big Date', href: G + 'valutare-mido-multifort-tv-big-date/', t: 'Guarda quali cifre cambiano tra il quadrante blu e quello verde.' },
             { b: 'Rolex Datejust', href: R.rolex + '#caso-valutazione', t: 'Le referenze 1601 e 1601/8 distinguono esemplari con materiali diversi.' },
             { b: 'Omega Speedmaster', href: R.omega + '#caso-valutazione', t: 'Moonwatch 145.0022 e Reduced 175.0032 richiedono un confronto diverso.' },
             { b: 'Cartier Santos e Tank', href: R.cartier + '#caso-valutazione', t: 'Fondello e corredo aiutano a distinguere e descrivere l’esemplare.' },
@@ -1184,28 +1191,49 @@ const marchiHub = {
 // ------------------------------------------------------------------ Emilia-Romagna
 
 const PROVINCE = [
-  { id: 'bologna', nav: 'Bologna', h: 'Bologna e provincia', p: ['Siamo a casa: il negozio è a Medicina, in Via Licurgo Fava 421 presso il Centro Commerciale Medici, e a Bologna abbiamo una sede riservata dove riceviamo su appuntamento. Da San Lazzaro, Casalecchio, Budrio, Castenaso, Ozzano, Castel San Pietro e dal resto della provincia si comincia con la scheda o su WhatsApp e si sceglie la sede più comoda.'] },
-  { id: 'imola', nav: 'Imola', h: 'Imola e il circondario', p: ['Medicina è tra Bologna e Imola: da Imola, Castel Guelfo, Dozza, Mordano, Casalfiumanese e Borgo Tossignano il negozio è vicino. Fissiamo l’appuntamento dopo il primo esame delle foto.'] },
-  { id: 'ferrara', nav: 'Ferrara', h: 'Ferrara e provincia', p: ['Da Ferrara, Cento, Argenta, Comacchio e dalla Bassa si comincia da casa con le foto. Poi scegli tu: vieni a Medicina (BO) o a Bologna, oppure, se non puoi spostarti, organizziamo noi il ritiro con un corriere specializzato nel trasporto di valori, gratis per te.'] },
+  { id: 'bologna', nav: 'Bologna', h: 'Dove vendere un orologio a Bologna',
+    p: ['Per una valutazione in città, chiedi un appuntamento con Salvatore Agresta. Indica il giorno e l’orario che preferisci. Ricevi l’indirizzo della sede riservata alla conferma della visita.'],
+    list: [
+      { b: 'Richiedi una visita a Bologna', href: R.richiesta + '?via=visita&sede=bologna', t: 'Trovi già selezionata la sede di Bologna. Puoi indicare il tuo orario anche senza avere le foto.' },
+      { b: 'Visita il negozio a Medicina', href: R.richiesta + '?via=visita&sede=medicina', t: 'Via Licurgo Fava 421, Centro Commerciale Medici. Se conservi scatola, garanzia o maglie aggiuntive, portale con te.' }
+    ] },
+  { id: 'imola', nav: 'Imola', h: 'Da Imola al negozio di Medicina',
+    p: ['Da Imola, Castel Guelfo o Dozza puoi mandare la foto del quadrante prima di metterti in viaggio. Salvatore ti indica se serve vedere anche il retro, il bracciale o i documenti.'],
+    list: [
+      { b: 'Chiedi un appuntamento a Medicina', href: R.richiesta + '?via=visita&sede=medicina', t: 'Il lunedì il negozio apre nel pomeriggio. Da martedì a sabato puoi proporre anche la mattina.' },
+      { b: 'Percorso da Imola', href: 'https://www.google.com/maps/dir/?api=1&origin=Imola&destination=Via+Licurgo+Fava+421+Medicina+BO', t: 'Apri le indicazioni per il negozio in Via Licurgo Fava 421.' }
+    ] },
+  { id: 'ferrara', nav: 'Ferrara', h: 'Valutazione da Ferrara e provincia',
+    p: ['Se abiti a Ferrara, Cento o Argenta, puoi iniziare con le immagini da casa e decidere dopo il primo esame se venire a Medicina o a Bologna. Se l’orologio interessa e non puoi spostarti, puoi concordare un ritiro gratuito con corriere specializzato.'],
+    list: [
+      { b: 'Invia le foto da Ferrara', href: R.richiesta + '?via=foto', t: 'Una foto frontale è sufficiente per iniziare. Per una collezione, aggiungi uno scatto di insieme.' },
+      { b: 'Come concordare il ritiro', href: R.lontano + '#ritiro', t: 'Chiarisci con Salvatore le modalità di trasporto e di eventuale restituzione prima di preparare il pacco.' }
+    ] },
   { id: 'ravenna', nav: 'Ravenna', h: 'Ravenna e la Romagna bassa', p: ['Da Ravenna, Lugo, Faenza, Massa Lombarda, Conselice, Bagnacavallo e Cervia il primo esame si fa a distanza. Per la verifica dal vivo il negozio di Medicina (BO) è la sede più vicina; in alternativa c’è il ritiro con corriere specializzato, gratuito.'] },
   { id: 'forli-cesena', nav: 'Forlì-Cesena', h: 'Forlì e Cesena', p: ['Da Forlì, Cesena, Cesenatico e dal resto della provincia si comincia con le foto. Se l’orologio ci interessa, ci vediamo a Medicina (BO) o a Bologna su appuntamento, oppure lo ritiriamo noi con un corriere specializzato.'] },
   { id: 'rimini', nav: 'Rimini', h: 'Rimini e la riviera', p: ['Da Rimini, Riccione, Cattolica, Santarcangelo e dalla Valmarecchia vale lo stesso percorso: primo esame a distanza, poi verifica dal vivo a Medicina (BO) o a Bologna, oppure ritiro con corriere specializzato nel trasporto di valori, gratis per te.'] },
-  { id: 'modena', nav: 'Modena', h: 'Modena e provincia', p: ['Da Modena, Carpi, Sassuolo, Vignola, Mirandola e Formigine si comincia con la scheda o su WhatsApp. La sede riservata di Bologna è la più comoda per chi arriva da ovest; se preferisci non spostarti, il ritiro lo organizziamo noi.'] },
+  { id: 'modena', nav: 'Modena', h: 'Da Modena, Carpi e Sassuolo',
+    p: ['Se passi da Bologna per lavoro, puoi proporre a Salvatore un giorno e una fascia oraria per vedere l’orologio nella sede riservata. Aspetta la conferma della visita prima di partire.'],
+    list: [
+      { b: 'Proponi un orario a Bologna', href: R.richiesta + '?via=visita&sede=bologna', t: 'La sede è su appuntamento. Puoi modificare la tua preferenza nella scheda.' },
+      { b: 'Fai valutare l’orologio da Modena', href: R.lontano, t: 'Se preferisci restare a casa, verifica prima con Salvatore se è possibile organizzare il ritiro.' }
+    ] },
   { id: 'reggio-emilia', nav: 'Reggio Emilia', h: 'Reggio Emilia e provincia', p: ['Da Reggio Emilia, Scandiano, Correggio, Guastalla e dall’Appennino reggiano il primo esame si fa sulle foto. Poi appuntamento a Bologna o a Medicina (BO), oppure ritiro con corriere specializzato, gratuito.'] },
   { id: 'parma', nav: 'Parma', h: 'Parma e provincia', p: ['Da Parma, Fidenza, Salsomaggiore e dalla provincia si comincia online. Se non vuoi fare la strada fino a Bologna, organizziamo noi il ritiro con un corriere specializzato nel trasporto di valori, gratis per te; la proposta arriva dopo che Salvatore ha visto l’orologio.'] },
   { id: 'piacenza', nav: 'Piacenza', h: 'Piacenza e provincia', p: ['Anche da Piacenza, Castel San Giovanni e Fiorenzuola il percorso è lo stesso: foto e dati a distanza, poi verifica dal vivo a Bologna o a Medicina (BO), oppure ritiro con corriere specializzato, gratis per te.'] },
 ];
 
 const regione = {
-  id: 'emilia-romagna', file: 'Guida.dc.html', route: R.regione, link: 'EmiliaRomagna', name: 'Emilia-Romagna', kind: 'guide', priority: 0.8,
+  id: 'emilia-romagna', file: 'Guida.dc.html', route: R.regione, link: 'EmiliaRomagna', name: 'Emilia-Romagna', kind: 'guide', modified: '2027-01-02', priority: 0.8,
   title: 'Vendere un orologio usato in Emilia-Romagna | Orologi Famosi',
-  description: 'Da Piacenza a Rimini: vendi il tuo orologio di lusso usato a Orologi Famosi. Primo esame a distanza, verifica a Medicina (BO) o Bologna, ritiro gratuito con corriere specializzato.',
+  description: 'Valutazione gratuita a Bologna su appuntamento o in negozio a Medicina. Come iniziare da Imola, Modena e Ferrara e quando concordare il ritiro.',
   crumb: 'Emilia-Romagna', about: ['Emilia-Romagna', 'vendere orologio Bologna', 'compro orologi Emilia-Romagna'],
   data: {
     kicker: 'Emilia-Romagna', kickerSub: 'da Piacenza a Rimini', crumb: 'Emilia-Romagna', hero: IMG.scrivania,
     h1: 'Vendere un orologio usato in Emilia-Romagna',
-    lead: 'Il negozio è a Medicina, in provincia di Bologna, e a Bologna riceviamo su appuntamento. Ma ci scrivono da tutta la regione: ecco come funziona, provincia per provincia.',
-    brief: 'Da qualsiasi provincia dell’Emilia-Romagna puoi vendere il tuo orologio a Orologi Famosi: ci mandi foto e dati con la scheda o su WhatsApp, facciamo un primo esame a distanza e, se l’orologio ci interessa, lo vediamo dal vivo a Medicina (BO) o a Bologna. Se non puoi venire, organizziamo il ritiro con un corriere specializzato nel trasporto di valori, gratis per te.',
+    lead: 'Invia una foto da casa o scegli dove incontrare Salvatore. A Bologna riceviamo su appuntamento, a Medicina trovi il negozio in Via Licurgo Fava 421.',
+    updated: 'gennaio 2027', requestMode: 'foto', requestLabel: 'Invia una foto',
+    brief: 'Da Imola, Ferrara, Modena e dalle altre province puoi richiedere un primo esame gratuito a distanza. Per la proposta di acquisto Salvatore verifica l’orologio dal vivo. Se accetti, ricevi il pagamento con bonifico.',
     points: ['Negozio: Via Licurgo Fava 421, Medicina (BO), presso il Centro Commerciale Medici.', 'Bologna: sede riservata, solo su appuntamento.', 'Orari del negozio: lunedì 15–19, da martedì a sabato 9:30–13 e 15:30–19.'],
     sections: [
       { id: 'come', nav: 'Come funziona', h: 'Come funziona, da qualsiasi città',
@@ -1271,6 +1299,7 @@ regione.data.faqs = withMapFaqs(R.regione, regione.data.faqs);
 
 const valuationPage = expand({ brands, IMG, guide, R, hub, card });
 addComparisons({ brands, IMG, guide, R, hub, card });
+addModelGuides({ brands, guide, R, hub, card });
 const matches = new Map();
 // A reference can be offered from the archive only if it was selected for a page.
 // A model comparison takes precedence over the generic brand page.
@@ -1280,6 +1309,12 @@ for (const b of brands) {
 for (const g of guide) {
   for (const ex of g.data.examples || []) matches.set(ex.href, { request: ex.request, label: ex.label, route: g.route });
 }
+const finder = finderIndex(R.richiesta, matches);
+guide.find(g => g.route === R.identifica).data.finder = finder;
+valuationPage.data.sections[0].list.push({
+  b: 'Cerca il modello tra le foto', href: R.identifica + '#cerca',
+  t: 'Inserisci la sigla sulla garanzia o il nome sul quadrante e confronta gli esemplari del nostro archivio.'
+});
 marchiHub.modified = '2027-01-02';
 marchiHub.data.sections[0].list.push(...brands.map(b => ({
   b: b.brand, href: '/vendi-' + b.slug + '/', t: b.collections.map(c => c.b).join(', ') + '.'
