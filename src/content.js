@@ -820,14 +820,14 @@ const guide = [
     },
   },
   {
-    slug: 'speedmaster', route: R.speedmaster, link: 'GuidaSpeedmaster', hero: IMG.speedmaster, published: '2026-12-12', modified: '2026-12-28',
-    title: 'Vendere un Omega Speedmaster: valutazione di Moonwatch e Reduced | Orologi Famosi',
-    description: 'Tre Omega Speedmaster realmente acquistati. Confronta Moonwatch e Reduced, scopri cosa conta nella valutazione e proponi il tuo partendo da una foto.',
+    slug: 'speedmaster', route: R.speedmaster, link: 'GuidaSpeedmaster', hero: IMG.speedmaster, published: '2026-12-12', modified: '2027-01-02',
+    title: 'Valutazione Omega Speedmaster usato | Moonwatch e Reduced',
+    description: 'Moonwatch 145.0022, 3570.50.00 o Reduced 175.0032? Confronta le foto dei tre Speedmaster acquistati e chiedi una valutazione gratuita del tuo Omega.',
     crumb: 'Valutare uno Speedmaster', about: ['vendere Omega Speedmaster', 'valutazione Speedmaster Moonwatch', 'vendere Speedmaster Reduced'],
     data: {
       kicker: 'Omega Speedmaster', kickerSub: 'Moonwatch e Reduced',
       h1: 'Vendere un Omega Speedmaster usato',
-      lead: 'Vuoi vendere uno Speedmaster? Mandaci una foto. Salvatore Agresta identifica la versione e ti dice quali dettagli servono prima della verifica.',
+      lead: 'Moonwatch o Reduced? Confronta tre Speedmaster che abbiamo acquistato. Se la tua referenza è diversa, manda una foto per la valutazione gratuita.',
       brief: 'Il valore di uno Speedmaster usato dipende dalla referenza, dalle condizioni del cronografo, dall’originalità delle parti, dalle revisioni e dal corredo. Il Moonwatch 145.0022 e il Reduced 175.0032 richiedono confronti diversi. La valutazione è gratuita e la proposta di acquisto arriva dopo aver visto l’orologio.',
       brand: 'Omega', model: 'Speedmaster', requestMode: 'foto', requestLabel: 'Valuta il tuo Speedmaster',
       chatPrompt: 'Buongiorno Salvatore, vorrei vendere il mio Omega Speedmaster. Posso inviarti una foto per una prima valutazione?',
@@ -850,7 +850,7 @@ const guide = [
           list: [
             { b: 'Parti dal quadrante', t: 'Una foto frontale in luce naturale basta per cominciare. Se puoi, aggiungi il fondello, il fianco con corona e pulsanti e l’interno della chiusura.' },
             { b: 'Indica come funziona', t: 'Scrivi se il cronografo parte, si arresta e torna a zero o se hai notato un difetto. Durante la verifica controlliamo anche movimento e condizioni.' },
-            { b: 'Concorda la verifica', t: 'Riceviamo nel negozio di Medicina (BO) e a Bologna su appuntamento. Se abiti lontano, possiamo concordare il ritiro. Se accetti la proposta dopo la verifica, il pagamento avviene con bonifico.' },
+            { b: 'Scegli dove incontrare Salvatore', href: R.regione + '#bologna', t: 'Puoi proporre una visita a Bologna o nel negozio di Medicina. Se sei lontano, concorda prima il ritiro.' },
             { b: 'Invia le foto del tuo Speedmaster', href: R.richiesta + '?m=Omega&model=Speedmaster&via=foto', t: 'Il modulo si apre con marca e modello già indicati.' },
           ] },
       ],
@@ -866,13 +866,13 @@ const guide = [
   },
   {
     slug: 'datejust', route: R.datejust, link: 'GuidaDatejust', hero: IMG.datejustOro, published: '2026-12-09',
-    modified: '2026-12-28', title: 'Valutazione Rolex Datejust usato | 6 referenze a confronto',
-    description: 'Sei Rolex Datejust acquistati da Orologi Famosi, dal 1601 al 116200. Scopri cosa cambia nella valutazione quando cambiano referenza, materiali e corredo.',
+    modified: '2027-01-02', title: 'Quanto vale un Rolex Datejust usato? Confronta 6 referenze',
+    description: 'Sei Rolex Datejust acquistati, dal 1601 al 116200. Confronta misure, lunette e bracciali e richiedi una valutazione gratuita del tuo Datejust da una foto.',
     crumb: 'Valutare un Rolex Datejust', about: ['valutazione Rolex Datejust', 'referenza Rolex Datejust', 'vendere Datejust a Bologna'],
     data: {
       kicker: 'Rolex Datejust', kickerSub: 'sei esemplari del nostro catalogo',
       h1: 'Come si valuta un Rolex Datejust',
-      lead: 'Dal 1601 vintage al 116200: sei Datejust che abbiamo acquistato mostrano quali dettagli verificare prima di vendere il tuo.',
+      lead: 'Un 1601 e un 1601/8 possono avere lo stesso diametro e casse di materiali diversi. Confronta sei Datejust che abbiamo acquistato o chiedi una valutazione gratuita da una foto.',
       brief: 'Per valutare un Rolex Datejust usato si parte dalla referenza, poi si confrontano misure, materiali, condizioni e corredo. Nel catalogo di Orologi Famosi ci sono Datejust da 31 e 36 mm, con cassa in acciaio, oro o acciaio e oro. Salvatore Agresta fa un primo esame dalle foto e valuta l’acquisto dopo la verifica dal vivo a Medicina (BO) o a Bologna su appuntamento.',
       examples: referenceExamples('Rolex','Datejust',[199,227,136,125,197,202]),
       brand: 'Rolex', model: 'Datejust', requestMode: 'foto', requestLabel: 'Valuta il tuo Datejust',
@@ -902,7 +902,11 @@ const guide = [
           list: [{ b: 'Vendere senza scatola o documenti', href: R.corredo, t: 'Quali documenti alternativi aiutano a ricostruire la storia dell’esemplare.' }] },
         { id: 'vendere', nav: 'Valutazione in provincia', h: 'Dove far vedere il Datejust dal vivo',
           p: ['Orologi Famosi acquista Rolex usati da privati. Il negozio è a Medicina (BO), in Via Licurgo Fava 421. A Bologna Salvatore riceve su appuntamento. Puoi iniziare dalle foto anche se vieni da Imola o dal resto della provincia. Se accetti l’offerta dopo la verifica, il pagamento avviene con bonifico.'],
-          list: [{ b: 'Come vendere un Rolex a Orologi Famosi', href: R.rolex + '#come-funziona', t: 'Il percorso dalle foto alla proposta, con recapiti e indicazioni per le due sedi.' }] },
+          list: [
+            { b: 'Porta il Datejust a Bologna', href: R.richiesta + '?m=Rolex&model=Datejust&via=visita&sede=bologna', t: 'Proponi un orario per la sede riservata. Salvatore ti confermerà giorno e indirizzo.' },
+            { b: 'Porta il Datejust a Medicina', href: R.richiesta + '?m=Rolex&model=Datejust&via=visita&sede=medicina', t: 'Per il negozio in Via Licurgo Fava 421 puoi indicare un giorno dal lunedì pomeriggio al sabato.' },
+            { b: 'Come vendere un Rolex a Orologi Famosi', href: R.rolex + '#come-funziona', t: 'Dalla foto alla proposta di acquisto.' }
+          ] },
       ],
       faqs: [
         { q: 'Quanto può valere un Rolex Datejust usato?', a: 'Il nome Datejust copre molte referenze e misure. Per una valutazione utile confronta esemplari della stessa referenza, poi considera condizioni, originalità, corredo e mercato. Salvatore formula un’offerta dopo aver visto il tuo Datejust.' },
