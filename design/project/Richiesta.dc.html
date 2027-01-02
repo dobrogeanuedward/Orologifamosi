@@ -1202,19 +1202,6 @@ video[data-scrubbg]{display:none !important}
 .foot-grid{grid-template-columns:1fr 1fr !important}
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* finale «il bulino»: il nome inciso a mano, lucidato da una passata di luce, punzone sotto */
 .foot-mark{padding-top:clamp(28px,4.5vw,72px) !important;gap:0 !important}
 .foot-mark .foot-logo{display:none}
@@ -1257,9 +1244,53 @@ video[data-scrubbg]{display:none !important}
 @keyframes bmflare{0%{opacity:0;transform:scaleX(0)}16%{opacity:.95;transform:scaleX(.5)}100%{opacity:0;transform:scaleX(1.1)}}
 @keyframes bmhot{from{transform:translateX(-80px)}to{transform:translateX(80px)}}
 @media (prefers-reduced-motion:reduce){.bm-base{animation:none;opacity:0}.bm-lit{animation:none;opacity:1}.bm-rim{animation:none;opacity:.55}.bm-flash,.bm-flare{display:none}.bm-hot{animation:none}}
+
+/* Richiesta di valutazione */
+.photo-alternatives{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 26px;margin:0 0 18px}
+.photo-alternatives .tlink{justify-content:center;font:inherit;font-weight:600;line-height:1.3;font-size:15px;cursor:pointer;text-align:center;padding:6px 0;background:none;border:0;text-decoration:underline;text-underline-offset:5px;text-decoration-color:#9c895f}
+.photo-alternatives .tlink:focus-visible,.up-btns label:focus-within{outline:2px solid #e2c68f;outline-offset:3px}
+.contact-options{border-block:1px solid #d9cfba}
+.contact-options summary{display:flex;align-items:center;gap:12px;min-height:52px;font-weight:600;list-style:none;cursor:pointer;font-size:16px}
+.contact-options summary span{margin-left:auto;font-size:14px;font-weight:400;color:#4a4c48}
+.contact-options summary::-webkit-details-marker{display:none}
+.contact-options summary::after{content:"";width:8px;height:8px;border-right:1.5px solid;border-bottom:1.5px solid;transform:rotate(45deg);margin:0 6px 4px 0;flex:none}
+.contact-options[open] summary::after{transform:rotate(225deg);margin-top:8px}
+.contact-options[open]>div{padding:10px 0 16px}
+.contact-options summary:focus-visible,.contact-step .ch.pick:focus-visible{outline:2px solid #8a641f;outline-offset:3px}
+.privacy-block .err{display:block;color:#9e3524;font-size:14px;margin:6px 0 0 34px}
+.contact-step .field{min-width:0}
+.contact-step .consent-main{line-height:1.45}
+.brand-grid .tile-word span{font-size:clamp(28px,4vw,48px)}
+@media(max-width:900px){
+  main.wrap:has(.contact-step),main.wrap:has(.photo-step){padding-top:20px!important}
+  .contact-step,.photo-step{gap:16px!important}
+  .contact-step #t3,.photo-step #t2{font-size:clamp(27px,7.8vw,40px)!important;line-height:1.08}
+  .photo-step .up{padding:18px 12px;margin-bottom:8px}
+  .photo-step .up-txt{gap:10px;width:100%}
+  .photo-step .up-p{font-size:15px}
+  .photo-step .up-h,.photo-step .up-drop,.photo-step .table:has(.table-empty){display:none}
+  .photo-step .photo-alternatives{margin-bottom:10px;gap:0 20px}
+  .photo-step .arrive{padding:12px;gap:6px 12px}
+  .photo-step .arrive img{display:none}
+  .photo-step .arrive p{font-size:14px;flex:1 1 155px!important}
+  .contact-step .ch-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px}
+  .contact-step .ch.pick{grid-column:span 2;display:flex;justify-content:center;align-items:center;min-height:46px;padding:8px 3px;text-align:center;line-height:1.15;box-shadow:inset 0 0 0 1px #cec2ab}
+  .contact-step .ch.pick:nth-child(n+4){grid-column:span 3}
+  .contact-step .ch.pick[aria-checked="true"]{background:#141310;color:#fbf8f2;box-shadow:none}
+  .contact-step .ch-txt strong{font-size:clamp(12px,3.54vw,15px);font-weight:600}
+  .contact-step .ch-ic,.contact-step .ch-box,.contact-step .ch-txt>span{display:none}
+  .contact-step .contact-fields{gap:10px 16px}
+  .contact-step .field{gap:4px}
+  .contact-step .field input{min-height:46px;padding:10px 12px;font-size:16px}
+  .contact-step .consent-main{font-size:14px;gap:10px}
+  .contact-options summary{font-size:15px;gap:8px}
+}
+@media(max-width:359px){
+  .contact-options summary,.contact-options summary span,.photo-alternatives .tlink{font-size:13px}
+}
 </style>
 </helmet>
-<div class="of" data-sent="{{sentAttr}}">
+<div class="of" data-tone="light" data-sent="{{sentAttr}}">
 <header class="head head-static" id="top" data-menu="{{menuAttr}}">
 <div class="wrap head-in">
 <a class="brandmark" href="Main.dc.html"><img class="logo" src="/_blob/54ed4d47b650ffe1a2acbdd50264c742" alt=""><span class="serif bm"><svg class="bm-word" viewBox="0 0 256 48" role="img" aria-label="Orologi Famosi"><defs>
@@ -1366,7 +1397,7 @@ video[data-scrubbg]{display:none !important}
 <section class="swap-in" aria-labelledby="t0" style="display: flex; flex-direction: column; gap: 26px;">
 <h1 id="t0" class="serif h-sec">Che orologio vuoi vendere?</h1>
 <sc-if value="{{brandCompact}}" hint-placeholder-val="{{false}}">
-<div class="picked swap-in"><img src="{{pickedImg}}" alt=""><span style="display: flex; flex-direction: column; line-height: 1.15;"><span class="eyebrow on-light" style="font-size: 12px;"><span>Marchio</span></span><span class="serif" style="font-size: 34px; font-weight: 600;">{{brandLabel}}</span></span><button type="button" class="btn btn-line" onClick="{{editBrand}}" style="margin-left: auto; min-height: 44px; padding: 0 20px;">Cambia</button></div>
+<div class="picked swap-in"><sc-if value="{{pickedImg}}"><img src="{{pickedImg}}" alt=""></sc-if><span style="display: flex; flex-direction: column; line-height: 1.15;"><span class="eyebrow on-light" style="font-size: 12px;"><span>Marchio</span></span><span class="serif" style="font-size: 34px; font-weight: 600;">{{brandLabel}}</span></span><button type="button" class="btn btn-line" onClick="{{editBrand}}" style="margin-left: auto; min-height: 44px; padding: 0 20px;">Cambia</button></div>
 </sc-if>
 <sc-if value="{{brandOpen}}" hint-placeholder-val="{{true}}">
 <label class="search">
@@ -1376,7 +1407,8 @@ video[data-scrubbg]{display:none !important}
 <div role="radiogroup" aria-label="Marchio" class="brand-grid">
 <sc-for list="{{brandTiles}}" as="b" hint-placeholder-count="8">
 <button type="button" role="radio" aria-checked="{{b.checked}}" class="tile pick" onClick="{{b.pick}}">
-<span class="tile-img sq"><img src="{{b.img}}" alt=""></span>
+<sc-if value="{{b.hasImg}}" hint-placeholder-val="{{true}}"><span class="tile-img sq"><img src="{{b.img}}" alt=""></span></sc-if>
+<sc-if value="{{b.noImg}}" hint-placeholder-val="{{false}}"><span class="tile-img sq tile-word"><span class="serif">{{b.initial}}</span></span></sc-if>
 <span class="tile-name">{{b.name}}</span>
 </button>
 </sc-for>
@@ -1452,27 +1484,31 @@ video[data-scrubbg]{display:none !important}
 </sc-if>
 
 <sc-if value="{{is2}}" hint-placeholder-val="{{false}}">
-<section class="swap-in" aria-labelledby="t2" style="display: flex; flex-direction: column; gap: 22px;">
+<section class="swap-in photo-step" aria-labelledby="t2" style="display: flex; flex-direction: column; gap: 22px;">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 32px;">
 <h1 id="t2" class="serif h-sec">Le foto del tuo orologio</h1>
-<p style="margin: 0; font-size: 15px; color: #4a4c48; max-width: 38ch;">Puoi iniziare con la foto che hai. Le foto restano private: le vediamo solo noi.</p>
+<p style="margin: 0; font-size: 15px; color: #4a4c48; max-width: 38ch;">Basta una foto per iniziare. Le immagini restano private.</p>
 </div>
 
 <sc-if value="{{showArrive}}" hint-placeholder-val="{{false}}">
-<div class="arrive swap-in"><img src="{{pickedImg}}" alt=""><p style="margin: 0; flex: 1 1 260px;"><strong>{{watchFull}}</strong> è già nella tua scheda. Controlla i dati e aggiungi una foto. Puoi indicare il recapito nel passaggio successivo.</p><button type="button" class="back" onClick="{{goWatch}}" style="padding: 8px 4px;">Modifica</button></div>
+<div class="arrive swap-in"><sc-if value="{{pickedImg}}"><img src="{{pickedImg}}" alt=""></sc-if><p style="margin: 0; flex: 1 1 260px;"><strong>{{watchFull}}</strong> è nella scheda. Puoi aggiungere le foto anche dopo.</p><button type="button" class="back" onClick="{{goWatch}}" style="padding: 8px 4px;">Modifica</button></div>
 </sc-if>
 <div class="bench" data-drag="{{dragAttr}}" onDragOver="{{allowDrop}}" onDragEnter="{{dragOn}}" onDragLeave="{{dragOff}}" onDrop="{{dropFiles}}">
 
 <div class="up">
 <div class="up-txt">
 <h2 class="serif up-h">Aggiungi le foto</h2>
-<p class="up-p">Una foto nitida basta per iniziare. Se puoi, aggiungi quadrante, profilo, fondello e chiusura.</p>
+<p class="up-p">Inquadra il quadrante di fronte, senza riflessi.</p>
 <div class="up-btns">
 <label class="btn"><input type="file" accept="image/*" capture="environment" onChange="{{addCam}}" class="sr-file"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"></path><circle cx="12" cy="13" r="3.5"></circle></svg>Scatta ora</label>
 <label class="btn btn-ghost"><input id="request-gallery" type="file" accept="image/*,.heic,.heif" multiple="{{yes}}" onChange="{{addPick}}" class="sr-file">Scegli dalla galleria</label>
 </div>
 <p class="up-drop">oppure trascinale qui, anche tutte insieme</p>
 </div>
+</div>
+<div class="photo-alternatives">
+<sc-if value="{{offerCall}}"><button type="button" class="tlink" data-request-call="1" onClick="{{askCall}}">Senza foto? Chiedi una telefonata</button></sc-if>
+<a class="tlink" href="{{waHref}}">Invia le foto su WhatsApp</a>
 </div>
 <div class="table">
 <sc-if value="{{noPhotos}}" hint-placeholder-val="{{false}}"><p class="table-empty serif">Le tue foto arrivano qui.</p></sc-if>
@@ -1492,8 +1528,8 @@ video[data-scrubbg]{display:none !important}
 <div class="bench-foot">
 <div class="ring" style="{{ringStyle}}" aria-hidden="true"><span>{{uploadCount}}</span></div>
 <p role="status" style="margin: 0; flex: 1 1 260px; font-size: 15px; color: #e6dccb;">{{benchLine}}</p>
-<a class="tlink" href="{{waHref}}">Invia le foto su WhatsApp</a>
-<sc-if value="{{offerCall}}"><button type="button" class="tlink" data-request-call="1" onClick="{{askCall}}" style="background:transparent;font-size:inherit;">Senza foto? Chiedi di essere richiamato</button></sc-if>
+
+
 </div>
 
 <div class="veil" aria-hidden="true"><span class="serif">Lascia qui le foto</span><span class="it">le mettiamo in ordine noi</span></div>
@@ -1502,12 +1538,12 @@ video[data-scrubbg]{display:none !important}
 </sc-if>
 
 <sc-if value="{{is3}}" hint-placeholder-val="{{false}}">
-<section class="swap-in" aria-labelledby="t3" style="display: flex; flex-direction: column; gap: 30px;">
+<section class="swap-in contact-step" aria-labelledby="t3" style="display: flex; flex-direction: column; gap: 30px;">
 <h1 id="t3" class="serif h-sec">{{contactTitle}}</h1>
 <div style="display: flex; flex-direction: column; gap: 12px;">
-<p class="lab">Canale <span>· scegline uno, potrai sempre cambiarlo con noi</span></p>
-<div role="radiogroup" aria-label="Canale" class="ch-grid">
-<sc-for list="{{channels}}" as="ch" hint-placeholder-count="4">
+
+<div role="radiogroup" aria-label="Come ricontattarti" class="ch-grid">
+<sc-for list="{{channels}}" as="ch" hint-placeholder-count="5">
 <button type="button" role="radio" class="ch pick" aria-checked="{{ch.pressed}}" onClick="{{ch.pick}}">
 <span class="ch-ic"><span class="ic" data-ic="{{ch.ic}}" aria-hidden="true"></span></span>
 <span class="ch-txt"><strong>{{ch.label}}</strong><span>{{ch.hint}}</span></span>
@@ -1517,27 +1553,32 @@ video[data-scrubbg]{display:none !important}
 </div>
 </div>
 
+<div class="fields contact-fields">
+<label class="field" style="flex: 1 1 240px;"><span>Nome e cognome</span><input type="text" autocomplete="name" maxlength="120" value="{{name}}" onChange="{{setName}}" placeholder="Es. Mario Rossi" required aria-required="true" aria-invalid="{{nameBad}}" data-bad="{{nameBad}}"><sc-if value="{{nameBad}}" hint-placeholder-val="{{false}}"><small class="err">Scrivi il tuo nome, così sappiamo come chiamarti.</small></sc-if></label>
+<sc-if value="{{needPhone}}" hint-placeholder-val="{{true}}"><label class="field" style="flex: 1 1 240px;"><span>Cellulare</span><input type="tel" autocomplete="tel" maxlength="30" value="{{phone}}" onChange="{{setPhone}}" placeholder="+39 333 123 4567" required aria-required="true" aria-invalid="{{phoneBad}}" data-bad="{{phoneBad}}"><sc-if value="{{phoneBad}}" hint-placeholder-val="{{false}}"><small class="err">{{phoneErr}}</small></sc-if></label></sc-if>
+<sc-if value="{{needEmail}}" hint-placeholder-val="{{false}}"><label class="field" style="flex: 1 1 240px;"><span>Email <em>per la conferma</em></span><input type="email" autocomplete="email" maxlength="160" value="{{email}}" onChange="{{setEmail}}" placeholder="nome@esempio.it" required aria-required="true" aria-invalid="{{emailBad}}" data-bad="{{emailBad}}"><sc-if value="{{emailBad}}" hint-placeholder-val="{{false}}"><small class="err">{{emailErr}}</small></sc-if></label></sc-if>
+</div>
 <sc-if value="{{booking}}"><label class="field"><span>Giorno e orario preferiti <em>facoltativo</em></span><textarea rows="2" maxlength="1800" value="{{notes}}" onChange="{{setNotes}}" placeholder="Es. venerdì alle 16, per valutare un Rolex Datejust"></textarea></label>
 <p style="margin:0;font-size:15px;">Salvatore ti ricontatta per confermare giorno e ora. La valutazione è gratuita e senza obbligo di vendita.</p></sc-if>
 <sc-if value="{{wantsVisit}}" hint-placeholder-val="{{false}}"><p class="swap-in" style="margin: 0; font-size: 15px; color: #4a4c48;">Il negozio è in Via Licurgo Fava 421 a Medicina (BO), presso il Centro Commerciale Medici, lunedì 15–19, da martedì a sabato 9:30–13 e 15:30–19. Per una valutazione con calma, scrivi prima.</p></sc-if>
 <sc-if value="{{wantsBologna}}" hint-placeholder-val="{{false}}"><p class="swap-in" style="margin: 0; font-size: 15px; color: #4a4c48;">A Bologna riceviamo in una sede riservata, su appuntamento: l’indirizzo te lo diamo noi, insieme a giorno e ora.</p></sc-if>
-
-<div class="fields">
-<label class="field" style="flex: 1 1 240px;"><span>Come ti chiami</span><input type="text" autocomplete="name" maxlength="120" value="{{name}}" onChange="{{setName}}" placeholder="Nome e cognome" data-bad="{{nameBad}}"><sc-if value="{{nameBad}}" hint-placeholder-val="{{false}}"><small class="err">Scrivi il tuo nome, così sappiamo come chiamarti.</small></sc-if></label>
-<sc-if value="{{needPhone}}" hint-placeholder-val="{{true}}"><label class="field" style="flex: 1 1 240px;"><span>Cellulare</span><input type="tel" autocomplete="tel" maxlength="30" value="{{phone}}" onChange="{{setPhone}}" placeholder="+39 333 123 4567" data-bad="{{phoneBad}}"><sc-if value="{{phoneBad}}" hint-placeholder-val="{{false}}"><small class="err">{{phoneErr}}</small></sc-if></label></sc-if>
-<sc-if value="{{needEmail}}" hint-placeholder-val="{{false}}"><label class="field" style="flex: 1 1 240px;"><span>Email</span><input type="email" autocomplete="email" maxlength="160" value="{{email}}" onChange="{{setEmail}}" placeholder="nome@esempio.it" data-bad="{{emailBad}}"><sc-if value="{{emailBad}}" hint-placeholder-val="{{false}}"><small class="err">{{emailErr}}</small></sc-if></label></sc-if>
+<div class="privacy-block">
+<label class="consent consent-main" data-bad="{{consentBad}}"><input type="checkbox" required aria-required="true" aria-invalid="{{consentBad}}" checked="{{consent}}" onChange="{{toggleConsent}}"><span>Ho letto l’<a class="ulink" href="https://www.iubenda.com/privacy-policy/32325462/full-legal" target="_blank" rel="noopener">informativa privacy</a> e acconsento all’uso di dati e foto per la valutazione del mio orologio.</span></label>
+<sc-if value="{{consentMissing}}"><small class="err" role="alert">Per inviare la richiesta occorre il consenso alla valutazione.</small></sc-if>
 </div>
 
+<details class="contact-options"><summary>Preferenze e prezzo <span>Facoltativo</span></summary>
 <div style="display: flex; flex-direction: column; gap: 12px;">
-<p class="lab">Ci contatti perché <span>· facoltativo</span></p>
+<p class="lab">Perché ci contatti?</p>
 <div role="radiogroup" aria-label="Intenzione" style="display: flex; flex-wrap: wrap; gap: 8px;"><sc-for list="{{intents}}" as="it" hint-placeholder-count="3"><button type="button" role="radio" class="pill" aria-checked="{{it.pressed}}" aria-pressed="{{it.pressed}}" onClick="{{it.pick}}">{{it.label}}</button></sc-for></div>
 <div class="fields">
-<label class="field" style="flex: 1 1 240px;"><span>Una cifra in mente <em>facoltativa</em></span><input type="text" inputmode="numeric" maxlength="40" value="{{price}}" onChange="{{setPrice}}" placeholder="Es. 7.500 €"></label>
+<label class="field" style="flex: 1 1 240px;"><span>Quanto vorresti ricavare? <em>facoltativa</em></span><input type="text" inputmode="numeric" maxlength="40" value="{{price}}" onChange="{{setPrice}}" placeholder="Es. 7.500 €"></label>
 <label class="consent" style="flex: 1 1 260px; align-self: flex-end; padding-bottom: 14px;"><input type="checkbox" checked="{{alsoBuy}}" onChange="{{toggleBuy}}"><span><strong style="color: #171918;">Mi interessa anche il catalogo</strong><br>per un acquisto o uno scambio</span></label>
 </div>
 </div>
+</details>
 
-<label class="consent consent-main" data-bad="{{consentBad}}"><input type="checkbox" checked="{{consent}}" onChange="{{toggleConsent}}"><span>Ho letto l’<a class="ulink" href="https://www.iubenda.com/privacy-policy/32325462/full-legal" target="_blank" rel="noopener">informativa privacy</a> e acconsento all’uso di dati e foto per la valutazione del mio orologio.</span></label>
+
 <div class="recap"><p class="lab">La tua scheda <span>· controlla prima di inviare</span></p>
 <ul class="recap-list"><sc-for list="{{recapRows}}" as="rr" hint-placeholder-count="3"><li><span class="rk">{{rr.label}}</span><span class="rv" data-empty="{{rr.empty}}">{{rr.sum}}</span><button type="button" class="rlink" onClick="{{rr.go}}">Modifica</button></li></sc-for></ul></div>
 </section>
@@ -1554,7 +1595,7 @@ video[data-scrubbg]{display:none !important}
 <aside aria-label="La tua scheda" class="dossier lift" style="--d: 250ms;">
 <div class="dos-card">
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;"><h2 class="serif" style="margin: 0; font-size: 30px; line-height: 1; font-weight: 600;">La tua scheda</h2><span style="font-size: 13px; color: #4a4c48; font-variant-numeric: tabular-nums;">{{refCode}}</span></div>
-<div class="dos-hero"><img src="{{cardImg}}" alt=""><span class="dos-count">{{photoCount}}</span></div>
+<sc-if value="{{cardImg}}"><div class="dos-hero"><img src="{{cardImg}}" alt=""><span class="dos-count">{{photoCount}}</span></div></sc-if>
 <sc-if value="{{hasThumbs}}" hint-placeholder-val="{{false}}"><div class="dos-thumbs"><sc-for list="{{thumbs}}" as="t" hint-placeholder-count="0"><img class="pop" src="{{t.url}}" alt=""></sc-for></div></sc-if>
 <dl class="dos-dl">
 <div><dt>Orologio</dt><dd class="serif dos-big">{{cardWatch}}</dd></div>
@@ -1657,8 +1698,17 @@ video[data-scrubbg]{display:none !important}
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.brands = [
+      ['Rolex', 'bb54209c7d7b16f4cb095a46dacabef9'], ['Omega', 'bc6247f2327962e464e5dfc406dfa655'], ['Cartier', '13a3784cf9bc315dddbc92a82cb66744'], ['Tudor', 'b3633475603240f9f26b9c3f91d30090'],
+      ['TAG Heuer', '1e8998e0a1650432cbff560be514347a'], ['Breitling', '68eecdff370bc4287bfe5737ed48f35b'], ['IWC', '2f5607e41374796868d392fa110ffb83'], ['Jaeger-LeCoultre', '349778ddbe502bd559ebe52222c6f965'],
+      ['Zenith', '239191ecd32cee9c516919d57a1efd1b'], ['Longines', '3ef04e72a2606aee94eb94c10b2a1eda'], ['Bulgari', '94fcc1c390c24e564dcbefb2a4fed074'], ['Franck Muller', 'c93c3aa46d98477a68e29f11e8ad05d6'],
+      ['Baume & Mercier', 'a793115839a398e62cd3596273bfa616'], ['Oris', 'ce396a0db42f9ad19093b066167e61bf'], ['Hamilton', '89925a59166f72c5d62bbabf47077dea'], ['Seiko', 'f290a5694e73968875b23ab98558aa4d'],
+      ['Mido', 'c2984fd34fa1ab8992849e2369cf4362'], ['Eberhard', 'b389c289d6dde22d808bbc9cc0d43bd7'], ['Maurice Lacroix', '59e4c18c0dfbdba870032dbe45285b5c'],
+      ['Panerai', '', 'P'], ['Patek Philippe', '', 'PP'], ['Audemars Piguet', '', 'AP'], ['Vacheron Constantin', '', 'VC'], ['Hublot', '', 'H']
+    ];
     this.state = { mode: 'start', sec: 0, sent: false, q: '', brand: '', other: '', model: '', modelOther: '', refNo: '', year: '', refOpen: false, cond: '', kit: {}, flags: {}, notes: '',
       photos: [], seq: 0, target: '', drag: 0, view: 0, ch: { WhatsApp: true }, days: {}, times: {}, name: '', phone: '', email: '', intent: '', price: '', alsoBuy: false, consent: false, menu: false, freeBrand: false, brandEdit: false, arrived: false, code: 'OF-' + (1000 + Math.floor(Math.random() * 9000)) };
+    this.initialState = Object.assign({}, this.state);
   }
   componentDidMount() {
     try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) Array.prototype.forEach.call(document.querySelectorAll('svg.foot-word'), function (el) { if (el.pauseAnimations) el.pauseAnimations(); }); } catch (e) {}
@@ -1679,7 +1729,7 @@ class Component extends DCLogic {
       var q = new URLSearchParams(srch);
       var b = q.get('m'), mo = q.get('model'), go = q.get('via');
       var patch = {};
-      var known = ['Rolex', 'Omega', 'Cartier', 'Tudor', 'TAG Heuer', 'Breitling', 'IWC', 'Jaeger-LeCoultre', 'Zenith', 'Longines', 'Bulgari', 'Franck Muller', 'Baume & Mercier', 'Oris', 'Hamilton', 'Seiko', 'Mido', 'Eberhard', 'Maurice Lacroix'];
+      var known = this.brands.map(function (brand) { return brand[0]; });
       if (b) { patch.mode = 'form'; patch.sec = 0; if (known.indexOf(b) > -1) patch.brand = b; else { patch.brand = '__other'; patch.other = b; patch.freeBrand = true; } }
       if (mo) patch.model = mo;
       var codeRef = q.get('ref') || '';
@@ -1722,14 +1772,14 @@ class Component extends DCLogic {
   renderVals() {
     var s = this.state, self = this;
     var I = function (id) { return id ? '/_blob/' + id : ''; };
-    var BR = [
-      ['Rolex', 'bb54209c7d7b16f4cb095a46dacabef9'], ['Omega', 'bc6247f2327962e464e5dfc406dfa655'], ['Cartier', '13a3784cf9bc315dddbc92a82cb66744'], ['Tudor', 'b3633475603240f9f26b9c3f91d30090'],
-      ['TAG Heuer', '1e8998e0a1650432cbff560be514347a'], ['Breitling', '68eecdff370bc4287bfe5737ed48f35b'], ['IWC', '2f5607e41374796868d392fa110ffb83'], ['Jaeger-LeCoultre', '349778ddbe502bd559ebe52222c6f965'],
-      ['Zenith', '239191ecd32cee9c516919d57a1efd1b'], ['Longines', '3ef04e72a2606aee94eb94c10b2a1eda'], ['Bulgari', '94fcc1c390c24e564dcbefb2a4fed074'], ['Franck Muller', 'c93c3aa46d98477a68e29f11e8ad05d6'],
-      ['Baume & Mercier', 'a793115839a398e62cd3596273bfa616'], ['Oris', 'ce396a0db42f9ad19093b066167e61bf'], ['Hamilton', '89925a59166f72c5d62bbabf47077dea'], ['Seiko', 'f290a5694e73968875b23ab98558aa4d'],
-      ['Mido', 'c2984fd34fa1ab8992849e2369cf4362'], ['Eberhard', 'b389c289d6dde22d808bbc9cc0d43bd7'], ['Maurice Lacroix', '59e4c18c0dfbdba870032dbe45285b5c']
-    ];
+    var BR = this.brands;
+
     var MODELS = {
+      Panerai: [['Luminor', '', ''], ['Radiomir', '', ''], ['Submersible', '', '']],
+      'Patek Philippe': [['Nautilus', '', ''], ['Aquanaut', '', ''], ['Calatrava', '', '']],
+      'Audemars Piguet': [['Royal Oak', '', ''], ['Royal Oak Offshore', '', ''], ['Code 11.59', '', '']],
+      'Vacheron Constantin': [['Overseas', '', ''], ['Patrimony', '', ''], ['Traditionnelle', '', '']],
+      Hublot: [['Big Bang', '', ''], ['Classic Fusion', '', ''], ['Spirit of Big Bang', '', '']],
       Rolex: [['Submariner', 'd3ae404fef04166b74432eda3cc3fdfd', 'Date o No Date'], ['Datejust', '2efda8bd9062292f075f0309eb00db1d', '36, 41, Jubilee'], ['GMT-Master II', 'bb54209c7d7b16f4cb095a46dacabef9', 'Batman, Pepsi'], ['Daytona', '07babc0b9f678b9e49b05069484cd3f2', 'acciaio o oro'], ['Explorer e Air-King', 'c40d42e35559ba6200d1c8331cff73bf', ''], ['Oyster Perpetual', '402c88e7c1257db30d6fc241830b261a', ''], ['Yacht-Master', '160451d9d6d32a931a2c3c06c30df097', ''], ['Day-Date', '', 'oro o platino'], ['Sea-Dweller e Deepsea', '', ''], ['Rolex vintage', '0d67ebf0ae4ea497583d64141b0179d4', 'prima del 1990']],
       Omega: [['Speedmaster Moonwatch', 'bc6247f2327962e464e5dfc406dfa655', 'carica manuale'], ['Speedmaster Reduced', '7e40b3cc26f65bb1fcd255c3e2809ec6', 'automatico'], ['Altri Speedmaster', '', '’57, Dark Side, Racing'], ['Seamaster Diver 300M', '51d4ca1b4df130268b2f664465cc4c0f', ''], ['Altri Seamaster', '45ca1d7b1065541296cb60ffa1f2257e', 'Aqua Terra, Planet Ocean'], ['Seamaster cronografi', '', ''], ['Constellation', 'a9dca3d82038151e7eb2be8b8b42870f', ''], ['De Ville', '', 'Prestige, Trésor'], ['Omega vintage', '129eda1bac103cddb812e03327767913', '']],
       Cartier: [['Santos', '13a3784cf9bc315dddbc92a82cb66744', 'Galbée, 100, Dumont'], ['Tank', '4d5fcec5d5291d1a28608280af6e3278', 'Must, Française, Louis'], ['Panthère', 'a27cc8928a451753b725a0de20a9b211', ''], ['Santos 100', '58c3b70eef63ac08c439ef8d969bacd0', ''], ['Ballon Bleu', '', ''], ['Pasha, Roadster e altri', '', 'Calibre, Ronde']],
@@ -1818,8 +1868,8 @@ class Component extends DCLogic {
     var chosen = CH.filter(function (c) { return s.ch[c[0]]; }).map(function (c) { return c[0]; });
     var needEmail = true, needPhone = true;   // nome, cellulare ed email servono sempre: così si può sempre ricontattare e confermare per scritto
     var digits = s.phone.replace(/\D/g, '').length;
-    var phoneOk = digits >= 8, emailOk = /\S+@\S+\.\S+/.test(s.email);
-    var phoneBad = (!!s.phone && !phoneOk) || (!!s.tried && !s.phone), emailBad = (!!s.email && !emailOk) || (!!s.tried && !s.email);
+    var phoneOk = digits >= 8, emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s.email.trim());
+    var phoneBad = !!s.tried && !phoneOk, emailBad = !!s.tried && !emailOk;
     var booking = !!(s.ch['Visita a Medicina (BO)'] || s.ch['Visita a Bologna']);
     var wantsTime = !!(s.ch.Telefonata || s.ch['Visita a Medicina (BO)']);
     var dayDefs = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'], timeDefs = [['Mattina', '9–12'], ['Pomeriggio', '14–18'], ['Sera', 'dopo le 18']];
@@ -1829,7 +1879,7 @@ class Component extends DCLogic {
     var photoFirst = s.entry === 'Solo foto';
     var missingWatch = !hasBrand && !n && !talk;
     var needsPhoto = photoFirst && missingWatch;
-    var why = missingWatch ? (needsPhoto ? 'Aggiungi una foto per inviare la richiesta.' : 'Indica almeno il marchio o carica una foto.') : (!chosen.length ? 'Scegli come vuoi essere ricontattato.' : (!s.name.trim() ? 'Manca il tuo nome, nella sezione Contatto.' : (needPhone && !phoneOk ? 'Manca il cellulare, nella sezione Contatto.' : (needEmail && !emailOk ? 'Manca l’email, nella sezione Contatto.' : (!s.consent ? 'Manca il consenso privacy, in fondo a Contatto.' : 'Pronta. Puoi inviarla anche così, il resto si aggiunge dopo.')))));
+    var why = missingWatch ? (needsPhoto ? 'Aggiungi una foto per inviare la richiesta.' : 'Indica almeno il marchio o carica una foto.') : (!chosen.length ? 'Scegli come vuoi essere ricontattato.' : (!s.name.trim() ? 'Manca il tuo nome, nella sezione Contatto.' : (needPhone && !phoneOk ? 'Verifica il cellulare, nella sezione Contatto.' : (needEmail && !emailOk ? 'Verifica l’email, nella sezione Contatto.' : (!s.consent ? 'Manca il consenso privacy, nella sezione Contatto.' : 'Pronta. Puoi inviarla anche così, il resto si aggiunge dopo.')))));
     var sendOk = why.indexOf('Pronta') === 0;
     var missKey = missingWatch ? (needsPhoto ? 'photo' : 'brand') : (!chosen.length ? 'ch' : (!s.name.trim() ? 'name' : (needPhone && !phoneOk ? 'phone' : (needEmail && !emailOk ? 'email' : (!s.consent ? 'consent' : '')))));
     var showMissing = function () {
@@ -1844,14 +1894,14 @@ class Component extends DCLogic {
       self.setState({ sec: needsPhoto ? 2 : 3, mode: 'form', tried: true, nudge: (s.nudge || 0) + 1 });
     };
 
-    var pct = (hasBrand ? 20 : 0) + (modelName || s.refNo ? 10 : 0) + (s.cond ? 10 : 0) + (kitNames.length ? 5 : 0) + essDone * 10 + (s.photos.length > essDone ? 5 : 0) + (sendOk ? 10 : 0);
-    pct = Math.min(100, pct);
+    var progress = [!missingWatch, !!chosen.length, !!s.name.trim(), phoneOk, emailOk, !!s.consent];
+    var pct = Math.round(100 * progress.filter(Boolean).length / progress.length);
     var code = s.code;
-    var msg = 'Buongiorno Salvatore, vorrei una valutazione del mio ' + (watchName || 'orologio') + (s.refNo ? ' (ref. ' + s.refNo + ')' : '') + (yearOk ? ', anno ' + s.year : '') + (s.cond ? '. Condizioni: ' + s.cond.toLowerCase() : '') + (kitNames.length ? '. Corredo: ' + kitNames.join(', ') : '') + (flagNames.length ? '. Da sapere: ' + flagNames.join(', ').toLowerCase() : '') + (s.price ? '. Cifra in mente: ' + s.price : '') + '. Scheda ' + code + '. Ti mando le foto qui.';
+    var msg = 'Buongiorno Salvatore, vorrei una valutazione del mio ' + (watchName || 'orologio') + (s.refNo ? ' (ref. ' + s.refNo + ')' : '') + (yearOk ? ', anno ' + s.year : '') + (s.cond ? '. Condizioni: ' + s.cond.toLowerCase() : '') + (kitNames.length ? '. Corredo: ' + kitNames.join(', ') : '') + (flagNames.length ? '. Da sapere: ' + flagNames.join(', ').toLowerCase() : '') + (s.price ? '. Cifra in mente: ' + s.price : '') + (s.sent && code && code !== 'OF-····' ? '. Scheda ' + code : '') + '. Ti mando le foto qui.';
     var preview = s.photos.filter(function (p) { return !p.noPrev; });
     var dial = preview.filter(function (p) { return p.kind === 'dial'; })[0];
     var mInfo = models.filter(function (m) { return m[0] === s.model && m[1]; })[0];
-    var cardImg = (dial && dial.url) || (preview[0] && preview[0].url) || (mInfo ? I(mInfo[1]) : '') || (bInfo ? I(bInfo[1]) : '') || I('1066336dcb7da535a943c4cd3be136d1');
+    var cardImg = (dial && dial.url) || (preview[0] && preview[0].url) || (mInfo ? I(mInfo[1]) : '') || (bInfo ? I(bInfo[1]) : '');
     var go = function (i) { return function () { self.setState({ sec: i, mode: 'form', tried: false }); }; };
     var SEC = ['Orologio', 'Condizioni', 'Foto', 'Contatto'];
     var sums = [watchName || 'marchio e modello', s.cond || (kitNames.length ? kitNames.join(', ') : 'stato e accessori'), n ? n + ' foto' : 'le foto', chosen.length ? chosen.join(', ') : 'come ricontattarti'];
@@ -1862,9 +1912,10 @@ class Component extends DCLogic {
     var hints = [hasBrand ? 'Il resto è facoltativo, anche il modello.' : 'Scegli o scrivi il marchio.', 'Tutto facoltativo: salta pure.', n ? 'Puoi già continuare.' : (needsPhoto ? 'Basta una foto per passare ai contatti.' : 'Puoi continuare anche senza foto e mandarle dopo.'), sendOk ? '' : why];
     var quickStep = photoFirst && s.sec >= 2;
     var mobileSummary = watchName || 'Da scegliere';
-    if (quickStep) mobileSummary = s.sec === 2 ? (n ? photoStatus : 'Una foto basta') : 'Ultimo passaggio';
+    if (s.sec === 2) mobileSummary = n ? photoStatus : (missingWatch ? 'Una foto basta' : 'Foto facoltative');
+    if (s.sec === 3) mobileSummary = chosen[0] || 'Scegli il canale';
     var sentPos = [['8%', '10%', -5], ['46%', '6%', 4], ['26%', '38%', -2]];
-    var sentSrc = preview.length ? preview.slice(0, 3).map(function (p) { return p.url; }) : [cardImg];
+    var sentSrc = preview.length ? preview.slice(0, 3).map(function (p) { return p.url; }) : (cardImg ? [cardImg] : []);
     var chLabel = { WhatsApp: 'su WhatsApp', Telefonata: 'con una telefonata', Email: 'via email', 'Visita a Medicina (BO)': 'per fissare la visita a Medicina (BO)', 'Visita a Bologna': 'per fissare l’incontro a Bologna' };
 
     return {
@@ -1886,10 +1937,10 @@ class Component extends DCLogic {
       secs: SEC.map(function (l, i) { return { label: l, sum: sums[i], cur: s.sec === i ? 'step' : 'false', done: done[i] ? '1' : '0', go: go(i) }; }),
       is0: s.sec === 0, is1: s.sec === 1, is2: s.sec === 2, is3: s.sec === 3,
       q: s.q, setQ: function (e) { self.setState({ q: e.target.value }); }, qTrim: qT,
-      brandTiles: shownBrands.map(function (b) { return { name: b[0], img: I(b[1]), checked: s.brand === b[0] ? 'true' : 'false', pick: function () { self.setState({ brand: b[0], model: '', modelOther: '', refNo: '', freeBrand: false, brandEdit: false, q: '' }); } }; }),
+      brandTiles: shownBrands.map(function (b) { return { name: b[0], img: I(b[1]), hasImg: !!b[1], noImg: !b[1], initial: b[2], checked: s.brand === b[0] ? 'true' : 'false', pick: function () { self.setState({ brand: b[0], model: '', modelOther: '', refNo: '', freeBrand: false, brandEdit: false, q: '' }); } }; }),
       brandCompact: hasBrand && !s.brandEdit && !s.freeBrand, brandOpen: !(hasBrand && !s.brandEdit && !s.freeBrand),
       editBrand: function () { self.setState({ brandEdit: true }); },
-      pickedImg: (mInfo ? I(mInfo[1]) : '') || (bInfo ? I(bInfo[1]) : '') || I('1066336dcb7da535a943c4cd3be136d1'),
+      pickedImg: (mInfo ? I(mInfo[1]) : '') || (bInfo ? I(bInfo[1]) : ''),
       showArrive: s.arrived && hasBrand, watchFull: watchName + (s.refNo ? " ref. " + s.refNo : ""), goWatch: go(0),
       guideSub: { dial: 'serve', side: 'serve', back: 'serve', clasp: 'serve', kit: 'se ce l’hai', defect: 'se ci sono', other: 'quello che vuoi' }[target],
       showFreeTile: !qT, freeTileAttr: s.freeBrand ? 'true' : 'false', freeBrandOpen: s.freeBrand && !qT,
@@ -1925,7 +1976,7 @@ class Component extends DCLogic {
       removeView: function () { var p = vp; if (p) { try { URL.revokeObjectURL(p.url); } catch (e) {} } self.setState({ photos: self.state.photos.filter(function (x) { return x.id !== s.view; }), view: 0 }); },
       replaceView: function (e) { var f = e.target.files && e.target.files[0]; if (!f || !vp) return; var kind = vp.kind; try { URL.revokeObjectURL(vp.url); } catch (er) {} var rest = self.state.photos.filter(function (x) { return x.id !== vp.id; }); self.setState({ photos: rest, view: 0 }); setTimeout(function () { addFiles([f], kind); }, 0); e.target.value = ''; },
       channels: CH.map(function (c) { var on = !!s.ch[c[0]]; return { label: c[0], hint: c[1], ic: { WhatsApp: 'chat', Telefonata: 'phone', Email: 'mail', 'Visita a Medicina (BO)': 'visit', 'Visita a Bologna': 'visit' }[c[0]], pressed: on ? 'true' : 'false', pick: function () { var o = {}; o[c[0]] = true; self.setState({ ch: o }); } }; }),
-      booking: booking, contactTitle: booking ? 'Richiedi una visita per la valutazione' : 'Come vuoi essere ricontattato?',
+      booking: booking, contactTitle: booking ? 'Richiedi una visita' : 'Come ti ricontattiamo?',
       sendLabel: booking ? 'Richiedi appuntamento' : 'Inviaci la scheda',
       wantsTime: wantsTime, wantsVisit: !!s.ch['Visita a Medicina (BO)'], wantsBologna: !!s.ch['Visita a Bologna'],
       days: dayDefs.map(function (d) { var on = !!s.days[d]; return { label: d, pressed: on ? 'true' : 'false', pick: function () { var o = Object.assign({}, s.days); if (on) delete o[d]; else o[d] = true; self.setState({ days: o }); } }; }),
@@ -1936,24 +1987,24 @@ class Component extends DCLogic {
       intents: ['Voglio vendere', 'Sto raccogliendo valutazioni', 'Sono solo curioso'].map(function (t) { var on = s.intent === t; return { label: t, pressed: on ? 'true' : 'false', pick: function () { self.setState({ intent: on ? '' : t }); } }; }),
       price: s.price, setPrice: function (e) { self.setState({ price: e.target.value }); },
       alsoBuy: s.alsoBuy, alsoBuyAttr: s.alsoBuy ? 'true' : 'false', toggleBuy: function () { self.setState({ alsoBuy: !s.alsoBuy }); },
-      consent: s.consent, toggleConsent: function () { self.setState({ consent: !s.consent }); },
+      consent: s.consent, consentMissing: !!s.tried && !s.consent, toggleConsent: function () { self.setState({ consent: !s.consent }); },
       canBack: true, backLabel: s.sec === 0 ? 'Cambia modo di iniziare' : 'Indietro', back: function () { if (s.sec === 0) self.setState({ mode: 'start' }); else go(s.sec - 1)(); },
       hasNext: true, nextDisabled: !!s.sending, nextStyle: '', nextLabel: photoAction ? 'Carica una foto' : nextLabels[s.sec], next: function () { if (photoAction) document.getElementById('request-gallery').click(); else if (s.sec < 3) go(s.sec + 1)(); else if (sendOk) send(); else showMissing(); }, footHint: hints[s.sec],
       send: function () { if (sendOk) send(); else showMissing(); }, sendNote: !!(s.sending || s.sendError), busyAttr: s.sending ? 'true' : 'false', sendErrAttr: s.sendError ? 'true' : 'false', sendDisabled: !!s.sending, sendReady: sendOk ? 'true' : 'false', nameBad: !!s.tried && !s.name.trim(), consentBad: !!s.tried && !s.consent ? 'true' : 'false', chBad: !!s.tried && !chosen.length, phoneErr: s.phone ? 'Controlla il numero: sembrano mancare delle cifre.' : 'Ci serve il cellulare per ricontattarti.', emailErr: s.email ? 'Manca qualcosa nell’indirizzo email.' : 'Ci serve l’email: ti mandiamo lì la conferma della scheda.', sendStyle: 'width: 100%;', sendStyleM: '', sendWhy: why,
       refCode: code, restored: !!s.restored && !s.sent, dismissDraft: function () { self.setState({ restored: false }); }, cardImg: cardImg, photoCount: n ? n + (n === 1 ? ' foto' : ' foto') : 'Nessuna foto', hasThumbs: preview.length > 1,
       thumbs: preview.slice(0, 8).map(function (p) { return { url: p.url }; }),
-      cardWatch: watchName || 'Da scegliere', cardCond: s.cond || (flagNames.length ? flagNames[0] : 'Da indicare'), cardKit: kitNames.length ? kitNames.join(', ') : 'Da indicare',
+      cardWatch: watchName || (n ? 'Da identificare dalle foto' : (talk ? 'Ne parliamo insieme' : 'Da scegliere')), cardCond: s.cond || (flagNames.length ? flagNames[0] : 'Da indicare'), cardKit: kitNames.length ? kitNames.join(', ') : 'Da indicare',
       cardContact: chosen.length ? chosen.join(', ') + (whenTxt ? ' · ' + whenTxt : '') : 'Da scegliere',
       fillStyle: 'width: ' + pct + '%;', pct: pct,
-      mobileStep: (quickStep ? (s.sec - 1) + ' di 2' : (s.sec + 1) + ' di 4') + ' · ' + SEC[s.sec], mobileSummary: mobileSummary,
-      mobileFillStyle: 'width: ' + (quickStep ? (s.sec === 2 ? (n ? 50 : 0) : (sendOk ? 100 : 50)) : pct) + '%;',
+      mobileStep: talk && s.sec === 3 ? 'Contatto' : (quickStep ? (s.sec - 1) + ' di 2' : (s.sec + 1) + ' di 4') + ' · ' + SEC[s.sec], mobileSummary: mobileSummary,
+      mobileFillStyle: 'width: ' + (quickStep && s.sec === 2 ? (missingWatch ? 0 : 50) : (quickStep ? 50 + Math.round(50 * progress.slice(2).filter(Boolean).length / 4) : pct)) + '%;',
       nextShort: photoAction ? 'Carica foto' : (s.sec < 3 ? 'Avanti' : 'Invia'),
       offerCall: !n && !talk,
       askCall: function () { self.setState({ entry: 'Preferisco parlarne', sec: 3, ch: { Telefonata: true }, tried: false }); },
       waHref: 'https://wa.me/393791549804?text=' + encodeURIComponent(msg),
       contactText: chosen.length ? chLabel[chosen[0]] : 'appena possibile',
       sentPrints: sentSrc.map(function (u, i) { var p = sentPos[i]; return { url: u, style: 'left: ' + p[0] + '; top: ' + p[1] + '; transform: rotate(' + p[2] + 'deg); animation-delay: ' + (300 + i * 160) + 'ms;' }; }),
-      restart: function () { try { localStorage.removeItem('of-draft'); } catch (e) {} s.photos.forEach(function (p) { try { URL.revokeObjectURL(p.url); } catch (e) {} }); self.setState({ mode: 'start', sec: 0, sent: false, q: '', brand: '', other: '', model: '', modelOther: '', refNo: '', year: '', cond: '', kit: {}, flags: {}, notes: '', photos: [], target: '', price: '', intent: '' }); }
+      restart: function () { try { localStorage.removeItem('of-draft'); } catch (e) {} s.photos.forEach(function (p) { try { URL.revokeObjectURL(p.url); } catch (e) {} }); self.setState(Object.assign({}, self.initialState, { tried: false, restored: false, sending: false, sendError: '', yearBlur: false })); }
     };
   }
 }
