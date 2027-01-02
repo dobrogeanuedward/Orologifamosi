@@ -1214,6 +1214,41 @@ video[data-scrubbg]{display:none !important}
 @media (max-width:980px){.g-grid{grid-template-columns:minmax(0,1fr)}.g-toc{position:static}}
 @media (max-width:640px){.g-list li{grid-template-columns:1fr}.g-faq summary{font-size:17px}}
 
+/* Ricerca del modello dalla guida di riconoscimento */
+.of-finder{scroll-margin-top:106px;max-width:1100px;margin:0 auto clamp(46px,6vw,84px);padding-bottom:clamp(35px,4vw,60px);border-bottom:1px solid #d5c7ae}
+.of-find-head{display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:24px 6%}
+.of-find-head h2{margin:0 0 12px;font-size:clamp(34px,4vw,58px);letter-spacing:-.03em;line-height:1.04}
+.of-find-head p,.of-find-end{font-size:16px;line-height:1.5;color:#514c42;margin:0}
+.of-finder .g-archive-filter{max-width:none;min-width:0;margin:0}
+.of-finder .g-archive-filter input{min-width:0;font-size:17px;padding:14px 16px}
+.of-find-tips{display:flex;align-items:center;gap:0 16px;flex-wrap:wrap;font-size:14px;color:#62584a}
+.of-find-tips button,.of-find-more{min-height:44px;background:transparent;border:0;padding:0;cursor:pointer;font:inherit;font-weight:600}
+.of-finder .of-find-tips button,.of-find-more,.of-find-end a{color:#694918;text-decoration:underline;text-underline-offset:4px}
+.of-finder :is(button,a):focus-visible{outline:2px solid #805d27;outline-offset:3px}
+.of-finder .g-archive-result{margin:12px 0 16px;font-weight:600}
+.of-finder .g-archive-result:empty{margin:0}
+.of-finder .g-archive-items{grid-template-columns:repeat(auto-fit,minmax(min(215px,100%),1fr))}
+.of-finder .g-archive-watch{max-width:360px;min-width:0}
+.of-finder .g-archive-watch:only-child{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);column-gap:24px;align-items:center;max-width:720px}
+.of-finder .g-archive-watch:only-child .g-archive-detail{grid-row:1/3;align-self:start;min-width:0}
+.of-finder .g-archive-watch:only-child .g-archive-meta{align-self:end;font-size:16px}
+.of-finder .g-archive-watch:only-child .g-archive-actions{align-self:start;margin:0}
+.of-find-more{margin-top:12px}
+.of-find-end{margin:18px 0 0}
+.of-finder .g-archive-actions{max-width:100%;overflow-wrap:anywhere}
+.of-examples strong{overflow-wrap:anywhere}
+@media(max-width:760px){
+  .g-body:has(.of-finder){padding-top:36px}
+  .of-find-head{grid-template-columns:minmax(0,1fr);gap:18px}
+  .of-find-head p,.of-find-end{font-size:15px}
+  .of-finder .g-archive-items{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .of-finder .g-archive-watch:only-child{grid-column:1/-1;column-gap:14px}
+  .of-finder .g-archive-watch:only-child .g-archive-meta{font-size:14px}
+  .of-finder .g-archive-cta{padding:9px;text-align:center;justify-content:center}
+  .of-finder .g-archive-actions{font-size:13px;width:100%}
+  .of-find-tips{gap:0 12px}
+  .of-find-tips button{font-size:13px}
+}
 </style>
 </helmet>
 <div class="of sp" data-tone="dark">
@@ -1277,6 +1312,28 @@ video[data-scrubbg]{display:none !important}
 </section>
 
 <section class="sp-paper g-body" data-tone="light">
+<sc-if value="{{finder}}">
+<div class="wrap"><section class="of-finder" id="cerca" role="search" aria-labelledby="finder-title">
+<div class="of-find-head">
+<div><h2 class="serif" id="finder-title">Riconosci il tuo orologio</h2>
+<p>Confronta le foto di {{finderSize}} orologi acquistati da Salvatore. Cerca il modello o la referenza. Tieni per te il numero di serie.</p></div>
+<div class="g-archive-filter">
+<label for="archive-search">Marca, modello o referenza</label>
+<input id="archive-search" type="search" value="{{archiveQuery}}" onChange="{{filterArchive}}" placeholder="Es. Seiko o SRPK01K1" autocomplete="off" spellcheck="false" maxlength="80" aria-controls="finder-results">
+<div class="of-find-tips"><span>Prova</span><sc-for list="{{finderTips}}" as="tip"><button type="button" onClick="{{tip.select}}">{{tip.text}}</button></sc-for></div>
+</div></div>
+<p class="g-archive-result" role="status" aria-live="polite">{{finderStatus}}</p>
+<div id="finder-results">
+<sc-if value="{{hasHits}}"><ul class="g-archive-items"><sc-for list="{{hits}}" as="hit"><li class="g-archive-watch">
+<a class="g-archive-detail" href="{{hit.href}}"><span class="g-archive-photo"><img src="{{hit.img}}" loading="lazy" decoding="async" alt=""></span><h3>{{hit.title}}</h3><span class="g-archive-original">Vedi in archivio →</span></a>
+<p class="g-archive-meta">{{hit.info}}</p>
+<div class="g-archive-actions"><a class="g-archive-cta" href="{{hit.request}}" aria-label="{{hit.label}}">{{hit.action}}</a><sc-if value="{{hit.comparison}}"><a class="g-compare" href="{{hit.comparison}}">Guida al modello</a></sc-if></div>
+</li></sc-for></ul></sc-if>
+<sc-if value="{{moreHits}}"><button type="button" class="of-find-more" onClick="{{showMore}}">Mostra altri risultati</button></sc-if>
+</div>
+<p class="of-find-end">Hai solo una foto? <a href="{{rq}}">Inviala a Salvatore per una valutazione gratuita</a>.</p>
+</section></div>
+</sc-if>
 <div class="wrap g-grid {{archiveClass}}">
 <sc-if value="{{showToc}}"><nav class="g-toc" aria-label="In questa pagina"><p>In questa pagina</p><ol><sc-if value="{{examples}}"><li><a href="#referenze">Confronta le foto</a></li></sc-if><sc-for list="{{sections}}" as="s"><li><a href="#{{s.id}}">{{s.nav}}</a></li></sc-for><sc-if value="{{hasShelf}}"><li><a href="#passati">{{shelfNav}}</a></li></sc-if><sc-if value="{{hasFaq}}"><li><a href="#domande">Domande frequenti</a></li></sc-if></ol></nav></sc-if>
 <article class="g-art">
@@ -1381,7 +1438,7 @@ video[data-scrubbg]{display:none !important}
 // Contenuto della pagina: lo inserisce la build da src/content.js (variabile GUIDA). Nel canvas si vede l'esempio qui sotto.
 var GUIDA_ESEMPIO = { kicker: 'Guida', kickerSub: 'vendere un orologio usato', crumb: 'Esempio', h1: 'Dove vendere un orologio di lusso usato', lead: 'Testo di apertura.', brief: 'Risposta in breve.', points: ['Punto uno', 'Punto due'], sections: [{ id: 'a', nav: 'Sezione', h: 'Titolo sezione', p: ['Paragrafo.'], list: [{ b: 'Voce', t: 'Testo' }] }], faqs: [{ q: 'Domanda?', a: 'Risposta.' }], related: [], hero: 'da5515d7be4e48c4af98be2981f2c8a5', brand: '', updated: 'novembre 2026' };
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { menu: false, archiveQuery: '' }; }
+  constructor(props) { super(props); this.state = { menu: false, archiveQuery: '', limit: 4 }; }
   componentDidMount() {
     // The static input may already contain text when the browser finishes loading the module.
     if (this.props.initialSearch) this.setState({ archiveQuery: this.props.initialSearch });
@@ -1415,6 +1472,29 @@ class Component extends DCLogic {
     var groups = index || (archive && archive.groups) || [];
     var normalize = function (text) { return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, ''); };
     var query = s.archiveQuery.trim().split(/\s+/).map(normalize).filter(Boolean);
+    var finder = d.finder;
+    var terms = query.filter(function (term) { return term !== 'ref' && term !== 'referenza'; });
+    var searching = !!finder && terms.join('').length >= 2;
+    var found = searching ? finder.filter(function (w) {
+      var text = normalize([w.brand,w.model,w.title,w.ref,w.year].join(' '));
+      if (w.brand === 'Bulgari') text += 'bvlgari';
+      if (w.brand === 'Seiko' && (w.ref === 'SRPK01K1' || w.ref === 'SPB333J1')) text += 'prospex';
+      if (w.brand === 'IWC' && text.includes('portoghese')) text += 'portugieser';
+      if (w.brand === 'Tudor' && text.includes('bb')) text += 'blackbay';
+      return terms.every(function (term) { return text.includes(term); });
+    }) : [];
+    var exact = function (w) {
+      var ref = normalize(w.ref || '');
+      return ref && (terms.includes(ref) || terms.join('') === ref) ? 1 : 0;
+    };
+    found.sort(function (a,b) { return exact(b) - exact(a); });
+    var hits = found.slice(0, s.limit).map(function (w) {
+      return Object.assign({}, w, {
+        info: [w.ref ? 'Ref. ' + w.ref : 'Referenza da verificare', w.year].filter(Boolean).join(' · '),
+        label: w.action + ' · ' + w.title
+      });
+    });
+    function filter(value) { self.setState({ archiveQuery: value, limit: 4 }); }
     var archiveGroups = query.length ? groups.map(function (group) {
       var watches = group.watches.filter(function (w) {
         var fields = normalize([w.brand, w.title, w.model, w.facts].join(' '));
@@ -1433,8 +1513,8 @@ class Component extends DCLogic {
       heroImg: '/_blob/' + heroId, heroAlt: d.heroAlt || '', signImg: '/_blob/' + signId,
       rq: 'Richiesta.dc.html' + (requestQuery ? '?' + requestQuery : ''), rqLabel: d.requestLabel || rqLabel,
       wa: 'https://wa.me/393791549804?text=' + encodeURIComponent(msg),
-      heroSecondaryHref: archive ? '#esemplari' : 'https://wa.me/393791549804?text=' + encodeURIComponent(msg),
-      heroSecondaryLabel: archive ? 'Sfoglia l’archivio' : 'Scrivici su WhatsApp',
+      heroSecondaryHref: finder ? '#cerca' : archive ? '#esemplari' : 'https://wa.me/393791549804?text=' + encodeURIComponent(msg),
+      heroSecondaryLabel: finder ? 'Cerca il modello' : archive ? 'Sfoglia l’archivio' : 'Scrivici su WhatsApp',
       kicker: d.kicker, kickerSub: d.kickerSub, crumb: d.crumb, parentName: d.parentName || '', parentHref: d.parentHref || '',
       examples: d.examples || null, h1: d.h1, lead: d.lead, brief: d.brief, points: points, hasPoints: points.length > 0, sections: (d.sections || []).map(function (x) { return x.list ? Object.assign({}, x, { list: x.list.map(function (li) { return Object.assign({ plain: !li.href }, li); }) }) : x; }),
       showToc: !archive, archiveClass: archive ? 'g-archive-page' : '', archive: archive,
@@ -1443,7 +1523,17 @@ class Component extends DCLogic {
       filterLabel: index ? 'Cerca in tutto l’archivio' : 'Cerca in questa pagina',
       detailLabel: index ? 'Apri nell’archivio' : 'Scheda originale',
       archiveNav: (!index || query.length > 0) && groups.length > 1 && archiveGroups.length > 1,
-      archiveQuery: s.archiveQuery, filterArchive: function (event) { self.setState({ archiveQuery: event.target.value }); },
+      archiveQuery: s.archiveQuery, filterArchive: function (event) { filter(event.target.value); },
+      finder: !!finder, finderSize: finder && finder.length,
+      finderTips: finder && ['Seiko','Hamilton','A73380'].map(function (text) {
+        return { text: text, select: function () { filter(text); } };
+      }),
+      hits: hits, hasHits: !!hits.length, moreHits: found.length > hits.length,
+      showMore: function () { self.setState({ limit: s.limit + 8 }); },
+      finderStatus: !searching ? (s.archiveQuery.trim() ? 'Scrivi almeno due caratteri.' : '') :
+        (!found.length ? 'Nessuna corrispondenza. Prova con la sola marca o invia una foto.' :
+          (found.length === 1 ? 'Un esemplare in archivio.' : hits.length + ' di ' + found.length + ' esemplari.') +
+          (hits.some(function (w) { return w.action === 'È la mia referenza'; }) ? ' Scegli «È la mia referenza» solo se il codice coincide.' : '')),
       emptySearch: query.length > 0 && !count,
       archiveStatus: count === 0 ? 'Nessun esemplare trovato.' : count + (count === 1 ? ' esemplare' : ' esemplari'),
       faqs: faqs, hasFaq: faqs.length > 0, related: related, hasRelated: related.length > 0,
