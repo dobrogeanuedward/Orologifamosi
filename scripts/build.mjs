@@ -130,10 +130,18 @@ function find(node, pred) {
 }
 const textOf = (n) => (n.childNodes || []).map((c) => c.value ?? textOf(c)).join('');
 
+// The exported desktop and mobile menus still point at the old home anchors.
+const brandSlugs = new Set(CONTENT_PAGES.filter(p => p.brand && p.landing)
+  .map(p => p.route.match(/^\/vendi-([a-z-]+)\/$/)?.[1]).filter(Boolean));
 function readBoard(file) {
   // Le tavole esportate riportano il dato storico. Mostra la rilevazione verificata su Maps.
   const rating = BUSINESS.rating;
   const raw = fs.readFileSync(path.join(SRC, 'project', file), 'utf8')
+    .replace(/href="Main\.dc\.html#([a-z-]+)"/g, (original, slug) =>
+      brandSlugs.has(slug) ? 'href="/vendi-' + slug + '/"' : original)
+    .replace(/\b19 marchi/g, 'marchi').replace('di marchi, da Rolex', 'di diversi marchi, da Rolex')
+    .replace('<p class="foot-k">Vendi</p><ul>', '<p class="foot-k">Vendi</p><ul><li><a href="/valutazione-orologi/">Valutazione gratuita online</a></li>')
+    .replace('href="Main.dc.html#marchi-guida">Tutti gli altri marchi', 'href="/vendi-orologio/marchi/">Tutti gli altri marchi')
     .replace(/(<span class="rev-big serif">)\d[,.]\d(<\/span><span class="rev-meta"><b>su 5 su Google<\/b><small>)\d+ recensioni/g,
       (_, open, middle) => open + rating.value.toFixed(1).replace('.', ',') + middle + rating.count + ' recensioni al ' + rating.checked);
   const doc = parse(raw);

@@ -139,7 +139,7 @@ export function jsonLd(page, { canonical, title, description, ogImage, faqs }) {
   if (page.data?.examples?.length) {
     list.push({
       '@context': 'https://schema.org', '@type': 'ItemList', '@id': canonical + '#referenze',
-      name: 'Esemplari acquistati · ' + page.data.model,
+      name: 'Esemplari acquistati · ' + (page.data.model || page.data.brand),
       numberOfItems: page.data.examples.length,
       itemListElement: page.data.examples.map((ex, index) => ({
         '@type': 'ListItem', position: index + 1, name: ex.alt, url: ex.href, image: abs(ex.img.src),
