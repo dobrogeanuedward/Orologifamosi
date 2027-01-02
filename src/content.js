@@ -5,6 +5,7 @@
  * Regole: solo fatti veri su Orologi Famosi (nessun prezzo, percentuale, tempo o servizio inventato),
  * prima persona plurale, Salvatore come nome e volto.
  */
+import { expand } from './valutazione.js';
 import fs from 'node:fs';
 import { registerBrandPage } from './seo.js';
 import { ARCHIVE_ROUTE, archiveBrandRoute, archivePages, referenceExamples } from './archivio.js';
@@ -1101,7 +1102,7 @@ function brandPage(b) {
   return {
     id: `marchio-${b.slug}`, file: 'Guida.dc.html', route, link: `Vendi${b.slug.replace(/(^|-)(\w)/g, (_, __, c) => c.toUpperCase())}`,
     name: `Landing ${b.brand}`, landing: true, kind: 'landing', brand: b.brand, priority: 0.8,
-    title: b.title, description: b.description, crumb: `Vendi il tuo ${b.brand} usato`, parent: { name: 'Tutti i marchi', route: R.marchi },
+    modified: b.modified, title: b.title, description: b.description, crumb: `Vendi il tuo ${b.brand} usato`, parent: { name: 'Tutti i marchi', route: R.marchi },
     data: {
       kicker: `Vendi il tuo ${b.brand}`, kickerSub: 'valutazione gratuita a Medicina (BO) e Bologna', crumb: b.brand, parentName: 'Tutti i marchi', parentHref: R.marchi,
       h1: `Vendi il tuo ${b.brand} usato`, lead: b.lead, brief: b.brief, brand: b.brand, hero: b.hero,
@@ -1121,6 +1122,8 @@ function brandPage(b) {
         { q: `Dove vendere un ${b.brand} usato in Emilia-Romagna?`, a: `Puoi proporlo a ${FATTI}. Si comincia online con le foto, la verifica e la proposta si fanno dal vivo. Da tutta la regione, e da tutta Italia, il ritiro con corriere specializzato è gratuito se non puoi venire.` },
         { q: 'La valutazione mi obbliga a vendere?', a: 'No. La valutazione è gratuita, a distanza e dal vivo. Dopo aver ascoltato la proposta decidi tu, con calma.' },
       ]),
+      examples: b.examples?.length ? b.examples : undefined,
+      requestMode: b.examples ? 'foto' : undefined,
       shelf: shelfFor(b),
       related: [...(archive ? [{ href: archive, t: `${b.brand} acquistati`, d: 'Guarda gli esemplari del nostro archivio fotografico.' }] : []), card.valore, card.dove, card.marchi, card.regione],
       ctaH: `Raccontaci il tuo ${b.brand}`,
@@ -1162,17 +1165,7 @@ const marchiHub = {
           { b: 'Rolex', href: R.rolex, t: 'Submariner, Datejust, GMT-Master II, Daytona, Explorer, anche vintage.' },
           { b: 'Omega', href: R.omega, t: 'Speedmaster, Seamaster, Constellation, De Ville.' },
           { b: 'Cartier', href: R.cartier, t: 'Santos, Tank, Panthère, Ballon Bleu, anche al quarzo.' },
-          ...brands.map((b) => ({ b: b.brand, href: `/vendi-${b.slug}/`, t: `${b.collections.map((c) => c.b).join(', ')}.` })),
-        ] },
-      { id: 'altri19', nav: 'Altri marchi frequenti', h: 'Altri marchi che vediamo spesso',
-        list: [
-          { b: 'Zenith', t: 'El Primero, Chronomaster, Defy.' },
-          { b: 'Longines', t: 'Conquest, Flagship Heritage, HydroConquest, Master Collection.' },
-          { b: 'Bulgari', t: 'Bulgari Bulgari, Diagono, Octo, Serpenti.' },
-          { b: 'Franck Muller', t: 'Casablanca, Cintrée Curvex.' },
-          { b: 'Baume & Mercier', t: 'Classima, Clifton, Riviera, Hampton.' },
-          { b: 'Oris', t: 'Divers Sixty-Five, Aquis, Big Crown.' },
-          { b: 'Hamilton, Seiko, Mido, Eberhard, Maurice Lacroix', t: 'Khaki, Jazzmaster; Prospex, Presage; Ocean Star; Extra-Fort, Chrono 4; Aikon, Pontos.' },
+
         ] },
       { id: 'alta', nav: 'Alta orologeria', h: 'Alta orologeria: proponi anche questi', p: ['Sono orologi che vediamo meno spesso ma che valutiamo con la stessa cura, di persona e con riservatezza.'], list: ALTRI },
     ],
@@ -1266,7 +1259,7 @@ function guidePage(g) {
     published: g.published, modified: g.modified || g.published,
     data: {
       ...g.data, crumb: g.crumb, parentName: 'Guide', parentHref: R.guide, hero: g.hero,
-      updated: g.modified || g.published ? 'dicembre 2026' : undefined,
+      updated: (g.modified || g.published)?.startsWith('2027-01') ? 'gennaio 2027' : (g.modified || g.published ? 'dicembre 2026' : undefined),
       faqs: withMapFaqs(g.route, g.data.faqs || []),
     },
   };
@@ -1274,7 +1267,13 @@ function guidePage(g) {
 
 regione.data.faqs = withMapFaqs(R.regione, regione.data.faqs);
 
+const valuationPage = expand({ brands, IMG, guide, R, hub, card });
+marchiHub.modified = '2027-01-02';
+marchiHub.data.sections[0].list.push(...brands.map(b => ({
+  b: b.brand, href: '/vendi-' + b.slug + '/', t: b.collections.map(c => c.b).join(', ') + '.'
+})));
 export const CONTENT_PAGES = [
+  valuationPage,
   hub, ...guide.map(guidePage), regione, marchiHub, ...brands.map(brandPage),
   ...archivePages({ routes: R, hero: IMG.movimento, brandGuides: new Map([
     ['rolex', { href: R.datejust, t: 'Valutare un Rolex Datejust', d: 'Sei Datejust a confronto.' }],
