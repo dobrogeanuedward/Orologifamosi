@@ -413,7 +413,8 @@ export function mount(Component, cfg) {
     if (cfg.turnstile) setTimeout(() => { loadTurnstile().catch(() => {}); }, 2500);
   }
   const root = document.getElementById('dc-root');
-  hydrate(h(Component, {}), root);
+  const initialSearch = root.querySelector('#archive-search')?.value || '';
+  hydrate(h(Component, { initialSearch }), root);
   checkVideoSources();
   addEventListener('load', checkVideoSources, { once: true });
   safe(setupFinale);

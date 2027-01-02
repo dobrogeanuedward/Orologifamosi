@@ -216,6 +216,7 @@ ${!ogImage ? '' : `<meta property="og:image" content="${ogImage}">\n<meta name="
 ${CDN ? `<link rel="preconnect" href="${new URL(CDN).origin}">\n` : ''}<link rel="preload" href="${ASSETS}/fonts/general-sans-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${ASSETS}/fonts/gambarino-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${ASSETS}/css/${cssId}.css">
+${page.data?.archive?.filter ? `<link rel="modulepreload" href="${ASSETS}/js/${page.id}.js">` : ''}
 ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\\u003c')}</script>`).join('\n')}
 </head>
 <body>

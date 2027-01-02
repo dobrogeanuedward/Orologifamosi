@@ -1383,6 +1383,8 @@ var GUIDA_ESEMPIO = { kicker: 'Guida', kickerSub: 'vendere un orologio usato', c
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { menu: false, archiveQuery: '' }; }
   componentDidMount() {
+    // The static input may already contain text when the browser finishes loading the module.
+    if (this.props.initialSearch) this.setState({ archiveQuery: this.props.initialSearch });
     var root = document.querySelector('.of');
     var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     Array.prototype.forEach.call(document.querySelectorAll('video[data-loop]'), function (v) { v.muted = true; v.loop = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); if (rm) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); });
