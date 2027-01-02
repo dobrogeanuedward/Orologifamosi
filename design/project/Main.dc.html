@@ -98,7 +98,9 @@ input::placeholder{color:#7a7c77}
   .hero-swap .card-wa{gap:4px 12px;font-size:13px}
   .hero-swap .card-wa a:last-child{padding:0 8px}
 }
-.hero-swap #hero-title .line>span{text-wrap:balance}
+.hero-swap #hero-title .line>span{text-wrap:pretty}
+.hero-swap .hero-copy{text-shadow:0 2px 14px rgba(0,0,0,.48)}
+@media(min-width:901px){.hero-swap .hero-copy{position:relative;isolation:isolate}.hero-swap .hero-copy::before{content:"";position:absolute;inset:-18% -16%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,rgba(8,6,2,.56) 0%,rgba(8,6,2,.32) 50%,transparent 73%)}}
 .hero-swap #hero-title .offer{font-style:normal;color:#e8cf9e}
 .hero-swap #hero-title .line{padding-bottom:.14em;margin-bottom:-.14em}
 .hero-swap .more-item span,.hero-swap .chip[aria-expanded]{overflow-wrap:anywhere;min-width:0}
@@ -1231,7 +1233,7 @@ video[data-scrubbg]{display:none !important}
 <div class="wrap scene-in hero-swap" style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 40px 64px;">
 <div class="hero-copy" style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 22px; max-width: 780px;">
 <p class="eyebrow in"><span>Orologi Famosi acquista da privati</span><span>Medicina (BO) e Bologna</span></p>
-<h1 id="hero-title" class="serif" style="margin: 0; font-size: clamp(52px, 6.4vw, 104px); line-height: .94; letter-spacing: -.02em; color: #ffffff;"><span class="line"><span>Vendi il tuo orologio</span></span> <span class="line"><span>con <em class="offer">valutazione gratuita</em></span></span></h1>
+<h1 id="hero-title" class="serif" style="margin: 0; font-size: clamp(52px, 6.4vw, 104px); line-height: .94; letter-spacing: -.02em; color: #ffffff;"><span class="line"><span>Vendi il tuo orologio</span></span> <span class="line"><span><em class="offer">Valutazione gratuita</em></span></span></h1>
 <p class="in" style="--d: 380ms; margin: 0; max-width: 42ch; font-size: clamp(18px, 1.5vw, 21px); color: #efe7d8;">Invia una foto del quadrante. Salvatore Agresta la esamina di persona e ti ricontatta. Puoi incontrarlo a Medicina o a Bologna su appuntamento. Se sei lontano, concordiamo il ritiro gratuito.</p>
 </div>
 <div class="in card" id="valutazione" style="--d: 520ms; flex: 0 1 440px;">
